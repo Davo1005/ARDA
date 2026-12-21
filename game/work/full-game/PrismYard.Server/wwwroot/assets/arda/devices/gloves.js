@@ -93,13 +93,71 @@ function supportingHand(part, anchor, sidearm) {
 
 export function gloveRig(anchor,team) {
   const part=mesh("operator-gloves");
+  gripHand(part,!anchor);
+  supportingHand(part,anchor ?? [0,-.025,.004],!anchor);
+  return {mesh:part,materials:gloveMaterials(team)};
+}
+
+function gloveMaterials(team) {
   const amber=team==="amber";
   const materials={
     glove:"#3c3e40",gloveEdge:"#656563",glovePad:"#292d32",palm:"#23282a",
     stitch:amber?"#967253":"#576d80",gloveStitch:"#505153",leather:"#505051",
     cloth:amber?"#504d43":"#374656",clothDark:"#272d32",clothTrim:amber?"#786d55":"#526071"
   };
-  gripHand(part,!anchor);
-  supportingHand(part,anchor ?? [0,-.025,.004],!anchor);
-  return {mesh:part,materials:Object.fromEntries(Object.entries(materials).map(([name,color])=>[name,{color}]))};
+  return Object.fromEntries(Object.entries(materials).map(([name,color])=>[name,{color}]));
+}
+
+// The palm closes around a vertical handle. Each digit crosses the front
+// and curls back onto the near face. The thumb crosses the index pad.
+export function bladeGlove(team, tilt) {
+  const part=mesh("operator-gloves");
+  const palm=mesh("palm");
+  sweep(palm,[
+    [.023,-.077,-.091,.033,.035],[.026,-.065,-.064,.05,.05],
+    [.03,-.055,-.038,.048,.061],[.034,-.045,-.012,.035,.06],
+    [.036,-.04,.015,.028,.054],[.031,-.037,.034,.016,.042]
+  ],"glove");
+  for(let i=0;i<4;i++){
+    const y=.001-.027*i, r=.0145-.0005*i, z=-.0015*i;
+    const pad=(x,h,v,a,b,material)=>[x,y+h,z+v,r*a,r*b,material];
+    sweep(palm,[
+      pad(-.03,-.006,-.022,.48,.52),pad(-.032,-.006,-.017,.86,.74),
+      pad(-.034,-.003,.001,.97,.88),pad(-.032,0,.024,1.04,.95,"leather"),
+      pad(-.023,.003,.035,1,1,"glovePad")
+    ],"glove","z",10);
+    sweep(palm,[
+      pad(-.032,.001,.028,.8,.89),pad(-.024,.002,.034,1,1),
+      pad(-.007,.002,.039,1.06,1.06,"leather"),pad(.005,.001,.04,1,1,"gloveEdge"),
+      pad(.022,-.001,.035,.98,1,"glove"),pad(.042,-.008,.02,1.03,1)
+    ],"glove","x",10);
+  }
+  sweep(palm,[
+    [-.01,-.063,-.08,.023,.026],[-.017,-.043,-.063,.037,.035],
+    [-.031,-.027,-.041,.029,.033],[-.047,-.008,-.021,.022,.022],
+    [-.05,.001,-.009,.02,.019],[-.05,.006,.014,.017,.018,"leather"],
+    [-.047,.008,.026,.014,.015],[-.045,.009,.032,.007,.008]
+  ],"glove");
+  sweep(palm,[[-.047,-.024,-.05,.006,.01],[-.057,-.016,-.034,.006,.014],
+    [-.065,-.008,-.014,.006,.016],[-.068,0,-.003,.005,.011]],"glovePad");
+  sweep(palm,[[-.068,.005,-.005,.002,.005],[-.068,.006,.004,.003,.011],
+    [-.065,.009,.018,.003,.01],[-.06,.01,.025,.002,.005]],"glovePad");
+  for(let i=0;i<6;i++){
+    const z=-.038+i*.006, x=-.058-.002*i, y=-.021+.0026*i;
+    sweep(palm,[[x,y,z,.0015,.0011],[x-.001,y+.001,z+.0036,.0015,.0011]],"gloveEdge","z",6);
+  }
+  // Reuse point identities so the studio can smooth the stitched glove.
+  const rotated=new Map();
+  for(const {material,indices} of palm.faces){
+    face(part,material,indices.map(i=>{
+      const p=palm.vertices[i];
+      if(!rotated.has(p)) rotated.set(p,tilt(p));
+      return rotated.get(p);
+    }));
+  }
+  sleeve(part,.02,-.065,-.106,1);
+  // A woven band follows the pitch and radii of the underlying cuff.
+  sweep(part,[[.027,-.073,-.115,.061,.059],[.025,-.071,-.113,.064,.061,"glovePad"],
+    [.021,-.066,-.107,.064,.061],[.019,-.064,-.105,.061,.058,"glovePad"]],"stitch","z",16);
+  return {mesh:part,materials:gloveMaterials(team)};
 }

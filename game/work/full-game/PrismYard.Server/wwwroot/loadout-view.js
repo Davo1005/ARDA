@@ -1,6 +1,8 @@
 import { supportHandForSlot } from "./long-hand-pose.js";
+import { heldBlade } from "./assets/arda/devices/held-blade.js";
+import { isAcceptedLongUse } from "./long-emitter-feedback.js";
 import { heldFirearm } from "./assets/arda/devices/held-firearm.js";
-import { isFirearm, knifeSlot } from "./assets/loadout/ui/device-tiles.js";
+import { isFirearm, knifeSlot, playableTiles } from "./assets/loadout/ui/device-tiles.js";
 import { getAvatarModel } from './avatar-model.js';
 import { devicePoseForPlayer, selectedProp, skinForPlayerDevice } from './loadout-model.js';
 import { colorRamp, emitterSurfaceLight, heldTexture, quantizeEmitterExposure, textureSize } from './loadout-material.js';
@@ -10,7 +12,7 @@ import { studyPoseOverlay } from './held-study-pose.js';
 import { acceptedLongUse, drawLongCell, firearmHandPose, longUseOffset } from './long-emitter-view.js';
 
 const sprites = new Map();
-const gunSprites = new Map();
+const handSprites = new Map();
 
 // The glove and grip overlap. Interpolate depth across each convex face so
 // the visible surface at the wrist does not depend on a whole face's midpoint.
@@ -68,18 +70,21 @@ function heldSprite(player, pose, directLight, unit) {
     if (study) return study;
   }
   const gun = isFirearm(player.activeSlot);
+  const blade = player.activeSlot >= knifeSlot;
   // Small canvases can reuse a lighter image. Keep the large hand views
   // separate so cosmetic changes cannot evict the other equipment.
   const resolution = unit < 400 ? 512 : 720;
-  const cache = gun ? gunSprites : sprites;
-  const key = [gun ? resolution : player.modelId,player.team,player.activeSlot,skinId,pose,exposure].join('/');
+  const cache = gun || blade ? handSprites : sprites;
+  const key = [gun || blade ? resolution : player.modelId,player.team,player.activeSlot,skinId,pose,exposure].join('/');
   if (cache.has(key)) return cache.get(key);
   const tool = selectedProp(player.activeSlot,skinId,pose);
   if (!tool) return null;
-  if (gun) {
-    const sprite = heldFirearm(tool, player.activeSlot, player.team, resolution);
-    if (gunSprites.size >= 20) gunSprites.delete(gunSprites.keys().next().value);
-    gunSprites.set(key,sprite);
+  if (gun || blade) {
+    const render = blade ? heldBlade : heldFirearm;
+    const sprite = render(tool, player.activeSlot, player.team, resolution);
+    // A full rotation through all equipped items should fit in one pass.
+    if (cache.size >= playableTiles.length) cache.delete(cache.keys().next().value);
+    cache.set(key,sprite);
     return sprite;
   }
   const model = getAvatarModel(player.modelId, player.team);
@@ -244,7 +249,7 @@ export class HeldDeviceView {
           player.activeSlot >= 15 || last.activeSlot >= 15)) {
         this.#pulsedAt = -Infinity;
         this.#emptyAt = -Infinity;
-        this.#drawAt = authoritativeLong ? now : -Infinity;
+        this.#drawAt = authoritativeLong || player.activeSlot >= knifeSlot ? now : -Infinity;
       }
       if (authoritativeLong) {
         const use = acceptedLongUse(player, last);
@@ -253,7 +258,11 @@ export class HeldDeviceView {
           this.#pulsedAt = now;
           this.#drawAt = this.#emptyAt = -Infinity;
         }
-      } else if (player.pulseSequence > last.pulseSequence) this.#pulsedAt = now;
+      } else if (player.pulseSequence > last.pulseSequence && !isAcceptedLongUse(player)) {
+        // A coalesced firearm receipt must not start a swing or a second reticle pulse.
+        this.#pulsedAt = now;
+        this.#drawAt = -Infinity;
+      }
       const ammo = player.longAmmo, previousAmmo = last.longAmmo;
       this.#pulseSequence = Math.max(this.#pulseSequence, player.pulseSequence ?? 0);
       if (ammo && (player.activeSlot !== last.activeSlot || ammo.reloadRemainingMs !== previousAmmo?.reloadRemainingMs ||
@@ -284,15 +293,23 @@ export class HeldDeviceView {
     const phase = (now-this.#walkStart)*.011;
     const motion = this.#reducedMotion.matches ? 0 : 1;
     let pivotX = sprite.gun ? Math.max(width*sprite.anchor, width-.94*unit) : width*.75;
+    // Keep enough forearm past the edge even at full extension on ultrawide screens.
+    if (sprite.blade) pivotX = Math.max(pivotX,width-.54*unit);
     let pivotY = height-unit*(sprite.gun ? .177 : .22);
     let carryAngle = 0;
+    if (motion && sprite.blade && !player.expansionActionProgress) {
+      const draw = 1 - smooth((now-this.#drawAt)/145);
+      pivotX += unit*.04*draw;
+      pivotY += unit*.112*draw;
+      carryAngle = .16*draw;
+    }
     if (motion && (sprite.gun || player.activeSlot >= knifeSlot)) {
       const stance = this.#carry.stance(now);
       const run = Math.max(0,stance), brace = Math.max(0,-stance);
       const lift = this.#carry.lift(now);
       pivotX += unit*(.029*run - .018*brace);
       pivotY += unit*(.024*run - .011*brace + lift);
-      carryAngle = (sprite.gun ? -.135 : -.075)*run - .65*lift;
+      carryAngle += (sprite.gun ? -.135 : -.075)*run - .65*lift;
       gait *= player.grounded === false ? 0 : 1 + .6*run - .55*brace;
     }
     let restX = pivotX + unit * left;
