@@ -1439,6 +1439,7 @@ function updateModeChoices(){
   archiveButton.hidden=hostSettings||!archived.length||!cities.length;
   archiveButton.disabled=connecting;
   archiveButton.setAttribute("aria-expanded",String(showArchive));
+  archiveButton.textContent=showArchive?"Hide archive":"Show archive";
   const shown=showArchive?[...cities,...archived]:cities;
   if(shown.length!==worldField.options.length||shown.some((world,i)=>world.key!==worldField.options[i].value)){
     const groups=[];
@@ -1586,8 +1587,10 @@ previewPicker.replaceChildren(...previewDevices.map(device=>new Option(device.la
 previewPicker.value="m4a4";
 const lobbyAccount=element("lobby-account");
 function saveAccountDraft(fromPlay){
-  const draft={fromPlay,name:nameField.value,room:roomField.value,mode:hostConfig?.mode??creationMode,
-    world:worldField.value||creationWorld,teamSize:sizeField.value,access:accessField.value,
+  // Ranked, objective modes and existing rooms can override the controls.
+  // Restore the player's own choices and reapply those limits on return.
+  const draft={fromPlay,name:nameField.value,room:roomField.value,mode:creationMode,
+    world:creationWorld,teamSize:preferredTeamSize,access:creationAccess,archiveOpen,
     modelId:selectedModel(),previewDevice:previewPicker.value};
   if(inviteRoom && draft.room.toUpperCase()===inviteRoom){
     draft.invite=inviteWorlds.length===1?{world:inviteWorlds[0]}:{};
@@ -1610,6 +1613,7 @@ function restoreAccountDraft(draft){
   const savedMode=draft.mode==="classic"?"casual":draft.mode;
   if(typeof savedMode==="string" && (!modeChoices.length||modeChoices.some(mode=>mode.key===savedMode)))creationMode=savedMode;
   creationWorld=typeof draft.world==="string"?draft.world:"";
+  archiveOpen=draft.archiveOpen===true;
   creationAccess=draft.access==="verified"?"verified":"open";
   if(Array.from(sizeField.options).some(option=>option.value===draft.teamSize))preferredTeamSize=sizeField.value=draft.teamSize;
   if(outfitLabels.has(draft.modelId))form.elements.namedItem("modelId").value=draft.modelId;
@@ -1640,8 +1644,14 @@ async function loadPreviewFinishes() {
   const finishes={};
   let ready=false;
   try {
-    const [state,session]=await Promise.all([readJson("/api/economy/state"),readJson("/api/identity/me")]);
-    const account=state.accounts[0];
+    const wallet=readJson("/api/economy/state").catch(error=>{
+      if(error.status===401)return null;
+      throw error;
+    });
+    const [state,session]=await Promise.all([wallet,readJson("/api/identity/me")]);
+    const account=state?.accounts[0];
+    // A first-time guest has no wallet and sees the default model.
+    if(!state && !session.authenticated && session.status==="guest")ready=true;
     if(account && account.id===state.profileId && (!session.authenticated || session.profileId===state.profileId)){
       ready=true;
       const equipped=account.equippedItemIdsBySlot??{1:account.equippedItemId};

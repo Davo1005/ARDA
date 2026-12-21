@@ -114,12 +114,12 @@ def reopen(directory, work):
     return record,web
 
 
-def exercise(work, record, web, captures):
+def exercise(work, record, web, captures, checkpoint=CHECKPOINT):
     from dispatch_mail import mailbox,play
     folder=work/'extracted'
     initial=hashes(folder)
     release=json.loads(package.git('show',record['commit']+
-                             ':game/verification/arda-worlds/'+CHECKPOINT+'/release.json'))
+                             ':game/verification/arda-worlds/'+checkpoint+'/release.json'))
     with mailbox() as sink, package.local_game(
             work,folder,package.environment(work),local_smtp_port=sink.server_address[1]) as game:
         result=package.smoke(game,web,release)
@@ -133,11 +133,13 @@ def exercise(work, record, web, captures):
 def main():
     parser=ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,required=True,help='New internal result folder')
+    parser.add_argument('--checkpoint',default=CHECKPOINT,help='Release manifest for the selected web revision')
     mode=parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--commit')
     mode.add_argument('--recheck',type=Path,help='Folder with previously tested archive and verification.json')
     args=parser.parse_args()
     require(__debug__,'Enable assertions')
+    require(re.fullmatch('[a-z0-9-]+',args.checkpoint),'Invalid checkpoint name')
     destination=args.out.resolve()
     require(not destination.exists(),'Use a new output directory')
     with TemporaryDirectory() as directory:
@@ -148,7 +150,7 @@ def main():
             record,web=reopen(args.recheck.resolve(),work)
         captures=work/'screens'
         captures.mkdir()
-        trial=exercise(work,record,web,captures)
+        trial=exercise(work,record,web,captures,args.checkpoint)
         if args.recheck:
             require(record['worlds']==trial['worlds'] and record['modes']==trial['modes'],
                     'Archive changed during replay')

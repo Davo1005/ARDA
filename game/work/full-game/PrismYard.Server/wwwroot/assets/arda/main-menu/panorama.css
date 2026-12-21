@@ -279,6 +279,17 @@ body:has(#panorama-stage):has(#lobby:not([hidden])) > .masthead {
 #lobby #panorama-desk .arda-mode small { color: var(--menu-muted); }
 #lobby #panorama-desk .arda-mode input { accent-color: #ffc08a; }
 #lobby #panorama-desk .entry-identity { grid-template-columns: 1fr; }
+/* Keep both selects aligned when the archive control appears below World. */
+#panorama-desk .room-settings { align-items: start; }
+#panorama-desk #world-archive { margin-top: 5px; }
+#lobby #panorama-desk #panorama-mode-menu summary:focus-visible { outline-offset: -2px; }
+#lobby #panorama-desk #panorama-mode-menu > summary { font-weight: 650; }
+#lobby #panorama-desk #panorama-mode-menu { margin-block-end: 5px; }
+#panorama-desk #world-archive[aria-expanded="true"] {
+  border-color: var(--menu-warm);
+  color: var(--menu-warm);
+}
+#lobby #panorama-desk #team-size:disabled { opacity: 1; color: var(--menu-muted); }
 #lobby #panorama-desk #arda-mode-options {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -288,6 +299,10 @@ body:has(#panorama-stage):has(#lobby:not([hidden])) > .masthead {
   margin: 0;
   border: 1px solid var(--menu-rule);
   border-radius: 2px;
+}
+/* Selecting the second or fourth entry leaves its preceding control alone. */
+#lobby #panorama-desk .arda-mode:nth-child(odd):has(+ .arda-mode input:checked) {
+  grid-column: 1 / -1;
 }
 #lobby #panorama-desk .arda-mode:has(:checked) {
   grid-column: 1 / -1;
@@ -343,6 +358,17 @@ body:has(#panorama-stage):has(#lobby:not([hidden])) > .masthead {
     text-align: left;
   }
   #panorama-rail { min-height: 48px; gap: 14px; }
+  #lobby #panorama-desk :is(.arda-mode label, details > summary, .text-button, .dark-button, select, input:not([type])) {
+    min-height: 44px;
+  }
+  #lobby #panorama-desk details > summary { padding-block: 11px; }
+  #panorama-desk :is(#lobby-signin-options a, #play-account:not([hidden])) {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 0 6px;
+  }
+  #panorama-desk #join-form .room-code-row button { height: 44px; }
   #panorama-rail :is(button,a) { min-height: 42px; font-size: 14px; }
   #lobby #panorama-desk, #lobby #panorama-social {
     position: static;
