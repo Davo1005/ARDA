@@ -272,7 +272,9 @@ export class HeldDeviceView {
     const scale=handScale(Math.min(width*.48,height*.76));
     const team=player.team;
     const queue=[];
-    for (const slot of [19,35,18,33,27]) {
+    // Keep the starter, knife and scoped rifle ahead of the next four
+    // switches. Send only one job at a time so a phase change can cancel it.
+    for (const slot of [19,35,18,33,27,24,26,30,25]) {
       if (playing && slot===player.activeSlot) continue;
       const skin=skinForPlayerDevice(player,slot);
       queue.push({slot,team,scale,skin});

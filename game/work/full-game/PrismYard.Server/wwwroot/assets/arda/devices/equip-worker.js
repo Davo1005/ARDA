@@ -12,6 +12,9 @@ const models=new Map([
   [18,[pistol,async id=>(await import("./finishes/five-seven/index.js")).getFiveSevenFinish(id)]],
   [19,[rifle,async id=>(await import("./finishes/m4a4/index.js")).getM4A4Finish(id)]],
   [20,[null,async id=>(await import("./finishes/r8-revolver/index.js")).getFinish(id)]],
+  [24,[null,async id=>(await import("./finishes/mp5-sd/index.js")).getMP5SDFinish(id)]],
+  [25,[null,async id=>(await import("./finishes/tec-9/index.js")).getTec9Finish(id)]],
+  [26,[null,async id=>(await import("./finishes/ump-45/index.js")).getUmp45Finish(id)]],
   [27,[sniper,async id=>(await import("./finishes/awp/index.js")).getAwpFinish(id)]],
   [30,[null,async id=>(await import("./finishes/galil-ar/index.js")).getFinish(id)]],
   [33,[wood,async id=>(await import("./finishes/ak-47/index.js")).getAK47Finish(id)]],
@@ -23,6 +26,9 @@ async function selection(slot,skin) {
   if (fast && skin) return fast[1](skin);
   if (fast?.[0]) return fast[0];
   if (!skin && slot===20) return (await import("./bases/r8-revolver.js")).default;
+  if (!skin && slot===24) return (await import("./bases/mp5-sd.js")).default;
+  if (!skin && slot===25) return (await import("./bases/tec-9.js")).default;
+  if (!skin && slot===26) return (await import("./bases/ump-45.js")).default;
   if (!skin && slot===30) return (await import("./bases/galil-ar.js")).default;
   // Only a returning player can request another slot. Resolve it through the
   // same catalogue as the HUD, never a path constructed from stored data.
