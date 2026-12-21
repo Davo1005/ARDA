@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="hy"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Կապի դադարը 8×8 խաղում</title>
+<style>
+:root{color-scheme:dark;--ink:#f5f2eb;--muted:#b2c3c8;--line:#324450;--mint:#77e1c9;--sand:#ffc183}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#0c141b;font:16px/1.65 "Segoe UI",Arial,sans-serif}
+main{width:min(1180px,92vw);margin:22px auto 4rem}
+header,nav,figcaption,footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header,footer{border-bottom:1px solid var(--line);padding:12px 0}
+header strong{font:750 20px/1.2 "Segoe UI",sans-serif;color:var(--mint);letter-spacing:.16em}
+.tag,output,td{font-variant-numeric:tabular-nums}
+.tag{font-size:14px;color:var(--muted)}
+h1,h2{line-height:1.25}
+h1{font-size:clamp(1.8rem,4vw,2.9rem);margin:34px 0 10px}
+h2{font-size:clamp(1.2rem,3vw,1.65rem);margin-top:2em}
+p{color:var(--muted);max-width:880px;margin:8px 0 18px}
+a{color:var(--mint);text-underline-offset:4px}
+nav{justify-content:start;margin:26px 0 16px}
+button{font:inherit;font-size:.95rem;color:var(--ink);border:1px solid #49616e;border-radius:2rem;padding:7px 16px;background:#101c25;cursor:pointer}
+button:hover{border-color:var(--mint)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+button[aria-pressed="true"]{color:#071f20;background:var(--mint);border-color:var(--mint);font-weight:bold}
+section{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+figure{margin:0;min-width:0}
+figcaption{color:var(--sand);font-weight:bold;padding:4px 0 10px}
+figure:nth-child(2) figcaption{color:var(--mint)}
+output{color:var(--ink);font-size:.91rem;font-weight:normal}
+img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+#note{color:var(--ink);font-size:1.05rem;margin:18px 0 30px}
+.scroller{overflow:auto;border-top:1px solid var(--line);margin-bottom:14px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+td,th{padding:12px 15px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:500;color:var(--muted)}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+td:first-child{color:var(--mint)}
+tr:last-child td:first-child{color:var(--sand)}
+small{display:block;font-size:.85rem;color:var(--muted);max-width:1000px}
+footer{border-top:1px solid var(--line);border-bottom:0;margin-top:35px;font-size:.9rem;padding-top:22px}
+@media(max-width:760px){section{grid-template-columns:1fr}main{margin-top:5px}nav{gap:6px}button{font-size:.82rem;padding:7px 11px}figcaption{font-size:.94rem}}
+</style></head>
+<body><main>
+<header><strong>ARDA</strong><span class="tag">21.12.2026 · Coil Market · 8 × 8</span></header>
+<h1>Երբ խաղը թարմացում չի ստանում</h1>
+<p>Խաղացողը վազում էր ու կրակում։ 1.15 վայրկյան նրա բրաուզերում պահեցինք սերվերի հաղորդագրությունները։ Մյուս 15 խաղացողները շարունակեցին ստանալ դրանք։ Երկու տարբերակներում էլ վարքը ստուգեցինք երկրորդ խաղացողի տեսանկյունից։</p>
+<nav aria-label="Փորձի պահը"><button data-step="pause" aria-pressed="false">Դադար</button><button data-step="resumed" aria-pressed="true">Կապի վերադարձ</button><button data-step="restored" aria-pressed="false">Վերալիցքավորում</button></nav>
+<section aria-label="Խաղի կադրեր">
+<figure><figcaption>Մինչև փոփոխությունը <output></output></figcaption><a href="browser/before/resumed.jpg"><img src="browser/before/resumed.jpg" width="1280" height="800" alt="Continuity տարբերակի խաղային կադրը"></a></figure>
+<figure><figcaption>Փոփոխությունից հետո <output></output></figcaption><a href="browser/after/resumed.jpg"><img src="browser/after/resumed.jpg" width="1280" height="800" alt="Safestop տարբերակի խաղային կադրը"></a></figure>
+</section>
+<p aria-live="polite" id="note"></p>
+<small>Սեղմիր նկարը՝ ամբողջ կադրը բացելու համար։ Կոճակների տակ երևում են խաղացողի բրաուզերի կադրերը։ Կրակոցների հաշվիչները վերցրել ենք մյուս խաղացողին հասած տվյալներից։</small>
+<h2>Երկու սենյակ, 32 խաղացող</h2>
+<p>Առանձին փորձով համեմատեցինք սերվերի բեռը։ Անցկացրինք ութ 90-վայրկյանանոց ռաունդ՝ զույգերով։ Բոլոր 3,072 կրակոցները ճիշտ հերթականությամբ հասան իրենց սենյակի բոլոր խաղացողներին։ Ութ կրկնախաղերն էլ սկսվեցին պատրաստ զենքով ու ամբողջական զինամթերքով։</p>
+<div class="scroller" tabindex="0" role="region" aria-label="Սերվերի չափումները">
+<table><thead><tr><th>Սեղմված կապեր</th><th>Տվյալներ, MiB/վ</th><th>Միջուկներ</th><th>Հիշողության հատկացում, MiB/վ</th><th>Կրակոց, p95 մվ</th></tr></thead>
+<tbody><tr><td>30 / 32</td><td>2.36</td><td>0.686</td><td>12.89</td><td>19.74</td></tr><tr><td>0 / 32</td><td>14.17</td><td>0.334</td><td>13.38</td><td>8.15</td></tr></tbody></table></div>
+<small>Թվերը երկու սենյակների ընդհանուր բեռն են ցույց տալիս։ Կրակոցների 95%-ի դեպքում վերջին խաղացողը հաստատումը ստացել է նշված ժամանակի ընթացքում։ Հիշողության հատկացումը մեկ վայրկյանում ստեղծված տվյալների ծավալն է։ Չափումները կատարվել են մեկ Windows համակարգչում։ Արտաքին ցանցում ուշացումը կարող է փոխվել։</small>
+<footer><a href="pairs/index.html">Կարճ փորձերի համեմատություն</a><a href="matches/report.json">Ռաունդների տվյալներ</a><a href="routes.json">24 քարտեզների ստուգումներ</a></footer>
+</main>
+<script>
+const results={"before":{"pause":{"pulseSequence":2,"sprinting":true,"crouching":false,"team":"amber","loaded":10,"reserve":24,"reloading":false},"resumed":{"pulseSequence":5,"sprinting":true,"crouching":false,"team":"amber","loaded":7,"reserve":24,"reloading":false},"restored":{"pulseSequence":6,"sprinting":false,"crouching":false,"team":"amber","loaded":12,"reserve":18,"reloading":false}},"after":{"pause":{"pulseSequence":2,"sprinting":false,"crouching":false,"team":"amber","loaded":10,"reserve":24,"reloading":false},"resumed":{"pulseSequence":2,"sprinting":false,"crouching":false,"team":"amber","loaded":10,"reserve":24,"reloading":false},"restored":{"pulseSequence":2,"sprinting":false,"crouching":false,"team":"amber","loaded":12,"reserve":22,"reloading":false}}};
+const info={
+  pause:'Խաղային տվյալների ուշացումից հետո նոր տարբերակն անջատեց վազքն ու ավտոմատ կրակը։',
+  resumed:'Թարմացումները վերականգնելուց հետո 750 մվ պահեցինք նույն կոճակները։ Նախորդ տարբերակում գրանցվեց 3 լրացուցիչ կրակոց։ Նորում կրակը վերսկսելու համար հարկավոր է նորից սեղմել կոճակը։',
+  restored:'Վերալիցքավորման ժամանակ վերաբացեցինք էջը։ Խաղացողը վերադարձավ իր թիմ և նորից վերալիցքավորեց զենքը։ Բոլոր դիտորդները տեսան նույն զինամթերքը։'
+};
+const buttons=document.querySelectorAll('button');
+function show(step){
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.step===step)));
+  document.querySelectorAll('figure').forEach((f,i)=>{
+    const side=i===0?'before':'after';
+    const data=results[side][step];
+    const path='browser/'+side+'/'+step+'.jpg';
+    f.querySelector('a').href=path;
+    f.querySelector('img').src=path;
+    f.querySelector('output').textContent=step==='restored'?data.loaded+' փամփուշտ · '+data.reserve+' պահեստում':data.pulseSequence+' կրակոց · '+(data.sprinting?'վազում է':'վազքը դադարել է');
+  });
+  document.querySelector('#note').textContent=info[step];
+}
+buttons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.step)));
+show('resumed');
+</script></body></html>

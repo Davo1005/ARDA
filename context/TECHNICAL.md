@@ -27,6 +27,10 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Relaybench checks · 21 December 2026
+
+Use [the archive checks](../game/verification/arda-worlds/relaybench/README.md#reproduce) after the input-freshness changes. The original ZIP was tested with 32 disposable players in pairs of simultaneous 8v8 matches. Development and archive assemblies have different digests. Both ran the 24-sector checks. RelayCounters is a QA-only .NET startup hook passed to one disposable child process. Do not include it in the launcher. Keep the current compression and queue limits while profiling the shared state serialization and per-socket sends. Use real WSS and independent devices to assess host capacity.
+
 ### Safestop checks · 21 December 2026
 
 The current local package is `.local-check/safestop-r4`. [Reproduce the tests](../game/verification/arda-worlds/safestop/README.md#repeat). Room snapshots include monotonic inputTimeMs, which the browser echoes as seenTimeMs. Refresh held movement and crouch every 160 ms. Stop held actions on a 500 ms gap. The 650 ms server deadline uses the time of the sample. Older clients and native actors omit the echo. After an interruption the observer uses the current remote location through one 50 ms tick to avoid blending through cover. Check browser-profile preferences after returning from a session or manual.

@@ -31,7 +31,10 @@ def movement(step):
 
 
 class Room:
-    def __init__(self,code,sessions,echo):
+    def __init__(self,code,sessions,echo,*,compressed_seats=15):
+        if type(compressed_seats) is not int or not 0<=compressed_seats<=N:
+            raise ValueError(f'compressed_seats must be an integer from 0 to {N}')
+        self.compressed_seats=compressed_seats
         self.code=code
         self.sessions=sessions
         self.echo=echo
@@ -59,10 +62,10 @@ class Room:
         for index,cookie in enumerate(self.sessions):
             address='ws'+url[4:]+f'/ws/{self.code}?size=8&world=tokyo&gameMode=casual&name=Courier{index}'
             ws=await stack.enter_async_context(connect(address,origin=url,proxy=None,
-                additional_headers={'Cookie':cookie},compression='deflate' if index<15 else None,
+                additional_headers={'Cookie':cookie},compression='deflate' if index<self.compressed_seats else None,
                 create_connection=Seat,close_timeout=2,max_queue=96))
             offer=ws.response.headers.get('Sec-WebSocket-Extensions','')
-            assert ('permessage-deflate' in offer and 'server_no_context_takeover' in offer)==(index<15)
+            assert ('permessage-deflate' in offer and 'server_no_context_takeover' in offer)==(index<self.compressed_seats)
             hello=json.loads(await asyncio.wait_for(ws.recv(),5))
             assert hello['type']=='welcome' and not hello.get('returned',False)
             self.sockets.append(ws)
@@ -213,8 +216,9 @@ def cpu(process):
     return value.user+value.system
 
 
-async def trial(url,sessions,process,index,room_count,echo):
-    rooms=[Room(f'SAFE-{index}-{i}',sessions[N*i:N*(i+1)],echo) for i in range(room_count)]
+async def trial(url,sessions,process,index,room_count,echo,*,compressed_seats=15):
+    rooms=[Room(f'SAFE-{index}-{i}',sessions[N*i:N*(i+1)],echo,compressed_seats=compressed_seats)
+           for i in range(room_count)]
     async with AsyncExitStack() as stack:
         try:
             for room in rooms:

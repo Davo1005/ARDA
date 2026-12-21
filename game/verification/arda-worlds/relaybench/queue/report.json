@@ -1,0 +1,140 @@
+{
+  "assembly": "fbda5cf4cc826dcee759941ebc96b9902af6fd074fc5ab199a73c639f645e435",
+  "runtime": "10.0.14",
+  "architecture": "X64",
+  "capacity": 32,
+  "room": {
+    "fastPackets": 12,
+    "slowPackets": [
+      {
+        "ms": 150,
+        "sequence": 0
+      },
+      {
+        "ms": 150,
+        "sequence": 1
+      },
+      {
+        "ms": 400,
+        "sequence": 1
+      },
+      {
+        "ms": 400,
+        "sequence": 2
+      },
+      {
+        "ms": 500,
+        "sequence": 2
+      }
+    ],
+    "overflowPrefixRetained": 32,
+    "returnedWithFreshQueue": true,
+    "welcomeBeforeState": true
+  },
+  "boundaries": {
+    "canceledWaitRecovered": true,
+    "peekNonDestructive": true,
+    "emptyCloseWokeReader": true,
+    "fullTailReplaced": true,
+    "overflowDrained": 32,
+    "writesAfterCloseIgnored": true,
+    "tickAgainstFullOrderedCloses": true
+  },
+  "stalled": {
+    "readers": 32,
+    "paused": 1,
+    "ticks": 40,
+    "tickMs": 50,
+    "firstOverflowMs": 1750,
+    "orderedOrdinalWithinBurst": 2,
+    "drainedAfterStall": 32,
+    "unaffectedDeliveries": 2232
+  },
+  "memory": {
+    "overwrittenAndDrainedPayloadsReleased": 3,
+    "queueStillOpen": true
+  },
+  "samples": {
+    "seats": 32,
+    "hz": 20,
+    "seconds": 120,
+    "burstEveryTicks": 5,
+    "scenarios": [
+      {
+        "drainEveryMs": 50,
+        "burst": 0,
+        "offered": 76800,
+        "delivered": 76800,
+        "coalesced": 0,
+        "peakDepth": 1,
+        "bytes": [
+          1843200,
+          1843200,
+          1843200
+        ],
+        "bytesPerDelivered": 24,
+        "bytesPerSimulatedSecond": 15360
+      },
+      {
+        "drainEveryMs": 500,
+        "burst": 0,
+        "offered": 76800,
+        "delivered": 7680,
+        "coalesced": 69120,
+        "peakDepth": 1,
+        "bytes": [
+          184320,
+          184320,
+          184320
+        ],
+        "bytesPerDelivered": 24,
+        "bytesPerSimulatedSecond": 1536
+      },
+      {
+        "drainEveryMs": 50,
+        "burst": 4,
+        "offered": 138240,
+        "delivered": 138240,
+        "coalesced": 0,
+        "peakDepth": 5,
+        "bytes": [
+          3317760,
+          3317760,
+          3317760
+        ],
+        "bytesPerDelivered": 24,
+        "bytesPerSimulatedSecond": 27648
+      },
+      {
+        "drainEveryMs": 500,
+        "burst": 4,
+        "offered": 138240,
+        "delivered": 76800,
+        "coalesced": 61440,
+        "peakDepth": 10,
+        "bytes": [
+          1843200,
+          1843200,
+          1843200
+        ],
+        "bytesPerDelivered": 24,
+        "bytesPerSimulatedSecond": 15360
+      },
+      {
+        "drainEveryMs": 1000,
+        "burst": 4,
+        "offered": 138240,
+        "delivered": 76800,
+        "coalesced": 61440,
+        "peakDepth": 20,
+        "bytes": [
+          1843200,
+          1843200,
+          1843200
+        ],
+        "bytesPerDelivered": 24,
+        "bytesPerSimulatedSecond": 15360
+      }
+    ]
+  }
+}
