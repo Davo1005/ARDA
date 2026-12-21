@@ -142,6 +142,13 @@ mute.checked=audio.muted;
 volume.value=String(Math.round(audio.volume*100));
 mute.addEventListener("change",()=>audio.setMuted(mute.checked));
 volume.addEventListener("input",()=>audio.setVolume(Number(volume.value)/100));
+// Another open tab can change mute or the two environment switches while
+// this one is in a match. Reflect those choices without echoing a new write.
+window.addEventListener("storage",event=>{
+  if(event.storageArea!==localStorage || !audio.restoreSettings(event.key))return;
+  mute.checked=element("lobby-mute").checked=audio.muted;
+  volume.value=element("lobby-volume").value=String(Math.round(audio.volume*100));
+});
 let lobbyProfileId, outfitEdited=Boolean(accountReturn?.modelId);
 let suggestedName="", nameEdited=Boolean(accountReturn?.name);
 nameField.addEventListener("input",()=>{nameEdited=true;});
@@ -2293,14 +2300,15 @@ function updatePhase(state,previousPhase) {
   const sharing=roomShare.contains(document.activeElement);
   setRoomShare(state.phase==="waiting"?identity.room:null);
   const readingHistory = element("round-history")?.contains(document.activeElement);
-  showRoundStart(state.phase==="playing");
+  const resuming=!previousPhase && identity?.returned===true;
+  showRoundStart(state.phase==="playing" && !resuming);
   restart.removeAttribute("aria-disabled");
   element("aim").hidden=state.phase!=="playing";
   element("pulse-status").hidden=state.phase!=="playing";
   element("released").hidden=true;hideFeedback();
   element("waiting-teams").hidden=state.phase!=="waiting";
   if(state.phase==="playing"){
-    element("announcer").textContent="Round started. "+modeName(roomConfig.mode)+".";
+    element("announcer").textContent=(resuming?"Reconnected. ":"Round started. ")+modeName(roomConfig.mode)+".";
     if(!postRoundShop.open && !manual.open && !readingHistory && (sharing||previousPhase==="finished"||card.contains(document.activeElement)||document.activeElement===document.body))canvas.focus({preventScroll:true});
     card.hidden=true;
     restart.hidden=true;

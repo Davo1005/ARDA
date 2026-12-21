@@ -38,9 +38,7 @@ async function loadCues(context, indexUrl, names) {
 
 export class GameAudio {
     constructor() {
-        const prefs = readSettings();
-        this.volume = Number.isFinite(prefs.volume) ? Math.max(0, Math.min(1, prefs.volume)) : 0.65;
-        this.muted = prefs.muted === true;
+        this.readMix();
         this.players = new Map();
         this.voices = new Set();
         this.seenTeamPings = new Set();
@@ -81,6 +79,20 @@ export class GameAudio {
         }
     }
 
+    readMix() {
+        const prefs = readSettings();
+        this.volume = Number.isFinite(prefs.volume) ? Math.max(0, Math.min(1, prefs.volume)) : 0.65;
+        this.muted = prefs.muted === true;
+    }
+
+    restoreSettings(key) {
+        this.environment.restoreSettings(key);
+        if (key !== null && key !== settingsKey) return false;
+        this.readMix();
+        this.applyGain();
+        return true;
+    }
+
     setVolume(value) {
         if (!Number.isFinite(value)) return;
         this.volume = Math.max(0, Math.min(1, value));
@@ -92,9 +104,13 @@ export class GameAudio {
         this.saveSettings();
     }
 
-    saveSettings() {
+    applyGain() {
         if (this.master) this.master.gain.value = this.muted ? 0 : this.volume;
         if (this.muted || this.volume === 0) this.environment.stop();
+    }
+
+    saveSettings() {
+        this.applyGain();
         try { globalThis.localStorage.setItem(settingsKey, JSON.stringify({ muted: this.muted, volume: this.volume })); }
         catch { /* The current page still uses the selected mix when storage is unavailable. */ }
     }

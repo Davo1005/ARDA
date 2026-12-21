@@ -132,9 +132,16 @@ export function createTouchActions() {
         // After an aim swipe Chrome can deliver down and up without a click.
         // Give the native click priority. A cancel, reset or another press
         // invalidates this exact gesture, including reused pointer IDs.
+        // A fallback must not reclaim focus after the player moves to a
+        // different control, even when focus returns before the timer runs.
+        const focused=document.activeElement;
+        const moved=()=>{if(document.activeElement!==focused)press.focusMoved=true};
+        document.addEventListener("focusin",moved,true);
         setTimeout(()=>{
-          if(presses.get(event.pointerId)!==press || press.multiple)return;
+          document.removeEventListener("focusin",moved,true);
+          if(presses.get(event.pointerId)!==press)return;
           presses.delete(event.pointerId);
+          if(press.multiple || press.focusMoved || document.hidden || document.activeElement!==focused)return;
           if(button.contains(document.elementFromPoint(event.clientX,event.clientY)))action(event);
         },80);
       }

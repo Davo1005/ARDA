@@ -69,13 +69,7 @@ function spatialize(pan,level,position,player,yaw,gain,time) {
 export class SectorAudio {
     constructor(game) {
         this.game=game;
-        this.bed=false;
-        this.steps=false;
-        try {
-            const saved=JSON.parse(globalThis.localStorage?.getItem(preferences) ?? '{}');
-            this.bed=saved.bed===true;
-            this.steps=saved.steps===true;
-        } catch { /* A fresh visit uses the silent mix. */ }
+        this.readMix();
         this.nodes=[];
         this.sources=[];
         this.strikes=new Set();
@@ -99,6 +93,24 @@ export class SectorAudio {
         else connect();
         doc.addEventListener('visibilitychange',()=>{if(doc.hidden)this.stop();});
         globalThis.addEventListener?.('pagehide',()=>this.stop());
+    }
+
+    readMix() {
+        let saved;
+        try { saved=JSON.parse(globalThis.localStorage?.getItem(preferences) ?? '{}'); }
+        catch { /* A fresh visit uses the silent mix. */ }
+        this.bed=saved?.bed===true;
+        this.steps=saved?.steps===true;
+    }
+
+    restoreSettings(key) {
+        if(key!==null && key!==preferences)return;
+        this.stop();
+        this.readMix();
+        for(const [id,setting] of [['sector-bed','bed'],['sector-steps','steps']]){
+            const input=globalThis.document?.getElementById(id);
+            if(input)input.checked=this[setting];
+        }
     }
 
     start(view,profile) {

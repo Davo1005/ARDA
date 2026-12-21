@@ -1,10 +1,16 @@
+import { face } from "../../../depot/geometry.js";
+import { stroke, top, heel } from "./service-detail.js";
 import { shape } from "./exterior.js";
-import { satin, shell, cylinder, matte, blued, paint, pin, rail, hoop } from "./rifle-detail.js";
+import { satin, shell, cylinder, blued, paint, pin, rail, hoop } from "./rifle-detail.js";
 
 const art=satin("p90",{
-  skinPanel:"#393f3f", skinTrim:"#575e5f", skinFront:"#373c3d",
-  shell:"#272d2d", smoked:"#3a3228", amber:"#736044", light:"#987f56",
-  tint:"#61503c", highlight:"#967e60", lens:"#345662"
+  skinPanel:"#444a4b", skinTrim:"#626869", skinFront:"#404748",
+  shell:"#313738", smoked:"#3f3429", amber:"#95744d", light:"#a7855e",
+  tint:"#68503a", highlight:"#b89769", bronze:"#785337", umber:"#4c3b2b",
+  resin:"#655643", resinLip:"#998368", gold:"#d5af75", ink:"#181f21",
+  graphite:"#202527", polymer:"#34393a", polymerEdge:"#575d5d", polymerShade:"#1d2326",
+  rubberLip:"#464b4c", steelBlue:"#485158", slate:"#363e43", brushed:"#868f92",
+  nickel:"#a0a5a3", optic:"#1b292e", lens:"#345662", dot:"#fc9049", glint:"#9ad9d7"
 });
 art.gripCenter=[0,0,-.035];
 
@@ -63,11 +69,20 @@ for(let i=0;i<21;i++){
   const z=-21.84+i*1.42, shade=i%4===0?"light":"amber";
   paint(art,3.28,[[z,12.41],[z+.9,12.41],[z+1.14,13.75],[z+.19,13.75]],shade);
   paint(art,3.31,[[z+.12,13.14],[z+.71,13.1],[z+.85,13.56],[z+.24,13.58]],"highlight");
-  shape(art,[[z,14.83],[z+.91,14.83],[z+.88,15.04],[z+.12,15.04]],4.28,"tint",shade);
+  // Overlapping translucent-looking layers, with the thin bright edge
+  // turning over the shoulder of each form in the smoked top window.
+  top(art,14.963,"umber",[[z,-2.14],[z+1.16,-2.14],[z+1.2,1.64],[z+.21,1.95]]);
+  top(art,14.98,shade,[[z+.18,-1.97],[z+1.02,-1.97],[z+1.07,1.37],[z+.78,1.88],
+    [z+.39,1.84],[z+.16,1.32]]);
+  top(art,14.998,"bronze",[[z+.18,1.16],[z+1.05,1.17],[z+.74,1.97],[z+.43,1.92]]);
+  top(art,15.012,"highlight",[[z+.33,-1.67],[z+.56,-1.69],[z+.68,1.14],[z+.44,1.09]]);
+  top(art,15.026,"gold",[[z+.13,-1.98],[z+1.08,-1.99],[z+1.15,-1.78],[z+.13,-1.79]]);
+  top(art,15.031,"tint",[[z+.16,-1.79],[z+1.12,-1.78],[z+1.08,-1.58],[z+.17,-1.56]]);
+  paint(art,3.328,[[z+.14,12.36],[z+.91,12.36],[z+.97,12.57],[z+.19,12.55]],"bronze");
 }
 for (const z of [-23.22,-16.1,-6.02,3.93,8.88])
   shell(art,[[z,11.72,15.08,3.42],[z+.64,11.72,15.08,3.42]],"oxide","metal","graphite","inset");
-cylinder(art,12.47,[[-25.86,1.14],[-23.27,1.14]],matte);
+cylinder(art,12.47,[[-25.86,1.14],[-23.27,1.14]],blued);
 
 // Elevated optical bridge leaves a visible channel under its hood.
 for(const x of [-3.32,3.32]){
@@ -76,11 +91,113 @@ for(const x of [-3.32,3.32]){
   shape(art,[[11.61,10.31],[12.79,10.77],[13.37,13.03],[12.19,13.25]],3.02,"graphite","inset",x);
 }
 rail(art,4.54,19.46,17.12,6.43,10);
-shell(art,[[5.41,17.92,20.24,2.67],[6.38,17.92,21.75,2.74],[14.61,17.92,21.75,2.74],
-  [16.67,17.89,20.34,2.34]],"inset","metal","graphite","oxide");
+shell(art,[[5.41,17.92,20.24,2.67],[6.38,17.92,21.75,2.74],[13.43,17.92,21.75,2.74],
+  [14.64,17.92,21.37,2.64],[16.67,17.89,20.34,2.34]],"inset","metal","graphite","oxide");
 hoop(art,6.08,20.13,2.14,1.64,1.67);
 cylinder(art,20.13,[[5.13,1.65],[5.9,1.65]],"oxide","lens");
 paint(art,2.82,[[7.54,19.32],[13.55,19.32],[13.69,20.56],[7.56,20.56]],"recess");
 pin(art,10.63,19.93,1.07,2.85);
+
+
+// Broad moulded heel with an inset shoulder pad and scalloped flank.
+// The upper latch and narrow centre seam are closest to the camera.
+heel(art,-30.036,-4.1,10.2,2.27);
+shell(art,[[-28.19,11.73,12.14,2.32],[-27.39,11.61,12.72,2.59],
+  [-25.97,11.75,12.81,2.52],[-24.19,11.86,12.21,2.02]],
+  "polymerShade","rubberLip","polymer","inset");
+for(const s of [-1,1]){
+  top(art,12.83,"polymerShade",[[-27.21,s*.84],[-26.04,s*.82],[-26.08,s*1.61],[-27.3,s*1.64]]);
+  top(art,12.842,"polymerEdge",[[-27.26,s*1.46],[-26.09,s*1.41],[-26.14,s*1.57],[-27.23,s*1.62]]);
+  top(art,15.06,"resin",[[-22.29,s*2.21],[8.65,s*2.21],[8.51,s*2.39],[-22.19,s*2.4]]);
+  top(art,15.067,"resinLip",[[-21.76,s*2.06],[7.78,s*2.06],[7.32,s*2.16],[-21.68,s*2.18]]);
+  top(art,15.075,"highlight",[[-16.02,s*1.57],[-6.19,s*1.41],[-7.47,s*1.54],[-14.62,s*1.68]]);
+}
+for(const z of [-27.11,-26.79,-26.47,-26.15])
+  top(art,12.836,"inset",[[z,-.7],[z+.12,-.7],[z+.09,.7],[z,.7]]);
+paint(art,4.424,[[-25.78,5.42],[-24.12,4.35],[-22.54,4.49],[-22.32,9.29],[-25.68,9.29]],"polymerShade");
+paint(art,4.445,[[-25.49,5.62],[-24.05,4.7],[-22.89,4.76],[-22.67,8.97],[-25.52,8.97]],"polymer");
+stroke(art,4.461,"rubberLip",.19,[[-25.78,5.32],[-24.18,4.14],[-22.52,4.27]]);
+for(let i=0;i<5;i++){
+  const y=5.6+i*.68;
+  stroke(art,4.473,"graphite",.28,[[-25.16,y],[-23.26,y+.24]]);
+}
+stroke(art,4.428,"rubberLip",.18,[[-25.94,10.59],[-23.01,10.57],[-22.21,10.12]]);
+pin(art,-24.18,9.96,.47,4.471);
+stroke(art,3.197,"polymerShade",.22,[[-17.44,-5.85],[-11.6,-6.16],[7.24,-6.19],[11.57,-5.61]]);
+stroke(art,3.203,"rubberLip",.13,[[-17.13,-5.06],[-13.63,-4.52],[6.48,-4.56]]);
+stroke(art,2.988,"polymerEdge",.124,[[-9.61,-3.13],[-5.89,3.54],[-1.39,3.36]]);
+for(let i=0;i<5;i++){
+  const z=-8.62+.66*i,y=-2.46+1.09*i;
+  stroke(art,2.987,"rubberLip",.117,[[z+.27,y+.42],[z+3.41,y+.32]]);
+}
+stroke(art,3.606,"rubberLip",.18,[[10.61,-3.16],[13.51,-3.64],[17.19,-1.28],[18.99,2.51]]);
+stroke(art,3.611,"polymerShade",.24,[[13.47,2.62],[18.04,3.25]]);
+pin(art,16.39,1.21,.56,3.61);
+// Front and rear lips separate the tinted cap from the metal shim.
+stroke(art,3.353,"resinLip",.135,[[-22.07,14.11],[-8.96,14.08],[3.91,14.11]]);
+stroke(art,3.349,"umber",.23,[[-22.01,12.26],[-8.66,12.26],[3.96,12.23]]);
+for(const z of [-23.22,-16.1,-6.02,3.93,8.88]){
+  top(art,15.111,"slate",[[z+.09,-2.47],[z+.52,-2.48],[z+.53,2.47],[z+.08,2.46]]);
+  top(art,15.133,"bevel",[[z+.09,-2.46],[z+.19,-2.44],[z+.21,2.46],[z+.07,2.46]]);
+  stroke(art,3.449,"metal",.11,[[z+.16,12.51],[z+.16,14.32]]);
+}
+stroke(art,4.071,"inset",.24,[[-10.16,6.44],[-9.14,5.81],[10.24,5.89],[11.75,6.75]]);
+stroke(art,4.081,"polymerEdge",.108,[[-9.56,5.75],[-9.1,5.58],[9.72,5.61]]);
+stroke(art,4.054,"metal",.106,[[-10.93,9.83],[-6.59,9.84],[-2.84,9.87]]);
+for(const [z,w] of [[-9.29,.18],[-8.88,.41],[-8.26,.16],[-7.85,.29],[-7.41,.32],[-6.92,.15],[-6.48,.41]])
+  paint(art,4.063,[[z,8.39],[z+w,8.39],[z+w,8.93],[z,8.93]],"bevel");
+for(const z of [27.03,28.82])
+  cylinder(art,9.27,[[z,1.92],[z+.31,1.92]],"slate","metal",10);
+// Step the rim of the hood around the blue-green glass. The off-centre
+// glint is reflected light, independent of the actual aiming reticle.
+function rear(z,material,points){
+  face(art.mesh,material,points.map(([x,y])=>[x*.008,y*.008,z*.008]));
+}
+const arc=(r,i)=>[r*Math.cos(i*Math.PI/8),20.13+r*Math.sin(i*Math.PI/8)];
+for(let i=0;i<16;i++){
+  for(const [z,outer,inner,mat] of [[5.119,1.71,1.51,i<8?"brushed":"oxide"],
+    [5.103,1.51,1.34,i<8?"inset":"bevel"],[5.097,1.34,1.24,"ink"]]){
+    rear(z,mat,[arc(outer,i),arc(inner,i),arc(inner,i+1),arc(outer,i+1)]);
+  }
+  if(i<5)rear(5.09,"glint",[arc(1.08,i),arc(.94,i),arc(.94,i+1),arc(1.08,i+1)]);
+}
+for(const [z,r,m] of [[-25.88,.93,"metal"],[-25.91,.77,"ink"],[-25.93,.54,"bevel"]])
+  rear(z,m,Array.from({length:10},(_,i)=>[r*Math.cos(i*Math.PI/5),12.47+r*Math.sin(i*Math.PI/5)]));
+rear(-25.95,"seam",[[-.44,12.44],[.39,12.19],[.46,12.42],[-.39,12.68]]);
+rear(5.074,"dot",[[-.12,20.13],[0,20.25],[.12,20.13],[0,20.01]]);
+for(const s of [-1,1]){
+  top(art,21.783,"metal",[[6.49,s*1.52],[13.28,s*1.56],[12.41,s*1.73],[7.28,s*1.76]]);
+  rear(5.395,"steelBlue",[[s*1.89,18.43],[s*2.28,18.43],[s*2.28,19.41],[s*1.89,19.84]]);
+}
+for(let i=0;i<10;i++){
+  const z=4.54+i*1.492;
+  top(art,18.199,"metal",[[z+.25,-3.13],[z+.36,-3.12],[z+.41,3.13],[z+.28,3.09]]);
+}
+stroke(art,2.875,"steelBlue",.17,[[6.79,21.03],[13.26,21.04],[14.73,20.57]]);
+stroke(art,2.893,"oxide",.24,[[7.41,19.03],[13.48,19.05]]);
+stroke(art,3.901,"metal",.17,[[4.28,11.74],[5.22,14.93],[8.49,17.39],[18.21,17.39]]);
+stroke(art,3.898,"inset",.32,[[5.42,12.19],[6.13,14.21],[8.71,16.43]]);
+pin(art,6.65,12.74,.67,3.917);
+pin(art,18.27,13.14,.57,3.917);
+
+// Shallow hand-scallops echo the silhouette of the forward web.
+stroke(art,3.589,"polymerEdge",.14,[[9.77,3.97],[11.28,2.94],[15.75,3.43],[18.8,4.17]]);
+stroke(art,3.61,"polymerShade",.24,[[10.76,3.78],[11.54,3.29],[15.5,3.77]]);
+for(let i=0;i<4;i++){
+  const z=16.34+i*1.24;
+  stroke(art,3.934,"polymerEdge",.11,[[z,6.42],[z+.73,6.43],[z+.93,7.83]]);
+}
+for(let i=0;i<4;i++){
+  const z=8.18+i*1.24;
+  top(art,21.797,"inset",[[z,-1.23],[z+.42,-1.24],[z+.36,1.22],[z,1.19]]);
+}
+stroke(art,4.465,"polymerShade",.25,[[-25.91,3.16],[-25.62,3.83],[-22.76,3.93]]);
+stroke(art,4.476,"polymerEdge",.17,[[-25.83,1.41],[-24.93,.66],[-22.64,.72]]);
+for(const z of [-21.69,-21.26,-20.83]){
+  stroke(art,4.423,"rubberLip",.16,[[z,6.68],[z+.37,8.46]]);
+}
+pin(art,-14.71,8.08,.41,3.982);
+stroke(art,3.991,"polymerEdge",.126,[[-15.32,9.34],[-13.33,9.45],[-12.69,9.18]]);
+stroke(art,4.023,"polymerShade",.19,[[-15.61,6.91],[-13.67,6.83],[-13.01,7.13]]);
 
 export default art;
