@@ -197,6 +197,9 @@ internal sealed partial class GameRoom(string code, WorldDefinition world, int t
                     PlaceTeamPing(player);
                     break;
                 case "restart" when phase == "finished":
+                    // A reserved player still belongs to this series. A premature restart
+                    // would erase the completed rounds before that player can return.
+                    if (!matchCompleted && series.Winner is null && returns.HeldCount > 0) break;
                     if (players.Count == capacity && !matchCompleted && series.Winner is null)
                     {
                         series.NextRound();

@@ -1895,9 +1895,7 @@ function resumeControls() {
 }
 function updateControlHint() {
   if(snapshot?.phase==="finished"){
-    element("control-hint").textContent=continuesSeries(snapshot)
-      ? "Select Next round to continue the series."
-      : "Select Play again to start a new match.";
+    element("control-hint").textContent=restartAction(snapshot).hint;
     return;
   }
   const player=snapshot?.players.find(p=>p.id===identity?.id);
@@ -2144,8 +2142,28 @@ function hasSeries(state) {
   return Boolean(state.series) && mode!=="casual" && mode!=="gun-game";
 }
 
-function continuesSeries(state) {
-  return hasSeries(state) && !state.matchCompleted && !state.series.winner;
+function restartAction(state) {
+  if(hasSeries(state) && !state.matchCompleted && !state.series.winner){
+    if(state.heldCount>0){
+      return {label:"Waiting for return",blocked:true,
+        hint:"A player disconnected. The series can continue when all players return."};
+    }
+    if(state.activeCount===state.roomConfig.teamSize*2){
+      return {label:"Next round",hint:"Select Next round to continue the series."};
+    }
+  }
+  return {label:"Play again",hint:"Select Play again to start a new match."};
+}
+
+function updateRestartAction(state) {
+  const {label,blocked,hint}=restartAction(state);
+  const button=element("restart");
+  replayKeysDown.clear();
+  element("restart-label").textContent=label;
+  if(blocked)button.setAttribute("aria-disabled","true");
+  else button.removeAttribute("aria-disabled");
+  element("control-hint").textContent=hint;
+  return hint;
 }
 
 function updateMatchClock(state,player) {
@@ -2208,7 +2226,7 @@ function updatePhase(state,previousPhase) {
     element("phase-label").textContent=hasSeries(state)?"Round "+state.series.round+" finished":"Match finished";
     element("phase-title").textContent=state.winner?teamName(state.winner)+" wins!":"Round drawn";
     element("phase-detail").textContent=zoneResultReason(state)??("Final score · Cyan "+state.scores.cyan+" — "+state.scores.amber+" Amber");
-    element("restart-label").textContent=continuesSeries(state)?"Next round":"Play again";
+    updateRestartAction(state);
     restart.hidden=false;
     if(!postRoundShop.open && !manual.open && !readingHistory)restart.focus({preventScroll:true});
   }
@@ -2223,6 +2241,8 @@ function updatePhase(state,previousPhase) {
       ". Series wins. Cyan "+wins.cyan+", Amber "+wins.amber+".";
     if(roomConfig.mode==="zone-control")announcement+=" "+element("phase-detail").textContent;
     if(!seriesResult.hidden)announcement+=" "+seriesResult.textContent;
+    const action=restartAction(state);
+    if(action.blocked)announcement+=" "+action.hint;
   }
   element("announcer").textContent=announcement;
 }
@@ -2279,6 +2299,9 @@ function applyState(state) {
   const owner=state.zone?.status==="controlled"?state.zone.owner:null;
   if(zoneRound&&!badge.hidden&&badge.dataset.team!==owner)hideFeedback();
   if(changed)updatePhase(state,old?.phase);
+  else if(state.phase==="finished" && (old.heldCount!==state.heldCount || old.activeCount!==state.activeCount)){
+    element("announcer").textContent=updateRestartAction(state);
+  }
   else if(old.scores.cyan!==state.scores.cyan||old.scores.amber!==state.scores.amber){
     const team=state.scores.cyan>old.scores.cyan?"cyan":"amber";
     if(!zoneRound||owner===team){

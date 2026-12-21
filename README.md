@@ -8,7 +8,7 @@ With Git, Python 3 and the .NET 10 SDK installed, run `python tools/run_local.py
 
 ## Play
 
-The default M4A4 and the other 16 firearms and four Chroma knives are available under **Open loadout**. Hold the right mouse button with the AWP for a 3× scope. Move with WASD, hold Shift to sprint, and hold Ctrl or C to crouch. Press J to jump and K to equip the Chroma Crescent. Each knife adds 18% to ground speed. A jump keeps its takeoff multiplier until landing. Hold Space or the captured primary mouse button for automatic fire. Single-shot weapons fire once per press. Use R to reload. Switching weapons cancels the reload. See the [current checks](game/verification/arda-worlds/roundtrip/README.md), [before and after views](game/verification/arda-worlds/roundtrip/index.html) and [release plan](tasks/engineering/release-dec24.md).
+The default M4A4 and the other 16 firearms and four Chroma knives are available under **Open loadout**. Hold the right mouse button with the AWP for a 3× scope. Move with WASD, hold Shift to sprint, and hold Ctrl or C to crouch. Press J to jump and K to equip the Chroma Crescent. Each knife adds 18% to ground speed. A jump keeps its takeoff multiplier until landing. Hold Space or the captured primary mouse button for automatic fire. Single-shot weapons fire once per press. Use R to reload. Switching weapons cancels the reload. See the [current checks](game/verification/arda-worlds/continuity/README.md), [before and after views](game/verification/arda-worlds/continuity/index.html) and [release plan](tasks/engineering/release-dec24.md).
 
 ## Windows without Python
 

@@ -27,9 +27,13 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Continuity checks · 21 December 2026
+
+The current local package is `.local-check/continuity-r3`. [Reproduce the checks](../game/verification/arda-worlds/continuity/README.md#reproduce). Preserve a held seat in unfinished series. Handle changes to the held and active counts even when phase and round ID stay fixed. The shared renderer participates in 11 city map versions. Check each release manifest before comparing routes. Keep fresh archive data and saved profiles separate.
+
 ### Roundtrip checks · 21 December 2026
 
-The current local package is `.local-check/roundtrip-r2`. [Run the snapshot check](../game/verification/arda-worlds/roundtrip/README.md#reproduce). Round reset clears old shot deadlines. Keep spawn and equipment transitions gated. Check that the HUD reads the server's series result. The negotiated state filter in GameConnection defaults to uncompressed sends. When changing the state envelope, repeat the [16-seat mixed-client test](../game/verification/arda-worlds/roundtrip/network/README.md). Profile server CPU before increasing room count.
+Roundtrip used `.local-check/roundtrip-r2`. [Run the snapshot check](../game/verification/arda-worlds/roundtrip/README.md#reproduce). Round reset clears old shot deadlines. Keep spawn and equipment transitions gated. Check that the HUD reads the server's series result. The negotiated state filter in GameConnection defaults to uncompressed sends. When changing the state envelope, repeat the [16-seat mixed-client test](../game/verification/arda-worlds/roundtrip/network/README.md). Profile server CPU before increasing room count.
 
 ### Trigger checks · 21 December 2026
 

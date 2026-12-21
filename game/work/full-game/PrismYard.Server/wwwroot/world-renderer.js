@@ -391,6 +391,14 @@ function poseMatrices(rival,now,rig,heightAt) {
   const stride=rival.grounded===false?0:(rival.walkAmount??0);
   const walkPose=sampleAvatarPose(rival.modelId ?? rival.model ?? "fitter",now/1000,rival.walkPhase??0,stride,rival.radioInHand ? 0 : rival.activeSlot);
   const pose=(rival.radioInHand || reducedMotion?.matches) ? walkPose : applyExpansionArmPose(walkPose,rival);
+  const ammo=rival.longAmmo;
+  let reloadTilt=0;
+  if(ammo?.reloading && !rival.radioInHand && !reducedMotion?.matches &&
+     isFirearm(rival.activeSlot) && ammo.reloadRemainingMs>0 && ammo.reloadRemainingMs<ammo.reloadDurationMs){
+    const progress=1-ammo.reloadRemainingMs/ammo.reloadDurationMs;
+    reloadTilt=-.42*Math.sin(Math.PI*progress)**2;
+    if(!rig.longHands)pose.upperArmR[0]+=reloadTilt;
+  }
   if(rival.crouching){
     pose.torso[0]+=.15;
     pose.head[0]-=.12;
@@ -421,7 +429,13 @@ function poseMatrices(rival,now,rig,heightAt) {
     }
   }
   if(rig.longHands && !rival.radioInHand){
-    const torso=matrices[rig.longHands.torso];
+    let torso=matrices[rig.longHands.torso];
+    if(reloadTilt){
+      // Rotate both grips together around the line between the shoulders.
+      const [,y,z]=rig.joints.find(j=>j.id==="upperArmR").pivot;
+      const turn=jointTransform([0,y,z],[reloadTilt,0,0]);
+      torso=compose(torso,compose(turn,jointTransform([0,-y,-z],[0,0,0])));
+    }
     for(const [index,local] of rig.longHands.arms)matrices[index]=compose(torso,local);
   }
   // The leg swing can lift both ankles. Keep the supporting sole planted during a grounded stride.

@@ -71,7 +71,7 @@ def player_checks(before, after):
                 for tag, data in zip(BOTH, (before, after))}, edges=drops, tallBarrier=after['60']['highBarrier'])
 
 
-def verify(root, packages):
+def verify(root, packages, candidate_versions=None):
     def load(name):
         data = read(root / (name + '.json'))
         if name in ('before-nav', 'after-nav'):
@@ -83,12 +83,18 @@ def verify(root, packages):
     assert hashes[0] == previous['assemblies']['after'] and hashes[0] != hashes[1]
     old, new = [load(tag + '-exercise') for tag in BOTH]
     assert [old['server'], new['server']] == hashes
-    assert old['sectors'] == new['sectors'] and len(new['sectors']) == 24
     sectors = new['sectors']
-    assert all(row['starts'] == 160 and row['traversals'] == 80 for row in sectors)
-    versions = {row['key']: row['mapRevision'] for row in sectors}
-    assert versions == {world: pair[1] for world, pair in previous['revisions'].items()}
-    revisions = {key: [v, v] for key, v in versions.items()}
+    versions = {world: pair[1] for world, pair in previous['revisions'].items()}
+    expected = versions if candidate_versions is None else candidate_versions
+    assert versions.keys() == expected.keys() and len(versions) == len(sectors) == 24
+    assert {row['key'] for row in sectors} == versions.keys()
+    revisions = {key: [v, expected[key]] for key, v in versions.items()}
+    for before, after in zip(old['sectors'], sectors, strict=True):
+        # Engine visuals can change a city revision independently of its routes.
+        key = before['key']
+        assert before['mapRevision'] == versions[key]
+        assert after == dict(before, mapRevision=expected[key])
+        assert after['starts'] == 160 and after['traversals'] == 80
 
     movement = player_checks(old['results'], new['results'])
     result = goldrim_checks.gameplay(root, load, revisions, hashes, dict(previous,
@@ -118,6 +124,8 @@ if __name__ == '__main__':
     for arg in ('before', 'after', 'scratch'):
         parser.add_argument(arg, type=Path)
     parser.add_argument('--suite', choices=('all', 'players', 'routes', 'verify'), default='all')
+    parser.add_argument('--candidate-release', type=Path,
+                        help='Check changed map versions against this release manifest')
     args = parser.parse_args()
     scratch = args.scratch.resolve()
     scratch.mkdir(parents=True, exist_ok=True)
@@ -128,4 +136,5 @@ if __name__ == '__main__':
         if args.suite in ('routes', 'all'):
             routes.native(scratch, packages[0], package, tag)
     if args.suite in ('verify', 'all'):
-        verify(scratch, packages)
+        versions = read(args.candidate_release)['worlds'] if args.candidate_release else None
+        verify(scratch, packages, versions)

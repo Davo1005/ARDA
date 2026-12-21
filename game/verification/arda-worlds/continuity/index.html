@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARDA · Համեմատություն</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0e1519;color:#f5f4eb;margin:0;font:16px/1.55 system-ui, sans-serif}
+main{max-width:1016px;margin:auto;padding:clamp(12px,4vw,50px)}
+header,nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,footer{justify-content:space-between;color:#adbec4;font-size:14px}
+header b{color:#ffd18f;letter-spacing:.22em}h1{font-size:clamp(23px,3.4vw,36px);margin:20px 0 8px}
+p{color:#c0d1d2;margin:0 0 24px}button,a{color:#a5e4da}button{font:inherit;cursor:pointer;padding:7px 14px;border-radius:24px;border:1px solid #425256;background:transparent;font-size:14px}
+[aria-pressed=true]{background:#a5e4da;color:#0c2220;border-color:transparent}
+button:hover{border-color:#a5e4da}
+figure{margin:16px 0;position:relative;isolation:isolate;overflow:hidden;border-radius:8px;--split:50%}
+img{display:block;width:100%;height:auto}
+#old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#rule{position:absolute;top:0;bottom:0;left:var(--split);border-left:2px solid white;filter:drop-shadow(0 0 4px #121820)}
+#rule:after{content:'↔';position:absolute;top:50%;left:-1px;transform:translate(-50%,-50%);text-align:center;background:white;color:#142129;border-radius:50%;font:700 19px/34px sans-serif;width:34px}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize;opacity:0}
+figure:focus-within{outline:3px solid #a5e4da;outline-offset:3px}
+span{position:absolute;top:10px;left:10px;padding:4px 10px;background:#0d1720e6;font-size:13px;border-radius:3px}
+#right{left:auto;right:10px;color:#a5e4da}
+footer{gap:14px}
+footer a:last-child{margin-left:auto}
+</style>
+<main>
+<header><b>ARDA</b>21.12.2026 · Continuity</header>
+<h1 id="title">Վերալիցքավորումը ծածկի մոտ</h1>
+<p id="description" aria-live="polite"></p>
+<nav aria-label="Կադրեր"></nav>
+<figure>
+<img id="fresh" src="pose/after-webgl-edge-19-x3.jpg" alt="Թարմացված խաղ">
+<img id="old" src="pose/before-webgl-edge-19-x3.jpg" alt="Նախորդ խաղ">
+<div id="rule"></div>
+<span>Մինչև</span><span id="right">Հետո</span>
+<input type="range" value="50" aria-label="Տեղափոխել համեմատության գիծը">
+</figure>
+<footer><a id="previous">Բացել հին կադրը</a><a id="current">Բացել նոր կադրը</a><a href="README.md">Ստուգումներ</a></footer>
+</main>
+<script>
+const pairs=[
+ ['3× նշանոց','pose/webgl-edge-19-x3','Վերալիցքավորումը ծածկի մոտ','Rosevault-ում մյուս խաղացողի ձեռքերի ու զենքի դիրքն այժմ փոխվում է վերալիցքավորման ժամանակ։ Գիծը շարժիր աջ կամ ձախ՝ նույն պահը համեմատելու համար։'],
+ ['Հեռվից','pose/canvas-witness-27-x3','Հեռվից դիտվող խաղացողը','Salt Archive-ում հեռվից էլ կարելի է նկատել վերալիցքավորումը։ Այս կադրերը Canvas ռեժիմից են։'],
+ ['Ատրճանակ','pose/webgl-north-18-x3','Մի ձեռքով բռնած զենքը','Ատրճանակը բարձրանում է վերալիցքավորման կեսին և վերադառնում է իր ելման դիրքին։ Շարժումը սահմանափակող կարգավորումը միացնելիս այս էֆեկտն անջատվում է։'],
+ ['Կապի ընդհատում','interval/attempt','Առաջին ռաունդի ավարտը','Մի խաղացողի կապն ընդհատվեց։ Մյուսը սեղմեց Enter։ Նախկինում խաղը զրոյանում էր, հիմա արդյունքը պահպանվում է, քանի դեռ տեղն ամրագրված է։'],
+ ['Վերադարձ','interval/continued','Նույն խաղի երկրորդ ռաունդը','Խաղացողը վերադարձավ 30 վայրկյանի ընթացքում։ Վահանակի ստորին մասում երևում է, որ նույն խաղը շարունակվում է երկրորդ ռաունդից։']
+];
+const get=id=>document.getElementById(id);
+const slider=document.querySelector('input');
+function split(){
+ document.querySelector('figure').style.setProperty('--split',slider.value+'%');
+ get('right').hidden=slider.value>82;
+ document.querySelector('span').hidden=slider.value<18;
+}
+slider.oninput=split;
+pairs.forEach(([label,path,title,description],i)=>{
+ const btn=document.createElement('button');
+ btn.textContent=label;
+ document.querySelector('nav').append(btn);
+ const [dir,file]=path.split('/');
+ btn.onclick=()=>{
+  for(const b of document.querySelectorAll('button')) b.setAttribute('aria-pressed',String(b===btn));
+  get('title').textContent=title;
+  get('description').textContent=description;
+  get('previous').href=get('old').src=dir+'/before-'+file+'.jpg';
+  get('current').href=get('fresh').src=dir+'/after-'+file+'.jpg';
+  slider.value=50; split();
+ };
+ if(i===0) btn.click();
+ else btn.setAttribute('aria-pressed','false');
+});
+</script>
+</html>
