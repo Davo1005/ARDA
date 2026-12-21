@@ -29,7 +29,11 @@ To inspect a saved residential variant in an isolated game copy, run `python too
 
 ### Local player · 22 December 2026
 
-[Halfturn](../game/verification/arda-worlds/halfturn/README.md) is the current verified pair at `fc2404a5fbaa`. Use `--checkpoint halfturn` and `python -I -B game/qa/halfturn_check.py --port 5081`. The build machine has both ZIPs in `../ARDA-Verified-fc2404a/`. Both loopback ports 5080 and 5081 serve `.local-check/aperture/live`. Keep existing profiles. Follow START-HERE on another computer.
+[Changeover](../game/verification/arda-worlds/changeover/README.md) is the current verified pair at `c35b855981c6`. Use `--checkpoint changeover` and `python -I -B game/qa/changeover_check.py --port 5081`. The build machine has both ZIPs in `../ARDA-Verified-c35b855/`. Both loopback ports 5080 and 5081 serve `.local-check/changeover/live`. Keep existing profiles. Follow START-HERE on another computer.
+
+[Compare both journeys](../game/verification/arda-worlds/changeover/index.html). A failed identity check before socket creation now releases the attempt through failConnection. A retained seat can be claimed again in the same tab. On expiry the returning player follows the sign-in link and recovers the lobby draft. A replacement process requires a new match. Reload old documents to pick up the client change.
+
+[Halfturn](../game/verification/arda-worlds/halfturn/README.md) was the previous verified pair at `fc2404a5fbaa`.
 
 [See the first turn](../game/verification/arda-worlds/halfturn/index.html). The shared renderer shrinks a canvas before growing its other dimension. Every map revision incorporates depot-renderer.js. Both catalogues and their 24 revision pairs are recorded in [catalog.json](../game/verification/arda-worlds/halfturn/catalog.json). Keep prior evidence tied to its own build. When the matching hand is resident at the other scale, an idle worker can warm its layers during a reload. This is disabled for reduced motion and devices reporting at most 2 GiB. Unknown memory allows preparation. No other hand is inserted.
 

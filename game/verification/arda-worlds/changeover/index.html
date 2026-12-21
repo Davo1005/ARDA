@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Վերադարձ խաղին</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#303f49;--dim:#b7c6cf;--text:#f3f7fa;--a:#ffbe83;--b:#82e2d5;--box:#14212a}
+body{margin:0;background:#0a1116;color:var(--text);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1190px;margin:auto;padding:clamp(14px,3vw,42px)}
+header,footer,.tools,nav,figcaption,.details{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+header,footer{color:var(--dim);font-size:.9rem;border-bottom:1px solid var(--line);padding:0 0 12px}
+header b{font-size:1.28rem;color:var(--b);letter-spacing:.2em}
+footer{margin-top:32px;border-top:1px solid var(--line);border-bottom:none;padding-top:14px}
+a{color:var(--b)}a:hover{text-decoration:none}
+h1{font-size:clamp(1.65rem,3vw,2.55rem);line-height:1.28;margin:26px 0 10px}
+p{color:var(--dim);margin:8px 0;max-width:92ch}
+.metrics,.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0 26px}
+.metrics div,figure{margin:0;padding:14px 16px;background:var(--box);border:1px solid var(--line);border-radius:12px}
+.metrics div{display:flex;flex-direction:column;justify-content:space-between;color:var(--dim);font-size:.91rem}
+.metrics b{font:600 clamp(1.2rem,2vw,1.65rem)/1.4 system-ui;font-variant-numeric:tabular-nums;color:var(--b)}
+.metrics span,figcaption b{color:var(--a)}
+nav{gap:5px;justify-content:flex-start}
+button{background:transparent;color:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer;font:inherit}
+button:hover{border-color:var(--b)}
+button[aria-pressed=true]{color:#06241f;background:var(--b);border-color:var(--b)}
+#teams button:last-child[aria-pressed=true]{background:var(--a);border-color:var(--a);color:#271504}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+#steps{margin-top:16px}
+#steps button{font-size:.9rem;min-height:38px}
+#steps button[aria-pressed=true]{background:#283d4a;color:white;border-color:#7394a7}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0}
+figure{padding:0;overflow:hidden;display:flex;flex-direction:column}
+figcaption,.details{padding:11px 16px}
+figure+figure b{color:var(--b)}
+figcaption span,.details small{color:var(--dim)}
+figure a{display:flex;flex-grow:1;justify-content:center;align-items:center;background:#070c10;cursor:zoom-in}
+figure a:focus-visible{outline-offset:-4px}
+img{width:100%;height:auto;display:block;object-fit:contain;max-height:50vh}
+.details{font-variant-numeric:tabular-nums;gap:6px}
+#note{font-size:.94rem;min-height:3em}
+summary{cursor:pointer;padding:12px 0;color:var(--b)}
+details{margin-top:18px;border-top:1px solid var(--line)}
+@media(max-width:760px){.pair,.metrics{grid-template-columns:1fr;gap:9px}.metrics div{flex-direction:row;align-items:center;gap:10px;padding:10px 12px}.metrics b{white-space:nowrap;font-size:1.1rem}button{font-size:.91rem;padding:7px 10px}img{max-height:49vh}.details,figcaption{padding:10px 12px}.metrics{margin:14px 0 18px}}
+.tools{margin:20px 0 14px}
+#steps button{padding:7px 13px}
+#steps button[aria-pressed=true]{background:var(--b);border-color:var(--b);color:#082426}
+#stamp{font-size:.91rem;color:var(--b)}
+.metrics{margin-bottom:8px}
+@media(max-width:600px){h1{font-size:1.5rem;margin:18px 0 8px}.metrics{margin-top:14px}.metrics div{padding:8px 10px}.tools{margin:12px 0}#steps button{padding:6px 9px}}
+
+h2{font-size:clamp(1.12rem,2.5vw,1.65rem);line-height:1.35;margin:0 0 8px}
+section{padding:24px 0 8px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+.charts{display:grid;gap:16px;margin:14px 0 12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.chart{border-radius:12px;padding:14px 16px;background:var(--box);border:1px solid var(--line)}
+.chart strong{display:block;margin-bottom:12px}
+.bar{display:grid;grid-template-columns:82px 1fr minmax(65px,max-content);gap:8px;align-items:center;font-variant-numeric:tabular-nums;font-size:.88rem;margin:7px 0;font-weight:500}
+.bar span{background:#263743;border-radius:4px;overflow:hidden;height:12px}
+.bar i{display:block;height:100%;background:var(--b)}
+.bar:nth-child(2) i{background:var(--a)}
+.bar em{text-align:right;font-style:normal}
+#focus{color:var(--b);font-weight:600}
+#hint, .muted{font-size:.91rem}
+#sets{border-bottom:1px solid var(--line);margin-bottom:16px}
+#sets button{border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--dim)}
+#sets button[aria-pressed=true]{border-color:var(--b);color:var(--b);background:transparent}
+@media(max-width:760px){.charts{grid-template-columns:1fr;gap:9px}.chart{padding:12px}.bar{grid-template-columns:65px 1fr minmax(56px,max-content);font-size:.8rem}}
+</style>
+<main>
+<header><b>ARDA</b><span>Տեղական խաղ · 22 դեկտեմբերի 2026</span></header>
+<h1>Վերադարձ խաղին</h1>
+<p>Եթե հաշվի ստուգումը ժամանակավորապես ձախողվի, նորից սեղմիր «Return to game»։ Եթե մուտքի ժամկետն ավարտվել է, վերահաստատիր հաշիվդ։</p>
+<div class="metrics">
+<div>Վերադարձ նույն ներդիրից<b><span>0/2</span> → 2/2</b></div>
+<div>Լրացուցիչ սեղմումներ թարմացումից հետո<b><span>2</span> → 0</b></div>
+<div>Ստուգված քարտեզներ<b>24 / 24</b></div>
+</div>
+<nav id="sets" aria-label="Փորձարկում"><button>Վերամուտք</button><button>Էկրանի շրջում</button><button>Կադրերի չափումներ</button></nav>
+<div id="gallery">
+<div class="tools">
+<nav id="frames" aria-label="Կադր"></nav>
+<nav id="teams" aria-label="Թիմ"><button>Cyan</button><button>Amber</button></nav>
+</div>
+<p id="focus" aria-live="polite"></p>
+<div class="pair">
+<figure><figcaption><b></b><span></span></figcaption><a><img></a><div class="details"><strong></strong><small></small></div></figure>
+<figure><figcaption><b></b><span></span></figcaption><a><img></a><div class="details"><strong></strong><small></small></div></figure>
+</div>
+<p id="hint"></p>
+</div>
+<div id="report" hidden>
+<h2>Պատրաստի ու չպատրաստված պատկերներ</h2>
+<p>Համեմատել ենք f020eda և fc2404a տարբերակները նույն համակարգչում՝ հերթով։ Փոխիր ցուցանիշն ու շարժման կարգավորումը։ Կարճ սյունակը ցույց է տալիս ավելի քիչ ժամանակ։</p>
+<div class="tools">
+<nav id="measures" aria-label="Ցուցանիշ"><button>Զենքի գծագրում</button><button>Մինչև հաջորդ կադրը</button><button>Առանց շրջելու</button></nav>
+<nav id="motion" aria-label="Շարժում"><button>Սովորական</button><button>Նվազեցված</button></nav>
+</div>
+<div class="charts" aria-live="polite"></div>
+<p class="muted">Յուրաքանչյուր թվի համար վերցրել ենք 12 փորձի մեդիանը։ «Առանց շրջելու» տարբերակը չափում է կադրերի միջակայքը նույն վերջնական չափով։ 2 ԳիԲ սահմանը նմանակել ենք Chrome-ում։</p>
+</div>
+<details><summary>Ինչպես ենք ստուգել</summary>
+<p>Ժամանակավոր խափանման փորձի ընթացքում սերվերը մնաց միացված։ Հաշվի մեկ հարցման համար վերադարձրել ենք HTTP 503 սխալը և ստուգել հաջորդ փորձը։ Առանձին փորձով վերագործարկել ենք սերվերը և նույն հասցեում բացել հաջորդ տարբերակը։ Հին խաղասենյակը փակվել է։ Մուտքից հետո խաղացողները հանդիպել են նոր սենյակում։</p>
+<p>Անուններն ու մուտքագրման դաշտերը թաքցված են։ Կադրերը բացվում են առանձին։ Շրջման փորձերը նախորդ երկու տարբերակներին են վերաբերում։ Նոր փոփոխությունը վերաբերում է միայն վերամիացմանը։</p>
+</details>
+<footer><a href="README.md">Ստուգումների արդյունքներ</a><a href="../halfturn/index.html">Նշանոց և էկրանի չափ</a><a href="../coldframe/index.html">Բոլոր 17 հրազենները</a></footer>
+</main>
+<script>
+const {shots,times}={"shots": [[[[["tabs-start/cyan-entry.webp", "Նախկին · fc2404a", "Բաց մնացած էջ", "Create an account", "2 լրացուցիչ սեղմում"], ["tabs-end/cyan-entry.webp", "Նոր · c35b855", "Բաց մնացած էջ", "Create an account", "2 լրացուցիչ սեղմում"]], [["tabs-start/before-cyan.webp", "Սկզբնական · f020eda", "Վերագործարկումից առաջ", "M4A4", "Քարտեզ · 661e49e68"], ["tabs-end/before-cyan.webp", "Սկզբնական · f020eda", "Վերագործարկումից առաջ", "M4A4", "Քարտեզ · 661e49e68"]], [["tabs-start/after-cyan.webp", "Նախկին · fc2404a", "Նոր սենյակ", "M4A4", "Քարտեզ · ad3a45e9f"], ["tabs-end/after-cyan.webp", "Նոր · c35b855", "Նոր սենյակ", "M4A4", "Քարտեզ · ad3a45e9f"]]], [[["tabs-start/amber-entry.webp", "Նախկին · fc2404a", "Թարմացված էջ", "Create an account", "2 լրացուցիչ սեղմում"], ["tabs-end/amber-entry.webp", "Նոր · c35b855", "Թարմացված էջ", "Sign in", "0 լրացուցիչ սեղմում"]], [["tabs-start/before-amber.webp", "Սկզբնական · f020eda", "Վերագործարկումից առաջ", "M4A4", "Քարտեզ · 661e49e68"], ["tabs-end/before-amber.webp", "Սկզբնական · f020eda", "Վերագործարկումից առաջ", "M4A4", "Քարտեզ · 661e49e68"]], [["tabs-start/after-amber.webp", "Նախկին · fc2404a", "Նոր սենյակ", "M4A4", "Քարտեզ · ad3a45e9f"], ["tabs-end/after-amber.webp", "Նոր · c35b855", "Նոր սենյակ", "M4A4", "Քարտեզ · ad3a45e9f"]]]], [[[["serial/reload/0/turn-cyan-0.webp", "Pivot · f020eda", "M4A4", "0,5 մվ", "830 × 1376"], ["serial/reload/1/turn-cyan-0.webp", "Halfturn · fc2404a", "M4A4", "0,4 մվ", "830 × 1376"]], [["serial/reload/0/turn-cyan-1.webp", "Pivot · f020eda", "M4A4", "63,6 մվ", "10% · 1323 × 550"], ["serial/reload/1/turn-cyan-1.webp", "Halfturn · fc2404a", "M4A4", "8,3 մվ", "11% · 1323 × 550"]], [["serial/reload/0/turn-cyan-2.webp", "Pivot · f020eda", "M4A4", "3,6 մվ", "31% · 830 × 1376"], ["serial/reload/1/turn-cyan-2.webp", "Halfturn · fc2404a", "M4A4", "5,2 մվ", "32% · 830 × 1376"]], [["serial/reload/0/turn-cyan-3.webp", "Pivot · f020eda", "M4A4", "6,0 մվ", "48% · 1323 × 550"], ["serial/reload/1/turn-cyan-3.webp", "Halfturn · fc2404a", "M4A4", "4,9 մվ", "49% · 1323 × 550"]], [["serial/reload/0/turn-cyan-4.webp", "Pivot · f020eda", "M4A4", "3,6 մվ", "68% · 830 × 1376"], ["serial/reload/1/turn-cyan-4.webp", "Halfturn · fc2404a", "M4A4", "4,4 մվ", "69% · 830 × 1376"]], [["serial/reload/0/turn-cyan-5.webp", "Pivot · f020eda", "M4A4", "1,2 մվ", "830 × 1376"], ["serial/reload/1/turn-cyan-5.webp", "Halfturn · fc2404a", "M4A4", "0,8 մվ", "830 × 1376"]]], [[["serial/reload/0/turn-amber-0.webp", "Pivot · f020eda", "M4A4", "0,5 մվ", "1323 × 550"], ["serial/reload/1/turn-amber-0.webp", "Halfturn · fc2404a", "M4A4", "0,4 մվ", "1323 × 550"]], [["serial/reload/0/turn-amber-1.webp", "Pivot · f020eda", "M4A4", "42,1 մվ", "11% · 830 × 1376"], ["serial/reload/1/turn-amber-1.webp", "Halfturn · fc2404a", "M4A4", "4,6 մվ", "12% · 830 × 1376"]], [["serial/reload/0/turn-amber-2.webp", "Pivot · f020eda", "M4A4", "7,0 մվ", "32% · 1323 × 550"], ["serial/reload/1/turn-amber-2.webp", "Halfturn · fc2404a", "M4A4", "5,1 մվ", "32% · 1323 × 550"]], [["serial/reload/0/turn-amber-3.webp", "Pivot · f020eda", "M4A4", "5,3 մվ", "49% · 830 × 1376"], ["serial/reload/1/turn-amber-3.webp", "Halfturn · fc2404a", "M4A4", "4,6 մվ", "49% · 830 × 1376"]], [["serial/reload/0/turn-amber-4.webp", "Pivot · f020eda", "M4A4", "7,4 մվ", "69% · 1323 × 550"], ["serial/reload/1/turn-amber-4.webp", "Halfturn · fc2404a", "M4A4", "4,2 մվ", "70% · 1323 × 550"]], [["serial/reload/0/turn-amber-5.webp", "Pivot · f020eda", "M4A4", "1,6 մվ", "1323 × 550"], ["serial/reload/1/turn-amber-5.webp", "Halfturn · fc2404a", "M4A4", "1,2 մվ", "1323 × 550"]]]]], "times": [[[[54050.0, 300.0], [79900.0, 78400.0], [36150.0, 33300.0], [46500.0, 48900.0]], [[54750.0, 17700.0], [80500.0, 78850.0], [39100.0, 33750.0], [47000.0, 49550.0]], [[17600.0, 17700.0], [17850.0, 17700.0], [17650.0, 17600.0], [17600.0, 17600.0]]], [[[100.0, 100.0], [37900.0, 37750.0], [100.0, 100.0], [100.0, 100.0]], [[17150.0, 17500.0], [38350.0, 38350.0], [17250.0, 17400.0], [17250.0, 16650.0]], [[17900.0, 17700.0], [17950.0, 18000.0], [17700.0, 17650.0], [17700.0, 17650.0]]]]};
+const $=id=>document.getElementById(id);
+const names=[['Մուտքի էջ','Մինչև թարմացումը','Նոր սենյակ'],['Սկիզբ','Շրջում 1','Շրջում 2','Շրջում 3','Շրջում 4','Կրակոց']];
+let tab=0,team=1,index=0,measure=0,motion=0;
+function press(id,selected){
+ Array.from($(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',i===selected));
+}
+function buttons(id,handler){
+ Array.from($(id).children).forEach((b,i)=>b.onclick=()=>handler(i));
+}
+function gallery(){
+ press('teams',team);press('frames',index);
+ const pair=shots[tab][team][index];
+ document.querySelectorAll('figure').forEach((f,i)=>{
+  const [image,build,tag,total,note]=pair[i];
+  f.querySelector('b').textContent=build;
+  f.querySelector('span').textContent=tag;
+  f.querySelector('strong').textContent=total;
+  f.querySelector('small').textContent=note;
+  f.querySelector('a').href=image;
+  f.querySelector('img').alt=[build,names[tab][index],team?'Amber':'Cyan'].join(' · ');
+  f.querySelector('img').src=image;
+ });
+ $('focus').textContent=tab?'M4A4 · Ցուցադրված ժամանակը ներառում է ամբողջ տեսարանի գծագրումը։':team?'Amber թիմի խաղացողը թարմացրել է էջը սերվերի վերագործարկումից հետո։':'Cyan թիմի խաղացողը պահել է հին էջը բաց՝ առանց թարմացնելու։';
+ $('hint').textContent=tab?'Սրանք երկու առանձին խաղերի համապատասխան փուլերն են։ Տոկոսը ցույց է տալիս վերալիցքավորման ընթացքը։':team?'Նոր տարբերակում մուտքի էջն անմիջապես բացվում է։ Հաջող մուտքից հետո վերականգնվում են նախասրահի տվյալները։':'Հին էջն աշխատում է նախկին կոդով։ Նոր տարբերակին անցնելու համար թարմացրու էջը։';
+}
+function chart(){
+ press('measures',measure);press('motion',motion);
+ const labels=['Երկու չափերն էլ պատրաստ են','Նոր չափը պատրաստ չէ','Ֆոնային մշակիչն անջատված է','2 ԳիԲ հիշողության նմանակում'];
+ const numbers=times[motion][measure];
+ const max=Math.max(...numbers.flat(),1);
+ document.querySelector('.charts').replaceChildren(...numbers.map((values,i)=>{
+  const el=document.createElement('div');
+  el.className='chart';
+  const title=document.createElement('strong');
+  title.textContent=labels[i];el.append(title);
+  values.forEach((v,j)=>{
+   const row=document.createElement('div');row.className='bar';
+   const meter=document.createElement('span'),bar=document.createElement('i'),val=document.createElement('em');
+   bar.style.width=100*v/max+'%';meter.append(bar);
+   val.textContent=(v<100?'<0,1':(v/1000).toFixed(1).replace('.',','))+' մվ';
+   row.append(j?'fc2404a':'f020eda',meter,val);el.append(row);
+  });
+  return el;
+ }));
+}
+function show(i){
+ tab=i;press('sets',i);$('gallery').hidden=i===2;$('report').hidden=i!==2;
+ if(i===2)return chart();
+ index=i;
+ $('frames').replaceChildren(...names[i].map(t=>{const b=document.createElement('button');b.textContent=t;return b}));
+ buttons('frames',i=>{index=i;gallery()});gallery();
+}
+buttons('sets',show);
+buttons('teams',i=>{team=i;gallery()});
+buttons('measures',i=>{measure=i;chart()});
+buttons('motion',i=>{motion=i;chart()});
+show(0);
+</script>
+</html>
