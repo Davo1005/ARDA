@@ -1,6 +1,6 @@
 import { supportHandForSlot } from "./long-hand-pose.js";
 import { heldFirearm } from "./assets/arda/devices/held-firearm.js";
-import { isFirearm } from "./assets/loadout/ui/device-tiles.js";
+import { isFirearm, knifeSlot } from "./assets/loadout/ui/device-tiles.js";
 import { getAvatarModel } from './avatar-model.js';
 import { devicePoseForPlayer, selectedProp, skinForPlayerDevice } from './loadout-model.js';
 import { colorRamp, emitterSurfaceLight, heldTexture, quantizeEmitterExposure, textureSize } from './loadout-material.js';
@@ -149,7 +149,59 @@ function heldSprite(player, pose, directLight, unit) {
   return sprite;
 }
 
+function smooth(t) {
+  return t <= 0 ? 0 : t >= 1 ? 1 : t*t*(3-2*t);
+}
+
+// Sample the previous curve at each transition. This also handles a short
+// jump or an immediate slide from sprint into crouch without a pose snap.
+class CarryMotion {
+  stance(now) {
+    return this.from + (this.target-this.from)*smooth((now-this.changedAt)/155);
+  }
+
+  lift(now) {
+    const age = now-this.contactAt;
+    if (this.airborne) {
+      return this.startLift*(1-smooth(age/85)) + .027*smooth(age/85) - .036*smooth((age-85)/235);
+    }
+    if (age >= 275) return 0;
+    const land = smooth(age/72);
+    return this.startLift*(1-land) + .045*land - .051*smooth((age-72)/113) + .006*smooth((age-185)/90);
+  }
+
+  observe(player,last,now) {
+    const target = player.crouching ? -1 : player.sprinting ? 1 : 0;
+    if (!last) {
+      this.target = this.from = target;
+      this.changedAt = now;
+      this.airborne = false;
+      this.contactAt = -Infinity;
+      this.startLift = 0;
+      return;
+    }
+    if (target !== this.target) {
+      this.from = this.stance(now);
+      this.target = target;
+      this.changedAt = now;
+    }
+    const takeoff = last.grounded === true && player.grounded === false;
+    const landed = player.grounded && last.grounded === false &&
+      player.landingSequence > last.landingSequence;
+    if (takeoff || landed) {
+      this.startLift = this.lift(now);
+      this.airborne = takeoff;
+      this.contactAt = now;
+    } else if (this.airborne && player.grounded) {
+      // A non-jump step onto a platform has no landing impulse.
+      this.airborne = false;
+      this.contactAt = -Infinity;
+    }
+  }
+}
+
 export class HeldDeviceView {
+  #carry = new CarryMotion();
   #last;
   #walkStart = 0;
   #movedAt = -Infinity;
@@ -174,7 +226,9 @@ export class HeldDeviceView {
     }
     const last = this.#last;
     const authoritativeLong = isFirearm(player.activeSlot) && 'lastLongUse' in player;
-    if (!last || last.id !== player.id || last.spawnSequence !== player.spawnSequence) {
+    const reset = !last || last.id !== player.id || last.spawnSequence !== player.spawnSequence;
+    this.#carry.observe(player,reset ? null : last,now);
+    if (reset) {
       this.#movedAt = this.#pulsedAt = -Infinity;
       this.#emptyAt = this.#drawAt = -Infinity;
       this.#pulseSequence = player.pulseSequence ?? 0;
@@ -226,11 +280,21 @@ export class HeldDeviceView {
     const age = Math.max(0,(now-this.#pulsedAt)/350);
     const kick = authoritativeLong ? longMotion :
       age < 1 ? Math.sin(age*Math.PI)*(1-age) : 0;
-    const gait = Math.min(1,(now-this.#walkStart)/100,Math.max(0,1-(now-this.#movedAt-55)/145));
+    let gait = Math.min(1,(now-this.#walkStart)/100,Math.max(0,1-(now-this.#movedAt-55)/145));
     const phase = (now-this.#walkStart)*.011;
     const motion = this.#reducedMotion.matches ? 0 : 1;
-    const pivotX = sprite.gun ? Math.max(width*sprite.anchor, width-.94*unit) : width*.75;
-    const pivotY = height-unit*(sprite.gun ? .177 : .22);
+    let pivotX = sprite.gun ? Math.max(width*sprite.anchor, width-.94*unit) : width*.75;
+    let pivotY = height-unit*(sprite.gun ? .177 : .22);
+    let carryAngle = 0;
+    if (motion && (sprite.gun || player.activeSlot >= knifeSlot)) {
+      const stance = this.#carry.stance(now);
+      const run = Math.max(0,stance), brace = Math.max(0,-stance);
+      const lift = this.#carry.lift(now);
+      pivotX += unit*(.029*run - .018*brace);
+      pivotY += unit*(.024*run - .011*brace + lift);
+      carryAngle = (sprite.gun ? -.135 : -.075)*run - .65*lift;
+      gait *= player.grounded === false ? 0 : 1 + .6*run - .55*brace;
+    }
     let restX = pivotX + unit * left;
     if (sprite.study) {
       // The authored forearm continues past the image's right edge.
@@ -238,7 +302,7 @@ export class HeldDeviceView {
     }
     const x = restX + unit*motion*(.006*gait*Math.sin(phase)+(authoritativeLong ? .019 : .012)*kick);
     const y = pivotY-unit*top + unit*motion*(.007*gait*Math.cos(2*phase)+(authoritativeLong ? .039 : .022)*kick);
-    return {sprite,pose,x,y,unit,age,motion,authoritativeLong,pivotX,pivotY};
+    return {sprite,pose,x,y,unit,age,motion,authoritativeLong,pivotX,pivotY,carryAngle};
   }
 
   takeCarrierOrigin(ctx,frame,camera,yaw,eye,focal) {
@@ -247,9 +311,12 @@ export class HeldDeviceView {
     if (!use || !frame?.sprite.longTip) return null;
     const {sprite,unit,x,y} = frame;
     const [tx,ty] = sprite.longTip;
-    // Remove exactly the world layer's current crop before inverse projection.
+    // Apply the same carry rotation as draw, then undo the world crop.
+    const {pivotX,pivotY,carryAngle} = frame;
+    const dx = x+tx*unit/sprite.scale-pivotX, dy = y+ty*unit/sprite.scale-pivotY;
+    const c = Math.cos(carryAngle), s = Math.sin(carryAngle);
     const pixel = ctx.getTransform().inverse().transformPoint({
-      x:x+tx*unit/sprite.scale, y:y+ty*unit/sprite.scale
+      x:pivotX + dx*c - dy*s, y:pivotY + dx*s + dy*c
     });
     const {width,height} = ctx.canvas, depth = .75;
     const right = (pixel.x-width/2)*depth/focal, up = (height/2-pixel.y)*depth/focal;
@@ -263,17 +330,16 @@ export class HeldDeviceView {
     if (!frame) return;
     const {sprite,pose,x,y,unit,age,motion,authoritativeLong} = frame;
     const {surface,scale} = sprite, {width,height} = ctx.canvas;
-    // A newly accepted shot always launches from the unrotated frame used
-    // by takeCarrierOrigin, even if equip and fire arrived together.
+    // An accepted shot retains the carry angle but cancels the equip pose.
     const hand = motion && (authoritativeLong
       ? age > 0 && firearmHandPose(player.activeSlot, player.longAmmo, now-this.#ammoSampleAt,
           now-this.#drawAt, now-this.#emptyAt)
       : expansionHandPose(player.deviceKey, player.expansionActionProgress));
-    if (hand) {
+    if (hand || frame.carryAngle) {
       ctx.save();
       const {pivotX,pivotY} = frame;
-      ctx.translate(pivotX + unit * hand.x, pivotY + unit * hand.y);
-      ctx.rotate(hand.angle);
+      ctx.translate(pivotX + unit * (hand ? hand.x : 0), pivotY + unit * (hand ? hand.y : 0));
+      ctx.rotate(frame.carryAngle + (hand ? hand.angle : 0));
       ctx.translate(-pivotX, -pivotY);
     }
     ctx.drawImage(surface,x,y,surface.width*unit/scale,surface.height*unit/scale);
@@ -294,7 +360,7 @@ export class HeldDeviceView {
           overlay.surface.width * ratio, overlay.surface.height * ratio);
       }
     }
-    if (hand) ctx.restore();
+    if (hand || frame.carryAngle) ctx.restore();
     if (!authoritativeLong && age < 1) {
       ctx.save();
       ctx.globalAlpha = .52*(1-age);
