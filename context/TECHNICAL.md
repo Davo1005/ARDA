@@ -29,9 +29,13 @@ To inspect a saved residential variant in an isolated game copy, run `python too
 
 ### Local player · 22 December 2026
 
-[Pendulum](../game/verification/arda-worlds/pendulum/README.md) is the current verified pair at `abfeb47bd2e5`. Use `--checkpoint pendulum` and `python -I -B game/qa/pendulum_check.py --port 5081`. Both archives are under `../ARDA-Verified-abfeb47/` on the build machine. Ports 5080 and 5081 serve `.local-check/pendulum-final/live`. Retain the profile. Follow START-HERE on another computer.
+[Filament](../game/verification/arda-worlds/filament/README.md) is the current verified pair at `0922bdae7987`. Use `--checkpoint filament` and `python -I -B game/qa/filament_check.py --port 5081`. Both archives are under `../ARDA-Verified-0922bda/` on the build machine. Ports 5080 and 5081 serve `.local-check/filament-final/live`. Keep the profile in place. Follow START-HERE on another computer.
 
-[Compare the two new movements](../game/verification/arda-worlds/pendulum/index.html). Slots 19, 24, 25, 26, 30 and 33 have separate reload layers. Slot 25 keeps its short camera, with an independent origin for the magazine. For the six-slot checks use `--pendulum` on breech_views.py and bridle_worker.py. The sprint sweep caught a cropped Tec-9 cuff in 48 old samples. All 1,560 current moving samples pass. The cropped geometry matches the full-canvas masks. Studio grain uses the local pixel coordinates, so check color continuity at both ends of the movement.
+[Compare cropped and full-camera materials](../game/verification/arda-worlds/filament/index.html). Crops pass their origin to the finish stage. Continue to index the pixel and depth buffers locally. The 792 cropped layers match the reference before compositing. All 96 moving Chrome samples match after compositing. Use `--all` with pendulum_layers.mjs. The wider movement test exposed an old sleeve cut on two pistols that do not use split layers. The proposed wrist angle is still outside the shipped build.
+
+[Pendulum](../game/verification/arda-worlds/pendulum/README.md) was the previous game build at `abfeb47bd2e5`.
+
+[Compare the two new movements](../game/verification/arda-worlds/pendulum/index.html). Slots 19, 24, 25, 26, 30 and 33 have separate reload layers. Slot 25 keeps its short camera, with an independent origin for the magazine. For the six-slot checks use `--pendulum` on breech_views.py and bridle_worker.py. The sprint sweep caught a cropped Tec-9 cuff in 48 old samples. All 1,560 current moving samples pass. The cropped geometry matches the full-canvas masks. At that checkpoint, the studio sampled grain in cropped coordinates.
 
 [Escapement](../game/verification/arda-worlds/escapement/README.md) was the preceding game build at `26e9bd996542`.
 

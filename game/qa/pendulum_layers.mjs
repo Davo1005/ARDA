@@ -6,7 +6,8 @@ import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 
-const [game, receipt, output] = process.argv.slice(2);
+const [game, receipt, output, flag] = process.argv.slice(2);
+assert(!flag || flag==='--all');
 const player = JSON.parse(readFileSync(receipt));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const manifest = readFileSync(join(game,'SHA256SUMS'));
@@ -48,7 +49,9 @@ function compare(actual,reference,u,v) {
 }
 
 const rows=[];
-for (const [slot,key] of [[25,'tec-9'],[30,'galil-ar']]) {
+const models=[[25,'tec-9',66],[30,'galil-ar',124]];
+if (flag==='--all') models.push([19,'m4a4',76],[24,'mp5-sd',70],[26,'ump-45',50],[33,'ak-47',228]);
+for (const [slot,key,expectedFaces] of models) {
   const base=(await get('bases/'+key+'.js')).default;
   const family=finishFamily(key);
   const variants=[base,...family.finishes.map(item=>family.getModel(item.id))];
@@ -58,7 +61,7 @@ for (const [slot,key] of [[25,'tec-9'],[30,'galil-ar']]) {
       faces:tool.mesh.faces.filter(f=>!!f.magazine===magazine)}});
     const moving=partition(true),body=partition(false);
     const count=moving.mesh.faces.length;
-    assert.equal(count,slot===25?66:124);
+    assert.equal(count,expectedFaces);
     assert.equal(body.mesh.faces.length+count,tool.mesh.faces.length);
     for(const team of ['cyan','amber'])for(const scale of [512,720]){
       const support=supportForGrip(slot);
