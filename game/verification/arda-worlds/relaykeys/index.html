@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Զենքերի ընտրություն</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#eff3f7;background:#0c1014;font:16px/1.55 system-ui,sans-serif;--tint:#65e6e8;--edge:#313e47}
+body[data-side=amber]{--tint:#ffbc64}
+main{max-width:1260px;margin:auto;padding:clamp(14px,3vw,42px)}
+header,footer,.bar,.switch,.bottom,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{color:#a5b1bd;font-size:14px}
+header{padding-bottom:18px;border-bottom:1px solid var(--edge)}
+header b{font:900 23px/1 monospace;letter-spacing:4px;color:var(--tint)}
+h1,h2{line-height:1.26;letter-spacing:-.025em;margin:28px 0 12px}
+h1{font-size:clamp(25px,3vw,36px)}
+h2{font-size:clamp(20px,2.6vw,28px)}
+p{color:#b5c4cf;max-width:82ch;margin:0 0 20px}
+a{color:var(--tint);text-underline-offset:4px}
+.bar{margin:16px 0}
+.switch{gap:8px}
+button,select{border-radius:6px;padding:10px 14px;font:inherit;background:#182128;color:inherit;border:1px solid #40505b;cursor:pointer;max-width:100%}
+button:hover,select:hover{background:#223541}
+button[aria-pressed=true]{border-color:var(--tint);color:var(--tint);background:#111a20}
+:focus-visible{outline:3px solid var(--tint);outline-offset:3px}
+figure{margin:0;border-radius:10px;border:1px solid var(--edge);background:#171e25;overflow:hidden;min-width:0}
+img{display:block;max-width:100%;height:auto}
+#arena{width:100%}
+#photo{display:block;background:#0f1419}
+.bottom,figcaption{padding:14px 18px;font-size:15px}
+.bottom b{font-size:19px}
+#counter{font:15px monospace;color:var(--tint)}
+#details{color:#c4d1dc}
+nav{gap:8px}
+nav button{min-width:46px;font:21px/1 system-ui}
+nav select{min-width:168px}
+#comparison{margin-top:38px;padding-top:4px;border-top:1px solid var(--edge)}
+label{font-size:15px;display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pair a{display:grid;place-items:center;aspect-ratio:730/384;background:#0f161b}
+.pair b{color:#ffbda4}
+.pair figure+figure b{color:var(--tint)}
+.pair figcaption{border-bottom:1px solid var(--edge)}
+.pair span{display:block;padding:12px 16px;font-size:15px;color:#c7d4df}
+footer{margin-top:32px;padding-top:22px;border-top:1px solid var(--edge)}
+@media(max-width:740px){.pair{grid-template-columns:1fr}.pair figure+figure a{aspect-ratio:auto;padding:25px 10px}
+nav{width:100%}nav select{min-width:0;flex:1}select,button{padding:9px}#details{width:100%}header span{font-size:12px}}
+</style>
+<main>
+<header><b>ARDA</b><span>Switchyard　 /　 22.12.2026　 /　 3472ff8</span></header>
+<h1>Զենքի ընտրությունից անմիջապես հետո</h1>
+<p>Երբ զենքերի ցանկը բաց է, սեղմիր 1–9 ստեղներից մեկը կամ մկնիկի ցուցիչը տար խաղադաշտ ու պտտիր անիվը։ Հետո կարող ես միանգամից շարժվել ու կրակել։</p>
+<div class="bar">
+<div class="switch" role="group" aria-label="Թիմ">
+<button id="cyan" aria-pressed="true">Երկնագույն</button>
+<button id="amber" aria-pressed="false">Սաթագույն</button>
+</div>
+<nav aria-label="Տեսքը խաղում">
+<button id="previous" aria-label="Նախորդ զենքը">←</button>
+<select id="weapon" aria-label="Ընտրիր զենքը"></select>
+<button id="next" aria-label="Հաջորդ զենքը">→</button>
+</nav>
+</div>
+<figure>
+<a id="photo"><img id="arena" width="1176" height="504" alt=""></a>
+<figcaption class="bottom" aria-live="polite"><span id="counter"></span><b id="title"></b><span id="details"></span></figcaption>
+</figure>
+<section id="comparison">
+<h2>Միևնույն փորձը երկու տարբերակում</h2>
+<p>Խաղացողը բացել է ցանկը, ընտրել Five-SeveN և սեղմել կողաշարժի ստեղնը։ Ընտրիր փորձը կամ վերևում փոխիր թիմը։ Նկարները ցույց են տալիս ընտրության պահը։</p>
+<div class="bar">
+<label>Ընտրություն
+<select id="method">
+<option value="Digit">Թվաշարի 2</option>
+<option value="Numpad">Թվային բլոկի 2</option>
+<option value="wheel">Մկնիկի անիվ</option>
+</select>
+</label>
+<label id="network">Կապ
+<select id="lag">
+<option value="0">Տեղական</option>
+<option value="160">160 մվ հավելյալ ուշացում</option>
+</select>
+</label>
+</div>
+<div class="pair">
+<figure><figcaption><b>Մինչև</b>　Ցանկը բաց է մնացել</figcaption>
+<a><img id="start" alt="Բաց ցանկը զենքն ընտրելուց հետո"></a><span>Շարժման հրահանգ չի ուղարկվել</span></figure>
+<figure><figcaption><b>Հետո</b>　Խաղադաշտն ակտիվ է</figcaption>
+<a><img id="end" alt="Փակ ցանկը և ընտրված Five-SeveN-ը"></a><span id="distance" aria-live="polite"></span></figure>
+</div>
+</section>
+<footer><a href="README.md">Ստուգումների ամփոփում</a><a href="../triggerwindow/index.html">Վերալիցքավորում ու կրակոց</a><span>17 հրազեն　·　4 դանակ　·　2 թիմ</span></footer>
+</main>
+<script>
+const weapons=[[18, "Five-SeveN", "2", 10], [19, "M4A4", "1", 12], [20, "R8 Revolver", "3", 6], [21, "XM1014", "4", 7], [22, "AUG", "5", 14], [23, "Desert Eagle", "6", 8], [24, "MP5-SD", "7", 18], [25, "Tec-9", "8", 15], [26, "UMP-45", "9", 16], [27, "AWP", "wheel", 5], [28, "MP7", "wheel", 18], [29, "FAMAS", "wheel", 15], [30, "Galil AR", "wheel", 16], [31, "P250", "wheel", 11], [32, "P90", "wheel", 22], [33, "AK-47", "wheel", 12], [34, "MAC-10", "wheel", 17], [35, "Chroma Crescent", "wheel", null], [36, "Chroma Sail", "wheel", null], [37, "Chroma Spire", "wheel", null], [38, "Chroma Fold", "wheel", null]];
+const distances={"cyan-0-Digit": 1128, "cyan-0-Numpad": 1139, "amber-0-Digit": 1069, "amber-0-Numpad": 1071, "cyan-160-Digit": 1113, "cyan-160-Numpad": 1144, "amber-160-Digit": 1145, "amber-160-Numpad": 1147};
+const byId=id=>document.getElementById(id);
+const list=byId('weapon'),method=byId('method'),lag=byId('lag');
+for(const [slot,title] of weapons)list.add(new Option(title,slot));
+list.value='33';
+function picture(id,path,alt){
+  const image=byId(id);
+  image.parentElement.href=path;
+  image.src=path;
+  if(alt)image.alt=alt;
+}
+function render(){
+  const team=document.body.dataset.side;
+  const [slot,title,key,ammo]=weapons[list.selectedIndex];
+  const label=byId(team).textContent;
+  picture('arena','arsenal/'+team+'-'+slot+'.webp',title+' · '+label);
+  byId('counter').textContent=String(list.selectedIndex+1).padStart(2,'0')+' / '+weapons.length;
+  byId('title').textContent=title;
+  const selector=key==='wheel'?'Մկնիկի անիվ':'Ստեղն '+key;
+  byId('details').textContent=selector+(ammo?' · Մնաց '+(ammo-1)+' / '+ammo:' · Դանակ');
+  const wheel=method.value==='wheel';
+  byId('network').style.display=wheel?'none':'flex';
+  const name=wheel?team:team+'-'+lag.value+'-'+method.value;
+  for(const id of ['start','end'])picture(id,(wheel?'wheel':'number')+'-'+id+'/'+name+'.png');
+  byId('distance').textContent=wheel?'Առաջին կողաշարժը գրանցվել է':
+    'Կողաշարժը՝ '+(distances[name]/1000).toFixed(2)+' խաղային միավոր';
+}
+function side(team){
+  document.body.dataset.side=team;
+  for(const id of ['cyan','amber'])byId(id).setAttribute('aria-pressed',String(id===team));
+  render();
+}
+for(const id of ['cyan','amber'])byId(id).onclick=()=>side(id);
+function go(step){
+  list.selectedIndex=(list.selectedIndex+step+weapons.length)%weapons.length;
+  render();
+}
+byId('previous').onclick=()=>go(-1);
+byId('next').onclick=()=>go(1);
+document.addEventListener('change',render);
+side('cyan');
+</script>
+</html>

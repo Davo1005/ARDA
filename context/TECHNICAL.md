@@ -29,7 +29,11 @@ To inspect a saved residential variant in an isolated game copy, run `python too
 
 ### Local player · 22 December 2026
 
-[Trigger Window](../game/verification/arda-worlds/triggerwindow/README.md) is the current verified pair at `8cd93d88064b`. Use `--checkpoint triggerwindow` and `python -I -B game/qa/triggerwindow_check.py --port 5081`. Both ZIPs are in `../ARDA-Verified-8cd93d8/` on the build machine. Ports 5080 and 5081 serve `.local-check/triggerwindow/live`. Keep the profile. Follow START-HERE on a new computer.
+[Relay Keys](../game/verification/arda-worlds/relaykeys/README.md) is the current verified pair at `3472ff8c5161`. Use `--checkpoint relaykeys` and `python -I -B game/qa/relaykeys_check.py --port 5081`. Both ZIPs are in `../ARDA-Verified-3472ff8/` on the build machine. Ports 5080 and 5081 serve `.local-check/relaykeys/live`. Keep the profile. Follow START-HERE on a new computer.
+
+[Compare the first-person views and input results](../game/verification/arda-worlds/relaykeys/index.html). Choosing with a number or with the wheel over the arena returns keyboard focus when the loadout owns it. Wheel events over the arena while controls are released no longer equip an item. Tab, Escape inside the picker, touch actions and the 180 ms wheel interval keep their prior behavior.
+
+[Trigger Window](../game/verification/arda-worlds/triggerwindow/README.md) was the previous verified pair at `8cd93d88064b`.
 
 [Compare the picker](../game/verification/arda-worlds/triggerwindow/index.html). While the rack has focus, residual sprint updates no longer dismiss it. Returning focus to the arena still dismisses it. Only `loadout-hud.js` changed in the game.
 
