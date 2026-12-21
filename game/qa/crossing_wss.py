@@ -5,7 +5,7 @@ a fresh localhost certificate. Test accounts and mail stay in the fixture.
 """
 import argparse
 import asyncio
-from contextlib import ExitStack, AsyncExitStack
+from contextlib import AsyncExitStack
 from http.cookiejar import CookieJar
 import json
 import math
@@ -22,7 +22,6 @@ from urllib.error import HTTPError
 from urllib.request import build_opener, HTTPCookieProcessor, HTTPSHandler, ProxyHandler, Request
 from uuid import uuid4
 
-from websockets.sync.client import connect
 from websockets.asyncio.client import connect as async_connect
 from dispatch_mail import mailbox
 import dispatch_stage
@@ -94,7 +93,8 @@ class Account:
         return ws.get_header('Cookie')
 
 
-def play(url,tls,accounts,world,revision,*,room='CROSSING',on_hold=None):
+async def play(url,tls,accounts,world,revision,*,room='CROSSING',on_hold=None):
+    """Keep TLS reads and writes on one loop, including the first upgrade."""
     assert re.fullmatch(r'[A-Z0-9-]{1,16}',room)
     start=monotonic()
     peers={}
@@ -102,30 +102,32 @@ def play(url,tls,accounts,world,revision,*,room='CROSSING',on_hold=None):
     counts=[0,0]
     received=[None,None]
     handshakes=[]
-    with ExitStack() as stack:
-        def join(i,previous=None):
+    welcomes=[]
+    async with AsyncExitStack() as stack:
+        async def join(i,previous=None):
             began=monotonic()
             try:
-                admit(i,previous,began)
+                await admit(i,previous,began)
             except Exception as error:
                 elapsed=round((monotonic()-began)*1000)
                 print(f'WSS {world} seat {i} return={bool(previous)} at {elapsed} ms, '
                       f'{len(handshakes)} upgrades, {type(error).__name__}',flush=True)
                 raise
 
-        def admit(i,previous,began):
+        async def admit(i,previous,began):
             path=f'/ws/{room}?size=1&gameMode=casual&world={world}&name=Visitor{i}'
             protocols=[]
             if previous:
                 protocols=['py-return.v1.'+previous['returnProof']]
                 path+='&preferredTeam='+previous['team']
-            peer=stack.enter_context(connect('wss'+url[5:]+path,origin=url,ssl=tls,proxy=None,
+            peer=await stack.enter_async_context(async_connect('wss'+url[5:]+path,origin=url,ssl=tls,proxy=None,
                 additional_headers={'Cookie':accounts[i]},subprotocols=protocols,
                 compression='deflate' if not i else None,close_timeout=2,open_timeout=8,max_queue=128))
             handshakes.append(round((monotonic()-began)*1000,2))
             compressed='permessage-deflate' in peer.response.headers.get('Sec-WebSocket-Extensions','')
             assert not compressed  # The game enables compression from 3v3 upwards.
-            welcome=json.loads(peer.recv(timeout=6))
+            welcome=json.loads(await asyncio.wait_for(peer.recv(),6))
+            welcomes.append(round((monotonic()-began)*1000,2))
             assert welcome['type']=='welcome' and welcome['room']==room
             assert welcome['returned']==bool(previous) and welcome['mapRevision']==revision
             assert welcome['returnProof']
@@ -136,20 +138,20 @@ def play(url,tls,accounts,world,revision,*,room='CROSSING',on_hold=None):
             ids[i]=welcome
             received[i]=None
 
-        def wait(label,predicate,indices=(0,1)):
+        async def wait(label,predicate,indices=(0,1)):
             # Keep the failed step even when the test runner truncates the
             # traceback. Never write connection credentials or player records.
             try:
-                receive(label,predicate,indices)
+                await receive(label,predicate,indices)
             except Exception:
                 print(f'WSS failed in {world} at {label}, seats {indices}, frames {counts}',flush=True)
                 raise
 
-        def receive(label,predicate,indices):
+        async def receive(label,predicate,indices):
             limit=monotonic()+8
             for i in indices:
                 while monotonic()<limit:
-                    state=json.loads(peers[i].recv(timeout=6))
+                    state=json.loads(await asyncio.wait_for(peers[i].recv(),6))
                     assert state['type']=='state' and state['mapRevision']==revision
                     assert state['roomConfig']['world']==world
                     assert all(not p['isBot'] for p in state['players'])
@@ -161,51 +163,52 @@ def play(url,tls,accounts,world,revision,*,room='CROSSING',on_hold=None):
                 else:
                     raise AssertionError(label)
 
-        def send(i,kind,**fields):
-            peers[i].send(json.dumps(dict(type=kind,**fields)))
+        async def send(i,kind,**fields):
+            await peers[i].send(json.dumps(dict(type=kind,**fields)))
 
-        join(0)
-        join(1)
+        await join(0)
+        await join(1)
         assert {row['team'] for row in ids.values()}=={'cyan','amber'}
-        wait('ready',lambda s,p,q:s['phase']=='playing' and p and q and p['weaponReady'] and q['weaponReady'])
+        await wait('ready',lambda s,p,q:s['phase']=='playing' and p and q and p['weaponReady'] and q['weaponReady'])
         assert received[0]['roundId']==received[1]['roundId']
         round_id=received[0]['roundId']
-        send(0,'input',yaw=0,forward=0,strafe=0,crouch=True,sprint=False)
-        wait('crouch',lambda s,p,q:p['crouching'])
-        send(0,'pulse')
-        wait('shot',lambda s,p,q:p['pulseSequence']==1 and p['longAmmo']['loaded']==11 and p['weaponReady'])
-        send(0,'reload')
-        wait('reload',lambda s,p,q:p['longAmmo']['reloading'])
-        peers[0].close(code=1001)
-        wait('hold',lambda s,p,q: s['heldCount']==1 and s['activeCount']==1 and not p,(1,))
+        await send(0,'input',yaw=0,forward=0,strafe=0,crouch=True,sprint=False)
+        await wait('crouch',lambda s,p,q:p['crouching'])
+        await send(0,'pulse')
+        await wait('shot',lambda s,p,q:p['pulseSequence']==1 and p['longAmmo']['loaded']==11 and p['weaponReady'])
+        await send(0,'reload')
+        await wait('reload',lambda s,p,q:p['longAmmo']['reloading'])
+        await peers[0].close(code=1001)
+        await wait('hold',lambda s,p,q: s['heldCount']==1 and s['activeCount']==1 and not p,(1,))
         if on_hold is not None:
-            on_hold()
-        join(0,ids[0])
-        wait('return',lambda s,p,q:p and q and s['heldCount']==0 and not p['longAmmo']['reloading']
+            await on_hold()
+        await join(0,ids[0])
+        await wait('return',lambda s,p,q:p and q and s['heldCount']==0 and not p['longAmmo']['reloading']
              and not p['crouching'] and not p['sprinting'] and p['pulseSequence']==1
              and p['longAmmo']['loaded']==11 and p['longAmmo']['reserve']==24)
-        send(0,'reload')
-        wait('fresh reload',lambda s,p,q:p['longAmmo']['reloading'])
-        wait('loaded',lambda s,p,q:not p['longAmmo']['reloading']
+        await send(0,'reload')
+        await wait('fresh reload',lambda s,p,q:p['longAmmo']['reloading'])
+        await wait('loaded',lambda s,p,q:not p['longAmmo']['reloading']
              and p['longAmmo']['loaded']==12 and p['longAmmo']['reserve']==23)
-        send(1,'equip',slot=35)
-        wait('knife',lambda s,p,q:q['activeSlot']==35)
+        await send(1,'equip',slot=35)
+        await wait('knife',lambda s,p,q:q['activeSlot']==35)
         runner=next(p for p in received[1]['players'] if p['id']==ids[1]['id'])
         yaw=runner['yaw']
-        send(1,'input',yaw=yaw,forward=1,strafe=0,crouch=False,sprint=True)
-        wait('sprint',lambda s,p,q:q['sprinting'] and math.hypot(q['x']-runner['x'],q['z']-runner['z'])>.15)
-        send(1,'input',yaw=yaw,forward=0,strafe=0,crouch=False,sprint=False)
+        await send(1,'input',yaw=yaw,forward=1,strafe=0,crouch=False,sprint=True)
+        await wait('sprint',lambda s,p,q:q['sprinting'] and math.hypot(q['x']-runner['x'],q['z']-runner['z'])>.15)
+        await send(1,'input',yaw=yaw,forward=0,strafe=0,crouch=False,sprint=False)
         for index in (0,1):
             positions=[]
             def stopped(s,p,q):
                 positions.append((q['x'],q['z']))
                 return not q['sprinting'] and len(positions)>=3 and len(set(positions[-3:]))==1
-            wait('stop',stopped,(index,))
+            await wait('stop',stopped,(index,))
         assert positions[-1]!=(runner['x'],runner['z'])
         assert all(r['roundId']==round_id and r['phase']=='playing' for r in received)
         return dict(world=world,frames=counts,clients=2,deflate=[False,False],sameRound=True,
                     crouch=True,acceptedShots=1,interruptedMagazine=[11,24],freshReload=[12,23],heldReturn=True,
-                    knifeSprintAndStop=True,upgradeMs=handshakes,elapsedSeconds=round(monotonic()-start,3))
+                    knifeSprintAndStop=True,upgradeMs=handshakes,welcomeMs=welcomes,
+                    elapsedSeconds=round(monotonic()-start,3))
 
 async def full_room(url,tls,cookies,size,revision,*,exercise=None):
     """Send one volley from each seat, keeping a plain peer for comparison."""
@@ -301,7 +304,7 @@ def rehearse(source,checkpoint):
                 accounts=[user.enter(url,tls,sink,proof) for user,proof in zip(users,proofs,strict=True)]
                 assert users[0].profile!=users[1].profile and sink.messages.empty()
                 print('Verified two profiles',world,flush=True)
-                matches.append(play(url,tls,accounts,world,expected['worlds'][world]))
+                matches.append(asyncio.run(play(url,tls,accounts,world,expected['worlds'][world])))
                 print('WSS matched',world,flush=True)
                 if not restart:
                     result['tls']=negotiated

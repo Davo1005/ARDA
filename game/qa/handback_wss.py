@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import sys
 from tempfile import TemporaryDirectory
-from time import monotonic, sleep
+from time import monotonic
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import crossing_wss as w
@@ -28,13 +28,13 @@ async def simultaneous(url,tls,accounts,worlds,holds,cert=None,users=None):
             for i,delay in enumerate(holds):
                 print('Yerevan trial',i+1,'hold ms',delay,flush=True)
                 held=[]
-                def hold():
+                async def hold():
                     start=monotonic()
-                    sleep(delay/1000)
+                    await asyncio.sleep(delay/1000)
                     held.append(round((monotonic()-start)*1000,2))
                 first=count
-                row=await asyncio.to_thread(w.play,url,tls,accounts[:2],'yerevan',worlds['yerevan'],
-                                            room='RETURN-'+str(i+1),on_hold=hold)
+                row=await w.play(url,tls,accounts[:2],'yerevan',worlds['yerevan'],
+                                 room='RETURN-'+str(i+1),on_hold=hold)
                 assert len(held)==1
                 results.append(dict(row,holdMs=delay,elapsedHoldMs=held[0],startVolley=first,endVolley=count))
         returns=asyncio.create_task(clients())
@@ -96,7 +96,7 @@ def run(source,checkpoint,browser=False):
                 if not restart:
                     accounts=[user.enter(url,tls,sink,'code' if i%2 else 'link') for i,user in enumerate(users)]
                     assert len({u.profile for u in users})==18 and sink.messages.empty()
-                    baseline=w.play(url,tls,accounts[:2],'gyumri',worlds['gyumri'])
+                    baseline=asyncio.run(w.play(url,tls,accounts[:2],'gyumri',worlds['gyumri']))
                     print('Private profiles verified. Restarting.',flush=True)
                 else:
                     accounts=[None if browser and i<2 else user.enter(url,tls,sink,None)
