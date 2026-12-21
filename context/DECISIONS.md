@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Raincurl · the makers’ receipt
+
+The three umbrellas tell the courier where to take the letter in Coil Market. Join each [printed handle](../game/verification/arda-worlds/raincurl/marks/README.md) with one broad tapered base. Keep the red canopies, wax V, gold folds, number, paper motion and both delivery paths. Both live exits and the replay must return to the same camera.
+
+At [Glaze Circuit](../game/verification/arda-worlds/raincurl/glaze/README.md), release the inspection meshes and their buffers on close. Retain just the last matching scene’s lighting decisions for repeated inspection. Drop them on travel, revision changes, failed loads and combat. Track cold Canvas entry separately from repeat visits. Keep the [Rosevault colour trial](../game/verification/arda-worlds/raincurl/rose/README.md) out of this build.
+
 ### Quaymark · the ferry crew’s marks
 
 Give the nursery crew a code they can still read with a tray on the hook. Bolt the [one- and two-line seals](../game/verification/arda-worlds/quaymark/marks/README.md) outside the guides. Repeat the pattern on the moving wood. Keep the three lamps, damped swing, empty and occupied retries, two loading orders and returns.

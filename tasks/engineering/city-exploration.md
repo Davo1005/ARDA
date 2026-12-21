@@ -545,7 +545,6 @@ All 24 sectors have paired approach views, a human outpost, a machine installati
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| FRONTLINES-OPENINGS | Level design · QA | Alternate teams in matched rounds on Rosevault, Breakwater and Rime Ferry. Record exposure at the two most vulnerable seats, time to first contact and time to deck control. Separate bot observations from human results. |
 | FRONTLINES-LOAD | Rendering · QA | Measure sustained frame times on a moving route with a full room. Compare detail settings at consistent resolution. Keep cover, movement and player visibility unchanged across tiers. |
 | CROSSING-TOUR | Environment · Exploration UI · PM 10 | Give every crossing its own materials and a three-stop tour. Keep the tour local, restore the original camera and lens, and cross each deck on foot in three stances. |
 
@@ -1511,6 +1510,14 @@ Closed ROSE-NORTH, ROSE-RELAY and ROSE-FIRED. Environment art restored ground un
 
 Closed ROSE-PLATFORM-LINE, ROSE-EDGE-RAYS, ROSE-TERRACE-COST and COIL-COUNTER-SIGHT. The [guide](../../game/verification/arda-worlds/brassline/index.html) shows the inlay and the 25 mm and 465 mm margins. [Both teams](../../game/verification/arda-worlds/brassline/routes/README.md) completed 800 existing and 128 additional bot goals. [All 24 worlds](../../game/verification/arda-worlds/brassline/checks/README.md) retained routes and audio behaviour. [The terrace comparison](../../game/verification/arda-worlds/brassline/README.md) isolates the skyline and jar paint while holding the full shadow map. [The two cover issues](../../game/verification/arda-worlds/brassline/edges/README.md) are reproduced. Their visual fixes remain open.
 
+## Raincurl · 21 December 2026
+
+**COIL-HOOKS** and **GLAZE-REOPEN**. Both delivery paths, retries, immediate saves and return cameras passed across [172 paired visits](../../game/verification/arda-worlds/raincurl/story/README.md). Each [umbrella hook](../../game/verification/arda-worlds/raincurl/marks/README.md) now contributes five connected pixels at 1× on the 288 × 136 software receipt. [Try the delivery and compare the views](../../game/verification/arda-worlds/raincurl/index.html).
+
+The [24-world comparison](../../game/verification/arda-worlds/raincurl/checks/README.md) preserved 240 market routes, 416 door returns, 160 courier legs and 128 opening races. [Glaze Circuit](../../game/verification/arda-worlds/raincurl/glaze/README.md) reopens faster on both renderers. The first Canvas draw and planting still merit isolated measurement. The next sector has a [pre-existing occupied spawn hit](../../game/verification/arda-worlds/raincurl/openings/README.md) on both builds.
+
+**FRONTLINES-OPENINGS** recorded [the three paired starts](../../game/verification/arda-worlds/raincurl/openings/README.md). Rosevault split deck arrivals 64–64, Breakwater 63–63 with two ties, Rime Ferry 64–64. No human rounds were measured. The races measure first entry. Holding a contested deck remains unmeasured.
+
 ## Quaymark · 21 December 2026
 
 **RIME-NOTCHES** and **GLAZE-SWITCH**. Both frame codes are visible through all [132 crane comparisons](../../game/verification/arda-worlds/quaymark/marks/README.md). The [public tour](../../game/verification/arda-worlds/quaymark/story/README.md) passed both orders, 32 retries and 24 immediate postcards. Its first clue names the marks beside the frames. [Load the ferry offline](../../game/verification/arda-worlds/quaymark/index.html).
@@ -1976,8 +1983,10 @@ Closed COIL-COUNTER-RAIL, COIL-SPAWN-ANGLES and the ROSE-WALNUT experiment. [The
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| COIL-HOOKS | Environment art · Exploration · QA | Strengthen the [three umbrella handles](../../game/verification/arda-worlds/quaymark/receipt/README.md) on the receipt. Keep each curve connected at 288 × 136 in Canvas 1×, the three red canopies, wax V, folds, notch, feed and camera. Check both delivery routes, retry, two exits and atlas. |
-| GLAZE-REOPEN | Rendering · QA | Measure and reduce [repeat entry time](../../game/verification/arda-worlds/quaymark/glaze/README.md#opening-closing-and-recovery). Keep buffers collectible after close. Check world travel, failed loads, WebGL recovery, bare and grown shadows, first postcards and trolley returns. |
+| ROSE-OPENING | Level design · Combat · QA | Resolve the [occupied start hit](../../game/verification/arda-worlds/raincurl/openings/README.md) in Rosevault. Replay both teams’ standing and crouched starts, initial movement, 128 opening records, deck timing and all returns. Preserve station, watchmaker and potters’ routes. |
+| ROSE-PETAL | Environment art · Exploration · QA | Match the [loose petal](../../game/verification/arda-worlds/raincurl/rose/README.md) to the Orange choice. Keep the three attached petals, hollow centre and Blue retry. Check narrow and wide, both zooms, smoothing on and off, Canvas, cards and atlas. |
+| GLAZE-CANVAS | Rendering · QA | Recheck the [first Canvas draw](../../game/verification/arda-worlds/raincurl/glaze/README.md#cold-entry) and planting in isolated alternating sessions. Retain faster reopens, exact shadows, card timing and buffer release. |
+| FRONTLINES-CONTROL | Combat · QA | Extend the [opening comparison](../../game/verification/arda-worlds/raincurl/openings/README.md) to contested deck control after entry. Track which side holds the deck and how long. Keep human rounds separate. Check Breakwater’s off-centre hits at A3 and A8. |
 | DYER-JAR-TOUCH | Exploration · QA | Recover [14 cropped views](../../game/verification/arda-worlds/seedrise/jar/README.md#touch-trial) at 1× with the journal open. Retain 2×, desktop, closed journal, movement, camera returns and filter state. |
 | GLAZE-FOOTER | Exploration · QA | Check the [single-choice footer trial](../../game/verification/arda-worlds/seedrise/story/README.md#desktop-footer-trial) across the other story panels. Retain the entire rim, both zooms, expanded views and immediate downloads. |
 | RESONANCE-CANVAS | Rendering · QA | Compare [synchronous readback and moving views](../../game/verification/arda-worlds/pinroll/README.md#local-drawing-times) in one foreground tab. Reverse the camera order, repeat with and without pixel reads, then check a real device when available. Keep postcard fidelity and distinguish callback intervals from display latency. |

@@ -11,6 +11,34 @@ const surfaces = [
   {metres: 1.1, strength: .42, materials: ["steel","lattice","railWeb","railHead","millScale","zinc","brass"]}
 ];
 
+// Static surfaces sample the sun in mesh order. For the same unmodified tray
+// scene, one bit per ray records which samples received the common shade level.
+function trayLighting(mask,exposure){
+  let next=0;
+  if(mask.bits)return ()=>{
+    const i=next++;
+    return (mask.bits[i>>>5] & (1<<(i&31))) ? mask.shade : 1;
+  };
+  const bits=[];
+  let shade,uniform=true;
+  function sample(x,z,y){
+    const i=next++,level=exposure(x,z,y);
+    if(level!==1){
+      shade??=level;
+      if(level!==shade)uniform=false;
+      bits[i>>>5]|=1<<(i&31);
+    }
+    return level;
+  }
+  sample.finish=()=>{
+    if(!uniform)return;
+    mask.shade=shade;
+    mask.bits=new Uint32Array(Math.ceil(next/32));
+    mask.bits.set(bits);
+  };
+  return sample;
+}
+
 // Geometry is supplied in metres by the depot scene. Bake its static transforms once.
 export function worldTriangles(scene,world,shoots) {
   const meshes = new Map(scene.meshes.map(mesh => [mesh.id, mesh]));
@@ -39,6 +67,7 @@ export function worldTriangles(scene,world,shoots) {
   // order and let the supporting surface provide depth for the actor pass.
   const decalGroup=groups.length;
   const exposure=createSceneLightLookup(scene);
+  const incident=shoots?.lighting ? trayLighting(shoots.lighting,exposure) : exposure;
   const light = scene.lighting.direction;
   const underShoots=shoots && shootShadow(scene,meshes,light);
   const channelValues=hex=>[1,3,5].map(start=>parseInt(hex.slice(start,start+2),16)/255);
@@ -88,7 +117,7 @@ export function worldTriangles(scene,world,shoots) {
           const v=horizontal ? z : -y;
           if(finish && !finish.inferred){
             const px=x+normal[0]*.06,pz=z+normal[2]*.06,py=y+normal[1]*.06;
-            const visibility=.58+.42*exposure(px,pz,py);
+            const visibility=.58+.42*incident(px,pz,py);
             if(visibility<1 && underShoots?.(px,pz,py)){
               (shoots.receivers[group]??=[]).push({at:groups[group].length/8,px,pz,py,color});
             }
@@ -115,6 +144,7 @@ export function worldTriangles(scene,world,shoots) {
     return {first,count:group.length/8,finish:finishes[index],emissive:index===glowGroup,decal:index===decalGroup,x:(left+right)/2,z:(near+far)/2,
       radiusX:(right-left)/2,radiusZ:(far-near)/2};
   });
+  incident.finish?.();
   return {data,batches,normalData,light,exposure,crewOutfit:scene.crewOutfit};
 }
 
@@ -141,8 +171,9 @@ function shootShadow(scene,meshes,[dx,dy,dz]){
 
 // An inspection owns one baked world. For the repaired bowl, omit just the leaf
 // spans from each material and leave every other vertex in the original order.
-export function trayInspection(scene,world){
+export function trayInspection(scene,world,lighting){
   const shoots=[];
+  shoots.lighting=lighting;
   shoots.receivers=[];
   let ordinary,joined,bare;
   return current=>{
@@ -436,12 +467,19 @@ export class DepotRenderer {
     this.setScene(this.scene,this.world);
   }
 
-  setScene(scene,world) {
+  setScene(scene,world,resumeTray=false) {
+    const bound=resumeTray && this.tray && this.scene===scene && this.world===world;
     this.scene=scene;this.world=world;
     this.lastView=null;
     this.stillReady=false;
     const gl=this.gl;
     if(gl.isContextLost())return;
+    // An ordinary close already restored the planted scene on this context.
+    // Rebuild the visit's CPU copy here so the first repair stays responsive.
+    if(bound){
+      this.tray(scene);
+      return;
+    }
     for(const texture of this.worldTiles.values())gl.deleteTexture(texture);
     this.worldTiles.clear();
     const geometry=this.tray ? this.tray(scene) : worldTriangles(scene,world);

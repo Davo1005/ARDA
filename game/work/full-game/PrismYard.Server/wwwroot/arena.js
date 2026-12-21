@@ -215,9 +215,10 @@ export class ArenaView {
     const art=worldArt[world];
     if(!art)throw Error("Unknown arena world: "+world);
     const inspectTray=inspection && world==="seoul";
-    if(this.world===world && this.layout?.mapRevision===arena.mapRevision && this.ready &&
-        this.inspectTray===inspectTray)return this.ready;
+    const sameLayout=this.world===world && this.layout?.mapRevision===arena.mapRevision;
+    if(sameLayout && this.ready && this.inspectTray===inspectTray)return this.ready;
     this.releaseTray();
+    if(!inspectTray || !sameLayout)this.trayLighting=null;
     this.inspectTray=inspectTray;
     this.layout=arena;
     this.movement.reset();
@@ -238,18 +239,23 @@ export class ArenaView {
       // Sample paving before equipment and debris can mask the original ground.
       this.floorAt=floorMaterialLookup(scene,arena.walkSurfaces);
       scene=dressSector(scene,arena,this.floorAt.heightAt);
-      if(this.inspectTray && scene.joinedTrayScene)this.tray=trayInspection(scene,world);
+      if(this.inspectTray && scene.joinedTrayScene){
+        // Keep light decisions only for a repeat visit to this exact scene.
+        if(this.trayLighting?.scene!==scene)this.trayLighting={scene};
+        this.tray=trayInspection(scene,world,this.trayLighting);
+      }
       this.scene=scene;
       this.lightAt=createSceneLightLookup(scene);
       try{
         if(this.depot){
           this.depot.tray=this.tray;
-          this.depot.setScene(scene,world);
+          this.depot.setScene(scene,world,Boolean(this.tray && this.trayLighting.bits));
         }else this.depot=new DepotRenderer(scene,world,this.tray);
       }catch(error){this.depot=null;console.warn("Using software world renderer.",error);}
     }).catch(error=>{
       if(this.layout===arena){
         this.releaseTray();
+        this.trayLighting=null;
         this.ready=null;
       }
       throw error;

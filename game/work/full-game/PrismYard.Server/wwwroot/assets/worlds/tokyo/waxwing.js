@@ -79,9 +79,10 @@ export function handDelivery(camera,eye,{active,player}){
     rect(ink,.005,.009,.068,.065,.017);
     patch(ink,.005,[[.054,.085],[.074,.085],[.036,.156],[.016,.156]]);
     for(const x of [-.14,0,.14]){
-      rect(ink,.006,x-.005,.172,.01,.102);
-      rect(ink,.006,x-.029,.27,.027,.01);
-      rect(ink,.006,x-.031,.255,.01,.022);
+      // The bend shares a full edge with both uprights even on a small slip.
+      rect(ink,.006,x-.009,.172,.018,.098);
+      rect(ink,.006,x-.051,.246,.018,.024);
+      patch(ink,.006,[[x-.051,.27],[x+.009,.27],[x+.001,.29],[x-.043,.29]]);
       for(const side of [-1,1]){
         patch(red,.01,[[x,.178],[x+.041*side,.197],[x+.061*side,.23],[x,.219]]);
       }
