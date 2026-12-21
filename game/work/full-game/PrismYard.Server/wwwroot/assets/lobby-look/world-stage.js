@@ -1,11 +1,33 @@
 import { approaches } from "../sector-profiles.js";
 import { lobbyLandmarkPose } from "./landmark-poses.js";
 import { walkSurfaceHeight } from "../../solo-camera.js";
+import { SoftwareWorld } from "../../world-renderer.js";
 
 // The editorial artwork and the playable room preview have different sources.
 const stage = document.querySelector("[data-world-stage]");
 const explore = document.getElementById("inspect-lobby");
 const dock = stage?.querySelector(".lobby-explore");
+let arena;
+let queued = false;
+
+// A closing Glaze visit has already prepared the ordinary mesh. Give only
+// that mesh to a cold Canvas preview. Its camera, depth and pixels start fresh.
+export function prepareLobbyReturn(view) {
+  if (!queued || !arena || arena.depot || arena.software || arena.world !== "seoul") return;
+  if (!view?.inspectTray || view.depot || !view.software || !view.tray || !view.trayMeshes) return;
+  if (view.world !== arena.world || view.scene !== arena.scene || view.trayLighting?.scene !== arena.scene ||
+      !view.layout.mapRevision || view.layout.mapRevision !== arena.layout.mapRevision ||
+      view.environmentDetail !== arena.environmentDetail) return;
+  try {
+    const geometry = view.tray(view.scene);
+    if (view.trayMeshes.get(geometry) === view.software.mesh) {
+      arena.software = new SoftwareWorld(geometry, view.trayMeshes);
+    }
+  } catch {
+    // Closing must still release the visit. The lobby can build its own mesh.
+    arena.software = null;
+  }
+}
 
 if (stage && explore && dock) {
   const kindLabel = { selected: "Selected world", invite: "Invite preview", sample: "Sample world" };
@@ -37,12 +59,10 @@ if (stage && explore && dock) {
 
   let selectedKey;
   let previewRequest;
-  let arena;
   let renderFrame;
   // Collapse resize, outfit and first-paint requests behind Explore. A new
   // selection clears the pending frame even if its layout is still loading.
   const panel = document.getElementById("inspect-panel");
-  let queued = false;
   panel?.addEventListener("close", () => {
     if (!panel.open && queued) renderFrame?.();
   });

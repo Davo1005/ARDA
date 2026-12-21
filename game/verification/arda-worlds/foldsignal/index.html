@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARDA · 07 դարպասը</title>
+<link rel="stylesheet" href="market.css">
+<header>
+  <div class="brand"><svg width="48" height="32" viewBox="0 0 48 32" aria-hidden="true">
+    <path fill="#efd398" d="M0 1h48v30H0z"/><path fill="#fff0c9" d="M0 1h48L24 20Z"/>
+    <path fill="none" stroke="#aa3b2b" stroke-width="2" d="M0 1l24 19L48 1"/>
+    <circle fill="#eca940" cx="24" cy="19" r="8"/><path fill="none" stroke="#271f23" stroke-width="2.5" d="M20 17l4 4 4-4"/>
+  </svg> ARDA <span>/</span> FOLDSIGNAL</div>
+  <a href="README.md">Ստուգումներ ↗</a>
+</header>
+<main>
+  <aside>
+    <div class="tag">COIL MARKET <span>07</span></div>
+    <h1>Նամակը կամրջի տակ</h1>
+    <p>Առաքիչները ոսկե կնիքով նամակները ձեռքից ձեռք են փոխանցում։ Հետևիր թղթե թռչունին։ Կամրջի մյուս հենասյան մոտ ԱԲ-ն կարդում է յուրաքանչյուր ծանրոցի կոդը։</p>
+    <nav id="menu" aria-label="Դիտակետեր"></nav>
+  </aside>
+  <section>
+    <div class="bar">
+      <button id="prev" aria-label="Նախորդ տեսքը">←</button>
+      <h2 id="name" aria-live="polite"></h2>
+      <button id="next" aria-label="Հաջորդ տեսքը">→</button>
+    </div>
+    <div id="frame">
+      <img id="after" alt="" width="1280" height="720">
+      <img id="before" alt="" width="1280" height="720">
+      <span id="divider" hidden></span>
+    </div>
+    <div class="bar">
+      <button id="old">Մինչև</button>
+      <input id="range" type="range" min="0" max="100" value="0" aria-label="Հին տեսքի բաժինը">
+      <button id="now">Հետո</button>
+    </div>
+    <p id="clue"></p>
+    <div class="path" lang="en">Explore world → Visit front line → District view</div>
+    <div class="actions">
+      <a href="http://127.0.0.1:5081/?world=tokyo">Խաղալ այս քարտեզում ↗</a>
+      <a href="../echofoil/index.html">24 վայրերի ուղեցույցը ↗</a>
+    </div>
+  </section>
+</main>
+<footer>Համեմատի՛ր նույն դիրքից նկարած կադրերը սահիչով։ Խաղի հղումը բացվում է տեղական սերվերը միացնելուց հետո։</footer>
+<script src="market.js"></script>
+</html>

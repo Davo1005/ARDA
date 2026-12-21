@@ -27,9 +27,15 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Foldsignal checks · 21 December 2026
+
+The current local package is `.local-check/foldsignal-r3`. Rebuild from source on a second machine. See [the repeatable checks](../game/verification/arda-worlds/foldsignal/README.md#starting-elsewhere). The four changed JS files and two updated atlas images affect one map revision. The client can reuse prepared Canvas geometry on the pending first preview when leaving Explore. It creates fresh projection and depth state and rejects mismatched scenes, revisions, lighting and detail. [Lifecycle and performance checks](../game/verification/arda-worlds/foldsignal/render/README.md) include resize, rapid return and WebGL.
+
+[Gate images](../game/verification/arda-worlds/foldsignal/index.html) show existing dispatch geometry extended on both faces. Camera samples compare the address and train windows separately. The signs have no new collision or hit surfaces. See [paths and sightlines](../game/verification/arda-worlds/foldsignal/checks/regression.json) and [story history](../game/verification/arda-worlds/foldsignal/story/README.md).
+
 ### Echofoil checks · 21 December 2026
 
-The current local package is `.local-check/echofoil-r3`. Follow [START-HERE](START-HERE.md) on a different computer. The new checkout needs no local publication folder. Use [the offline and live checks](../game/verification/arda-worlds/echofoil/README.md#starting-elsewhere).
+The Echofoil package was `.local-check/echofoil-r3`. Follow [START-HERE](START-HERE.md) on a different computer. The new checkout needs no local publication folder. Use [the offline and live checks](../game/verification/arda-worlds/echofoil/README.md#starting-elsewhere).
 
 The comparison starts at Turnleaf `b92f578`. All 24 visuals have new revisions. [The atlas](../game/verification/arda-worlds/echofoil/atlas.json) keeps the original historical photographs and records Turnleaf and Echofoil revisions in each sector. The old `then` images predate Turnleaf. Use the new [sky pairs](../game/verification/arda-worlds/echofoil/sky/sightings.json) to isolate this release. The shared sky pass paints the craft before buildings and players. Paths are constructed on demand and reused.
 

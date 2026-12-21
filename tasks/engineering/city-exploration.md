@@ -1510,6 +1510,14 @@ Closed ROSE-NORTH, ROSE-RELAY and ROSE-FIRED. Environment art restored ground un
 
 Closed ROSE-PLATFORM-LINE, ROSE-EDGE-RAYS, ROSE-TERRACE-COST and COIL-COUNTER-SIGHT. The [guide](../../game/verification/arda-worlds/brassline/index.html) shows the inlay and the 25 mm and 465 mm margins. [Both teams](../../game/verification/arda-worlds/brassline/routes/README.md) completed 800 existing and 128 additional bot goals. [All 24 worlds](../../game/verification/arda-worlds/brassline/checks/README.md) retained routes and audio behaviour. [The terrace comparison](../../game/verification/arda-worlds/brassline/README.md) isolates the skyline and jar paint while holding the full shadow map. [The two cover issues](../../game/verification/arda-worlds/brassline/edges/README.md) are reproduced. Their visual fixes remain open.
 
+## Foldsignal · 21 December 2026
+
+| Ticket | Owner and review | Verified result |
+|---|---|---|
+| COIL-OVERPASS | Environment · Gameplay | [Both scanner faces](../../game/verification/arda-worlds/foldsignal/index.html), four pier marks and two atlas photographs. [Route checks](../../game/verification/arda-worlds/foldsignal/checks/regression.json) include 240 moving silhouettes and 92,160 sight samples. |
+| GLAZE-RETURN | Rendering · QA | [13 identical previews](../../game/verification/arda-worlds/foldsignal/render/README.md) and reduced first return cost. An immediate reopen varied between trials. |
+| STORY-RETRIES | Exploration · Scenario | [60 journeys](../../game/verification/arda-worlds/foldsignal/story/README.md) including 39 histories where the sixth choice expires at step 12 and is available again at step 13. |
+
 ## Echofoil · 21 December 2026
 
 | Ticket | Result |
@@ -2074,9 +2082,8 @@ Closed COIL-COUNTER-RAIL, COIL-SPAWN-ANGLES and the ROSE-WALNUT experiment. [The
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| COIL-OVERPASS | Environment · Gameplay | At the [Coil Market rail bridge](../../game/verification/arda-worlds/echofoil/sky/23-after.webp), help people read the courier route under the parcel scanner. Use the existing bridge face and the couriers’ folded-paper language. Check the narrow strip of sky on short screens, near and far silhouettes, moving players from both sides, and the train sightline. Keep all existing cover and gameplay. |
-| GLAZE-RETURN | Rendering · QA | Profile the first [lobby draw after closing](../../game/verification/arda-worlds/echofoil/render/glaze.json) in Glaze Circuit. Check an immediate reopen, resizing and changing worlds. Reduce its cost without reusing a stale view or reintroducing a hidden draw. |
-| STORY-RETRIES | Exploration · Scenario | From the [fifth decisions](../../game/verification/arda-worlds/echofoil/story/outcomes.json) follow the 28 immediate repeats and all 19 replay endings through the six-entry history boundary. Verify marks expire by step, branch and destination. Check changes of pressure, the two timed arrivals and controls at 559 and 560 CSS pixels. |
+| FPS-MOVE | Gameplay · QA | Test sprint, knife speed, crouch, airborne input and release on flat ground, stairs, ramps and near corners. Keep both teams and bots on the same collision rules. |
+| FPS-GUN | Combat · QA | Check each weapon family, swaps, repeated presses, reload, feedback and authoritative ammo with two players. Keep the current inventory and fictional values. |
 | RESONANCE-CANVAS | Rendering · QA | Compare [synchronous readback and moving views](../../game/verification/arda-worlds/pinroll/README.md#local-drawing-times) in one foreground tab. Reverse the camera order, repeat with and without pixel reads, then check a real device when available. Keep postcard fidelity and distinguish callback intervals from display latency. |
 | BREAKWATER-TUG-DEVICE | Exploration · QA | Extend the [private interruption trial](../../game/verification/arda-worlds/rivetmark/walk/README.md) to another direction key, rotation and app switching. Repeat on real hardware when available. Retain 272 choices, lens reversals, manual heading and movement. |
 | SALT-RADIO-FRAME | Exploration · QA | Try an eye near 1.06 m only in the magnified story frame. Check all three bands, the two stamped crystals, the patch, all three needles, the first step and zoom transitions across the screen sizes. Keep [the signed atlas views](../../game/verification/arda-worlds/copperband/plates.json) and survey controls fixed. |

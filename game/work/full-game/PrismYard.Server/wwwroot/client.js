@@ -11,6 +11,7 @@ import {connectSectorAtlas} from "./sector-atlas.js";
 import {connectExplorePostcard} from "./explore-postcard.js";
 import { mountPanorama } from "./assets/arda/main-menu/panorama.js";
 import { lobbyLandmarkPose } from "./assets/lobby-look/landmark-poses.js";
+import { prepareLobbyReturn } from "./assets/lobby-look/world-stage.js";
 import { renderModes } from "./assets/arda/mode-picker.js";
 import { mountRankedRating } from "./assets/arda/ranked/rating.js";
 import { mountArdaPass } from "./assets/arda/pass/pass.js";
@@ -356,6 +357,9 @@ function closeInspection(restoreFocus=true,{keepPostcard=false}={}) {
   expandViewButton.hidden=true;
   clearMagnifier();
   current.restoreStoryScene?.();
+  if(!keepPostcard && current.ready && !current.failed && current.opener===lobbyInspect){
+    prepareLobbyReturn(inspectionArena);
+  }
   inspectionArena?.releaseTray();
   current.exhibitSwitch?.close();
   previousCityButton.hidden=true;

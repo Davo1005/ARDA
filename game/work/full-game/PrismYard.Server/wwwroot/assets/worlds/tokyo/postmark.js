@@ -1,3 +1,4 @@
+import {foldsignal} from "./foldsignal.js";
 import {withRivet} from "./rivet.js";
 import {handDelivery} from "./waxwing.js";
 import {printWinderLocker} from "./winder.js";
@@ -340,6 +341,7 @@ function fitPostmark(models,gate){
     umbrellaLocker(umbrella,side);
     sorter(array,side);
     mailCarrier(gate,side);
+    foldsignal(gate,side);
   }
   // Keep the near-face readers and jaws together at the start of the sorter batches.
   const fittings=array.faces.splice(firstFitting);

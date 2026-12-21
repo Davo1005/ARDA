@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Foldsignal · 21 December 2026
+
+The CO accepted the Gate 07 courier and scanner marks on both approaches in Coil Market. Keep the train windows clear and the pier emblems inside existing cover. Rendering may reuse a matching prepared mesh for the first lobby preview after Explore. Test the next visit separately. Its cost varied between runs. The six-step journal history continues to expire by source and state.
+
+The founder approved a December 24 target in Yerevan and asked for the earlier work to continue alongside movement, weapon handling and release checks. Keep this build as the pre-physics checkpoint. Start feature freeze December 23. Do not treat a push to main as public distribution.
+
 ### Echofoil · 21 December 2026
 
 Give each district one recognizable AI craft. Draw it in the sky beneath the existing world pass, so structures hide it. Keep these distant machines silent, stationary and outside the playable simulation. Include the new artwork in map revision inputs. The loopback client, journal and documentation keep the same 24 sector keys and 72 atlas cameras.
