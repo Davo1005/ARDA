@@ -1868,3 +1868,155 @@ dialog dd{margin:0;font-size:14px}
     & #practice-target-vitals { grid-column: 1 / -1; }
   }
 }
+
+
+/* Keep both thumbs below the sight line. The stage retains its entire
+   height when touch is available and the rack can still open over it. */
+#touch-drive { display: none; }
+#match:has(#round-actions:not([hidden])) #stage:not(:has(#released:not([hidden]), #loadout[data-open="true"])) #touch-drive {
+  display: grid;
+}
+#touch-drive {
+  position: absolute;
+  left: 10px;
+  bottom: 36px;
+  grid-template-columns: 88px 62px;
+  grid-template-rows: 44px 44px;
+  gap: 4px;
+  align-items: center;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+#touch-drive, #touch-drive > *, #match #round-actions #use-device {
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#touch-drive button {
+  padding: 3px;
+  font-size: 11px;
+  min-height: 44px;
+  border-radius: 8px;
+  background: #101c28d9;
+  border-color: #91acaeaa;
+}
+#touch-drive #touch-crouch[aria-pressed="true"] {
+  background: #99e3d8;
+  border-color: #e7fffa;
+  color: #14232b;
+}
+#touch-stick {
+  --ring: #d9e4e7;
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  grid-row: 1 / 3;
+  border-radius: 50%;
+  color: var(--ring);
+  border: 1px solid #b5ced58f;
+  background: radial-gradient(circle,#9dc5d921 55%,#f0ffff21 56% 58%,transparent 59%), #0c1826aa;
+  box-shadow: inset 0 2px 7px #02162099;
+}
+#touch-stick::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  border-left: 2px solid;
+  border-top: 2px solid;
+  position: absolute;
+  top: 7px;
+}
+#touch-stick > span {
+  display: grid;
+  place-items: center;
+  width: 51%;
+  aspect-ratio: 1;
+  border: 1px solid #c0d5dc;
+  border-radius: 50%;
+  background: linear-gradient(#465762ed,#1b303bec);
+  font: bold 11px var(--mono);
+  transform: translate(var(--dx,0px),var(--dy,0px));
+  box-shadow: 0 2px 5px #0d192bb5;
+  pointer-events: none;
+}
+#touch-stick[data-moving] { --ring: #a4f6eb; }
+#touch-stick[data-running] { --ring: #ffbf82; border-color: var(--ring); }
+#touch-stick[data-moving] span { border-color: var(--ring); }
+@media (min-width: 900px) and (min-height: 601px) {
+  #touch-drive { bottom: 60px; left: 16px; }
+  #match #stage:has(#touch-drive) #loadout[data-open="false"] { bottom: 164px; }
+}
+@media (max-width: 899px), (max-height: 600px) {
+  #touch-drive { left: 7px; bottom: 35px; }
+  #touch-stick { align-self: center; }
+  /* Hold the score at the upper left on either side of a rotation.
+     Keep the reserved area to the right of it clear for the glass. */
+  @media (min-width: 500px) {
+    #match #stage[data-scoped] {
+      & .hud { grid-template-columns: 1fr auto auto; gap: 4px; }
+      & .scoreboard {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+        gap: 6px;
+        font-size: 10px;
+        padding-inline: 6px;
+      }
+      & .scoreboard .team-symbol, & #cyan-you, & #amber-you, & #clock-label, & #round-start { display: none; }
+      & .hud-room { max-width: clamp(66px,calc(50dvw - 50dvh - 53px),160px); }
+      & .series-score { left: 7px; transform: none; font-size: 10px; }
+      & .series-score .overline { display: none; }
+    }
+    #match #stage:has(#touch-drive) #loadout[data-open="false"] {
+      top: var(--rack-top);
+      bottom: auto;
+    }
+    #match #stage[data-scoped]:has(#touch-drive) #loadout[data-open="false"] {
+      gap: 2px;
+      & .loadout-summary { padding-block: 0; }
+      & .loadout-vitals { padding-block: 1px; }
+      & .loadout-vitals div { gap: 0; }
+    }
+    #match #stage:has(#touch-drive):has(#series-score:not([hidden])) #loadout[data-open="false"] {
+      width: min(260px, calc(50% - 22px));
+      grid-template-columns: auto minmax(0,1fr);
+      & .loadout-current { display: none; }
+      & .loadout-summary { padding: 1px; }
+      & .loadout-vitals div { flex-direction: column; align-items: center; padding: 0 2px; }
+    }
+  }
+  @media (max-width: 650px) {
+    #touch-drive { grid-template-columns: 76px 56px; gap: 3px; }
+    #touch-drive button { font-size: 10px; }
+  }
+  @media (max-width: 499px) {
+    #match #stage[data-scoped] #touch-drive {
+      grid-template-columns: 76px 52px 57px;
+      grid-template-rows: 76px;
+      align-items: end;
+      & #touch-stick { grid-row: 1; }
+    }
+    #match #stage[data-scoped]:has(#touch-drive) #loadout[data-open="false"] {
+      left: auto;
+      right: 7px;
+      width: min(185px,calc(100% - 216px));
+      top: auto;
+      bottom: var(--loadout-bottom);
+      grid-template-columns: minmax(0, 1fr);
+      & .loadout-toggle { width: 100%; min-height: 42px; padding-inline: 2px; }
+      & .loadout-summary { padding: 0; }
+      & .loadout-vitals {
+        position: absolute;
+        right: 0;
+        bottom: 47px;
+        width: calc(100dvw - 102px);
+        padding-block: 1px;
+      }
+      & .loadout-vitals div { flex-direction: row; padding: 0 4px; }
+      & .loadout-vitals dd { font-size: 12px; }
+    }
+  }
+}

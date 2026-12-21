@@ -1,9 +1,14 @@
+import { face } from "../../../depot/geometry.js";
 import { exterior, grip, shape } from "./exterior.js";
 import { bevel, crescent, fingerLoop, hood, mark, pin, sleeve, steel, stroke, heel, top } from "./service-detail.js";
 
 const art=exterior("ak-47",{
-  ...steel, walnut:"#7d4026", woodEdge:"#a96138", grain:"#4d291c",
-  woodLacquer:"#9a512a", heartwood:"#5d3223", amber:"#bf814c", gripBakelite:"#492a23"
+  ...steel, skinPanel:"#414d56", skinTrim:"#697784", skinFront:"#2d3941",
+  graphite:"#25313a", metal:"#475663", inset:"#303d46", bevel:"#697988",
+  blued:"#2d3944", honed:"#98a3a9", patina:"#667683", darkSteel:"#1d262e",
+  walnut:"#a34e21", woodEdge:"#b4632a", grain:"#6a2910", woodLacquer:"#bd642e",
+  heartwood:"#7d3216", amber:"#dda464", gripBakelite:"#633625",
+  grainDark:"#873916", grainLight:"#da8c47", woodBand:"#a54e22", woodShine:"#f2b66a"
 });
 
 // The shallow comb rolls into a slim wrist. Dark bands along the heel and
@@ -28,10 +33,12 @@ bevel(art,[[-16,3.35,9.95,2.79,.48],[-14.6,3.22,10.1,2.9,.4],
 bevel(art,[[-16,9.18,9.99,2.85,.22],[12.2,9.18,9.99,2.85,.22]],"graphite","seam");
 bevel(art,[[-16,9.98,10.78,2.67,.28],[-14.2,9.98,12.1,2.82,.94],
   [-12.9,9.98,12.3,2.82,1.02],[9.55,9.98,12.3,2.82,1.02],
-  [10.62,9.98,11.65,2.76,.74]],"inset","metal");
-bevel(art,[[-16.36,10,10.58,1.55,.16],[-15.8,10,10.62,1.55,.16]],"bevel","graphite");
+  [10.62,9.98,11.65,2.76,.74]],"darkSteel","blued");
+bevel(art,[[-16.52,10,10.72,1.43,.17],[-16.18,9.9,10.9,1.68,.22],
+  [-15.65,10,10.82,1.58,.17]],"bevel","patina");
 for (const z of [-12.6,-8.9,6.35]) {
-  bevel(art,[[z,10.04,12.48,2.96,1.05],[z+.39,10.04,12.48,2.96,1.05]],"metal","bevel");
+  bevel(art,[[z,10.04,12.48,2.96,1.05],[z+.36,10.04,12.48,2.96,1.05]],"metal","patina");
+  top(art,12.493,"honed",[[z,-1.86],[z+.075,-1.86],[z+.09,1.67],[z,1.57]]);
 }
 mark(art,2.95,"seam",[[-5,8.55],[-3.55,9.38],[10.6,9.38],[10.6,8.38]]);
 stroke(art,2.99,"brushed",.15,[[-13.98,9.95],[5.16,9.95]]);
@@ -63,7 +70,7 @@ for (const sign of [-1,1]) {
   shape(art,[[7.3,13.16],[7.2,14.53],[8.18,14.45],[8.4,13.16]],1.42,"metal","graphite",sign*1.22);
   for (let i=0;i<5;i++) {
     const z=9+i*.95, y=13.49-i*.04;
-    shape(art,[[z,y-.25],[z,y+.04],[z+.15,y+.04],[z+.15,y-.25]],.72,"metal","worn",sign*1.1);
+    top(art,y+.05,"worn",[[z,sign*.74],[z+.15,sign*.74],[z+.15,sign*1.46],[z,sign*1.46]]);
   }
 }
 pin(art,2.76,13.8,11.61,.62);
@@ -123,4 +130,45 @@ for (const z of [-10,-9.68,-9.37,-8.93,-8.6])
   mark(art,3.01,"brushed",[[z,7.99],[z+.12,7.99],[z+.11,8.39],[z,8.46]]);
 for (const side of [-1,1])
   shape(art,[[7.16,13.94],[7.16,14.31],[7.28,14.31],[7.28,13.94]],.45,"worn","worn",side*1.18);
+// Laminated stock. Follow each bend of the comb and taper every grain
+// stripe independently, so its highlight rolls over the wrist in first person.
+const comb=[[-37,8.615],[-29,8.735],[-28,8.75],[-24,8.15],[-22,8.25],
+  [-20.7,8.614],[-19.55,8.936],[-18.17,9.322],[-17.1,9.622]];
+for (const [material,offset,drift,width] of [
+  ["woodShine",-1.72,.08,.072],["woodBand",-1.39,.22,.31],["grainDark",-1.21,.19,.068],
+  ["grainLight",-.69,.17,.18],["grainDark",-.16,.35,.079],["woodBand",.04,.29,.3],
+  ["grainLight",.81,-.29,.14],["grainDark",1.37,-.16,.064]
+]){
+  let previous;
+  for (const [z,y] of comb){
+    const x=offset+drift*Math.sin((z+22)*.57)+.06*Math.cos(z*1.72+offset);
+    const w=width*(.73+.41*Math.sin(z+offset*2));
+    const row=[x-w*.5,x+w*.5].map(u=>[u*.008,(y+.016)*.008,z*.008]);
+    if (previous) face(art.mesh,material,[previous[0],row[0],row[1],previous[1]]);
+    previous=row;
+  }
+}
+stroke(art,2.536,"grainLight",.16,[[-21.88,6.64],[-19.88,7.54],[-18.71,7.71],[-17.2,8.34]]);
+stroke(art,2.551,"grainDark",.21,[[-21.95,5.22],[-19.82,5.07],[-17.2,5.82]]);
+for (const sign of [-1,1]){
+  top(art,12.95,"grainLight",[[16.41,sign*.77],[19.19,sign*.51],[25.72,sign*.87],[21.2,sign*.9]]);
+  top(art,12.95,"grainDark",[[16.44,sign*1.68],[19.83,sign*1.38],[25.75,sign*1.62],[19.24,sign*1.56]]);
+}
+// A few cool, worn lips on the blued cover. Keep the finish panel clear.
+top(art,12.337,"darkSteel",[[-12.81,-.81],[-6.18,-.37],[7.03,-.61],[-7.78,-.69]]);
+top(art,12.334,"patina",[[-12.8,.89],[-11.82,.67],[8.46,.79],[1.69,.97]]);
+top(art,12.35,"honed",[[-8.32,-1.68],[-4.72,-1.65],[.99,-1.74],[-5.25,-1.77]]);
+stroke(art,2.88,"honed",.064,[[-13.03,11.29],[-7.04,11.29],[-6.09,11.22]]);
+stroke(art,2.916,"darkSteel",.13,[[-14.46,9.58],[-7.62,9.55],[-6.13,9.62]]);
+stroke(art,2.97,"patina",.13,[[-14.16,4.08],[-12.08,3.99],[-9.29,4.04]]);
+stroke(art,2.98,"honed",.084,[[-12.85,4.15],[-11.12,4.07]]);
+stroke(art,2.98,"patina",.16,[[-5.51,7.97],[-4.18,8.04],[-2.94,8.69],[1.37,8.78]]);
+stroke(art,2.99,"honed",.12,[[-3.06,8.79],[-1.71,8.85]]);
+for (const z of [-13.08,-12.66,-12.19])
+  stroke(art,2.938,"bevel",.16,[[z,8.85],[z+.09,8.48]]);
+// The scalloped catch faces the player, with a bright top return.
+for (const x of [-.64,0,.64]){
+  shape(art,[[-16.58,10.16],[-16.57,10.55],[-16.49,10.59],[-16.46,10.18]],
+    .16,"metal","darkSteel",x);
+}
 export default art;

@@ -1,12 +1,18 @@
+import { top, stroke } from "./service-detail.js";
 import { grip, shape } from "./exterior.js";
 import { satin, shell, cylinder, blued, matte, rail, guard, paint, pin, hoop } from "./rifle-detail.js";
 
-const art=satin("m4a4",{skinPanel:"#464c50",skinTrim:"#687174",polymer:"#343839",graphite:"#333b40"});
+const art=satin("m4a4",{
+  skinPanel:"#535b5a",skinTrim:"#737c7d",skinFront:"#414949",
+  metal:"#4b5253",graphite:"#2e3535",brushed:"#8b9390",oxide:"#1e2426",
+  polymer:"#404544",polymerEdge:"#5c625c",polymerShade:"#272c2b",polymerPad:"#383d39",
+  gunmetal:"#51595e",smoke:"#353e43",nickel:"#a3a9a4",steelLip:"#77807f",white:"#dddcc2"
+});
 
 // The sliding stock has a distinct triangle of daylight below the cheek rest.
 cylinder(art,12,[[-29,1.8],[-12,1.8],[-11.7,2.22],[-10.6,2.22]],blued);
 shell(art,[[-39,9,14,2.2],[-37,8.5,14.7,2.85],[-22,8.5,14.7,2.85],[-20,9,14.3,2.55]],
-  "polymer","graphite","graphite","inset");
+  "polymer","polymerEdge","polymerPad","inset");
 shape(art,[[-39.2,-.25],[-36.8,-.5],[-35.1,9.5],[-38.3,13.4]],4.7,"polymer","oxide");
 shape(art,[[-37.6,-.2],[-35.2,.4],[-21.1,8.7],[-25.6,9.1],[-36.8,3.7]],4.5,"graphite","inset");
 shape(art,[[-36.2,6],[-34.08,5.1],[-33.01,5.23],[-32.64,9.1],[-36.2,9.6]],4.25,"polymer");
@@ -69,7 +75,7 @@ for (const face of art.mesh.faces.slice(magazineStart)) face.magazine=true;
 shape(art,[[-12.8,13.26],[-12.2,14.53],[-10.46,14.94],[-10.46,13.57]],7.38,"metal","inset");
 rail(art,-11,12.9,15.09,4.4,13);
 shell(art,[[-11.7,15.65,18.5,2.34],[-10.75,15.65,18.9,2.6],[-7,15.65,18,2.2]],
-  "graphite","metal","inset","graphite");
+  "smoke","steelLip","inset","metal");
 hoop(art,-10.4,19.52,1.72,.92,1.4);
 pin(art,-9.83,17.43,.9,2.66);
 cylinder(art,12.1,[[12.85,3.25],[13.8,4.24],[15.5,4.24]],matte);
@@ -110,5 +116,49 @@ for (let i=0;i<6;i++) {
 }
 for (const side of [-1,1])
   shape(art,[[-11.77,17.44],[-11.77,17.87],[-11.66,17.87],[-11.66,17.44]],
-    .52,"edge","edge",side*1.33);
+    .52,"white","white",side*1.33);
+// Moulded cheek pad. Slim seams cross the shoulder, leaving the hollow
+// triangular brace visible from the inventory camera.
+shell(art,[[-36.74,14.3,14.81,1.94],[-35.42,14.36,15.17,2.19],
+  [-24.19,14.36,15.17,2.19],[-22.98,14.38,14.84,1.94]],
+  "polymerShade","polymerEdge","polymer","polymerPad");
+for (const sign of [-1,1]){
+  top(art,15.189,"polymerShade",[[-35.33,sign*1.2],[-24.28,sign*1.2],[-24.27,sign*1.37],[-35.41,sign*1.39]]);
+  top(art,15.198,"polymerEdge",[[-34.64,sign*1.41],[-24.26,sign*1.4],[-24.82,sign*1.51],[-34.19,sign*1.51]]);
+}
+for(let i=0;i<5;i++) {
+  const z=-24.64-i*1.59;
+  top(art,15.193,"polymerPad",[[z-.73,-1.17],[z-.23,-1.17],[z+.04,1.16],[z-.49,1.16]]);
+}
+stroke(art,2.91,"polymerEdge",.125,[[-35.2,11.2],[-33.92,13.53],[-23.84,13.54],[-22.84,11.45]]);
+stroke(art,2.91,"polymerShade",.24,[[-37.31,9.63],[-24.38,9.58],[-22.27,9.78]]);
+stroke(art,2.918,"polymerEdge",.14,[[-24.47,9.46],[-22.26,9.61]]);
+for(let i=0;i<7;i++){
+  const z=-33.45+i*1.31;
+  stroke(art,2.95,"polymerEdge",.12,[[z+.69,12.82],[z+.4,11.79]]);
+}
+// A bevelled lock ring separates the warm polymer from cool smoky steel.
+cylinder(art,12,[[-14.84,1.83],[-14.61,2.21],[-14.01,2.21]],matte,"smoke",12);
+cylinder(art,17.33,[[-11.81,.45],[-11.67,.45]],"gunmetal","inset",8);
+stroke(art,1.827,"steelLip",.09,[[-20.01,12.16],[-19.18,12.24],[-16.36,12.26]]);
+stroke(art,1.825,"inset",.17,[[-19.77,11.77],[-15.11,11.79]]);
+// Interrupt the polish at the corners. Keep raised detail away from the
+// broad painted cheeks so the ten panel illustrations remain legible.
+stroke(art,2.77,"smoke",.22,[[-9.53,13.22],[-7.55,13.17],[10.96,13.13]]);
+stroke(art,2.81,"nickel",.091,[[-8.32,13.66],[-4.51,13.62],[-2.11,13.69]]);
+stroke(art,2.85,"nickel",.09,[[3.19,12.39],[5.39,12.42],[6.39,12.31]]);
+stroke(art,2.88,"steelLip",.13,[[-3.91,10.56],[7.97,10.56],[8.52,11.38]]);
+stroke(art,3.18,"steelLip",.13,[[-7.15,12.16],[-5.53,12.36],[-4.27,10.61]]);
+stroke(art,2.95,"nickel",.079,[[-9.41,9.17],[-4.54,9.12],[-3.54,9.05]]);
+stroke(art,2.95,"steelLip",.12,[[6.08,2.81],[10.01,2.44],[14.56,2.19]]);
+for (const [from,to,count,y] of [[-11,12.9,13,16.16],[15.4,34.45,11,16.92]]){
+  for(let i=0;i<count;i++){
+    const z=from+(to-from)*i/count;
+    top(art,y,i%4===1?"brushed":"metal",[[z+.13,-1.88],[z+.24,-1.87],[z+.28,1.85],[z+.15,1.88]]);
+  }
+}
+top(art,14.95,"brushed",[[-10.74,-3.42],[-10.54,-3.42],[-10.54,-2.36],[-10.66,-2.36]]);
+stroke(art,2.65,"steelLip",.13,[[-11.47,16.12],[-9.21,16.13],[-8.14,16.22]]);
+for(const z of [-12.46,-12.13,-11.80,-11.47])
+  stroke(art,3.72,"steelLip",.11,[[z,13.72],[z+.08,14.13]]);
 export default art;

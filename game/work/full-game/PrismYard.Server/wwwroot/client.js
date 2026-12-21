@@ -29,7 +29,7 @@ import { DeviceImpacts } from "./device-impacts.js";
 import { updateRosterReport } from "./roster-report.js";
 import { initGameReconnect, isConfirmedBanClose } from "./game-reconnect.js";
 
-import {stanceKeys, crouchHeld, sprintHeld} from "./movement-stance.js";
+import {stanceKeys, crouchHeld, sprintHeld, connectMatchTouch, bindTouchAction} from "./movement-stance.js";
 
 const element=id=>document.getElementById(id);
 const canvas=element("arena-view"), manual=element("manual");
@@ -178,6 +178,11 @@ const updateLoadout=connectLoadout(canvas,send,resumeControls);
 const updateZoneHud=connectObjectiveHud(element("zone-hud"),arena);
 const equipmentShortcuts=new Map([["KeyK",knifeSlot]]);
 const keys=new Set();
+const pad=hasTouch ? connectMatchTouch(element("stage"),{
+  ready:()=>snapshot?.phase==="playing" && !manual.open && !postRoundShop.open && !pauseStaleInput(performance.now()),
+  resume:resumeControls, changed:()=>sendInput(), jump:jumpIfGrounded
+}) : null;
+let touchFire=null;
 const replayActivationKeys=new Set(["Space","Enter","NumpadEnter"]);
 const replayKeysDown=new Set();
 const controls=new Set(["KeyW","KeyA","KeyS","KeyD","ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Space",...stanceKeys]);
@@ -1796,8 +1801,14 @@ function send(packet) {
     ? snapshot?.inputTimeMs : undefined;
   socket.send(JSON.stringify({...packet,sequence,seenTimeMs}));
 }
-function clearControls() {
+function clearTouch() {
   touchLook=null;
+  touchFire=null;
+  trigger.release("touch");
+  pad?.clear();
+}
+function clearControls() {
+  clearTouch();
   trigger.release();
   keys.clear();
   if(identity&&snapshot?.phase==="playing")sendInput(true);
@@ -1950,6 +1961,9 @@ function updateControlHint() {
   }else{
     if(automatic)hint=hint.replace("Space to use","Hold Space to fire");
     if(mouseUnavailable)hint=hint.replace("Click for mouse look · ","");
+  }
+  if(pad && document.pointerLockElement!==canvas){
+    hint="Drag the pad to move · Push to the rim to sprint · Swipe the view to turn · Hold Fire for Auto · Tap Crouch again to stand. "+hint;
   }
   element("control-hint").textContent=hint;
 }
@@ -2240,7 +2254,12 @@ function alignCompactMatch() {
   element("match").scrollIntoView({block:"start",behavior:"instant"});
 }
 matchMedia("(orientation: landscape)").addEventListener("change",()=>{
-  if (snapshot?.phase!=="playing" || canvas.getBoundingClientRect().bottom<=0) return;
+  if (snapshot?.phase!=="playing")return;
+  if(pad){
+    clearTouch();
+    sendInput();
+  }
+  if(canvas.getBoundingClientRect().bottom<=0)return;
   requestAnimationFrame(()=>{
     if (snapshot?.phase==="playing") alignCompactMatch();
   });
@@ -2342,6 +2361,7 @@ function applyState(state) {
 
   }
   if(changed || respawned){
+    clearTouch();
     yaw=player.yaw;keys.clear();lastInput="";
   }
   const resumed=awaitingState || (!changed && pauseStaleInput(now));
@@ -2845,10 +2865,13 @@ window.addEventListener("pagehide",()=>{
 });
 
 function sendInput(force=false) {
-  const forward=Number(keys.has("KeyW")||keys.has("ArrowUp"))-Number(keys.has("KeyS")||keys.has("ArrowDown"));
-  const strafe=Number(keys.has("KeyD"))-Number(keys.has("KeyA"));
+  const walking=Number(keys.has("KeyW")||keys.has("ArrowUp"))-Number(keys.has("KeyS")||keys.has("ArrowDown"));
+  const sidestep=Number(keys.has("KeyD"))-Number(keys.has("KeyA"));
+  const forward=walking || pad?.forward || 0;
+  const strafe=sidestep || pad?.strafe || 0;
   const heading=Math.round(yaw*10000)/10000;
-  const crouch=crouchHeld(keys), sprint=sprintHeld(keys);
+  const crouch=crouchHeld(keys)||Boolean(pad?.crouch);
+  const sprint=sprintHeld(keys)||Boolean(pad?.sprint && !crouch);
   const signature=[forward,strafe,heading,crouch,sprint].join("/");
   const refresh=(forward||strafe||crouch) && performance.now()-lastSent>=refreshMovementMs;
   if(force||refresh||signature!==lastInput){
@@ -2901,20 +2924,44 @@ function activateHudAction(action) {
 // Tapping an action must not blur the arena and drop an active scope
 // between pointerdown and click. Keyboard focus still releases controls.
 element("round-actions").addEventListener("mousedown",event=>{
-  if(event.button===0 && document.activeElement===canvas && !touchScope.hidden)event.preventDefault();
+  if(event.button===0 && document.activeElement===canvas && hasTouch)event.preventDefault();
 });
 // The compact rack sits beside the lens. Finish the click before its
 // focus change restores the regular layout, otherwise the button moves.
 element("loadout-toggle").addEventListener("mousedown",event=>{
   if(event.button===0 && arena.scoped)event.preventDefault();
 });
-touchScope.addEventListener("click",()=>{
+bindTouchAction(touchScope,()=>{
   if(touchScope.hidden || pauseStaleInput(performance.now()))return;
   activateHudAction(()=>setScope(!arena.scoped));
 });
-element("use-device").addEventListener("click",()=>activateHudAction(useDevice));
-reloadButton.addEventListener("click",()=>activateHudAction(reloadLongCell));
-element("team-beacon").addEventListener("click",()=>activateHudAction(placeTeamBeacon));
+const touchTrigger=element("use-device");
+touchTrigger.addEventListener("contextmenu",event=>{
+  if(touchFire!==null)event.preventDefault();
+});
+touchTrigger.addEventListener("pointerdown",event=>{
+  if(event.pointerType!=="touch" || touchFire!==null)return;
+  activateHudAction(()=>{
+    touchFire=event.pointerId;
+    touchTrigger.setPointerCapture(touchFire);
+    useDevice("touch");
+  });
+});
+for(const type of ["pointerup","pointercancel","lostpointercapture"]){
+  touchTrigger.addEventListener(type,event=>{
+    if(event.pointerId!==touchFire)return;
+    touchFire=null;
+    trigger.release("touch");
+  });
+}
+touchTrigger.addEventListener("click",event=>{
+  if(event.pointerType!=="touch" && !event.sourceCapabilities?.firesTouchEvents)activateHudAction(useDevice);
+});
+bindTouchAction(reloadButton,()=>activateHudAction(reloadLongCell));
+bindTouchAction(element("team-beacon"),()=>activateHudAction(placeTeamBeacon));
+function jumpIfGrounded(){
+  if(snapshot.players.find(player=>player.id===identity.id)?.grounded)send({type:"jump"});
+}
 canvas.addEventListener("keydown",event=>{
   if(document.activeElement!==canvas || snapshot?.phase!=="playing" || !element("released").hidden ||
     event.isComposing || event.altKey || event.metaKey)return;
@@ -2933,7 +2980,7 @@ canvas.addEventListener("keydown",event=>{
   }
   if(event.code==="KeyJ"){
     event.preventDefault();
-    if(!event.repeat&&snapshot.players.find(player=>player.id===identity.id)?.grounded)send({type:"jump"});
+    if(!event.repeat)jumpIfGrounded();
     return;
   }
   if(!controls.has(event.code))return;
@@ -2964,7 +3011,7 @@ canvas.addEventListener("pointerdown",event=>{
     if(event.pointerType!=="mouse")beginScope(event);
     return;
   }
-  if(!event.isPrimary || snapshot?.phase!=="playing" || manual.open || postRoundShop.open ||
+  if(touchLook || snapshot?.phase!=="playing" || manual.open || postRoundShop.open ||
      pauseStaleInput(performance.now()))return;
   resumeControls();
   canvas.setPointerCapture(event.pointerId);
@@ -2985,7 +3032,12 @@ canvas.addEventListener("lostpointercapture",event=>{
 window.addEventListener("pointerup",event=>{
   if(event.pointerType!=="mouse"&&event.button===2)setScope(false);
 });
-window.addEventListener("pointercancel",()=>{trigger.release("mouse");setScope(false)});
+window.addEventListener("pointercancel",event=>{
+  // A canceled pad or look gesture is independent of the latched zoom.
+  if(event.pointerType==="touch")return;
+  trigger.release("mouse");
+  setScope(false);
+});
 canvas.addEventListener("mousedown",event=>{
   if(event.button===2)beginScope(event);
   if(event.button===0&&document.pointerLockElement===canvas&&document.activeElement===canvas&&

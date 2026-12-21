@@ -4,3 +4,100 @@ export const crouchDrop = .38;
 export const crouchHeld = keys => keys.has("KeyC") || keys.has("ControlLeft") || keys.has("ControlRight");
 export const sprintHeld = keys => keys.has("ShiftLeft") || keys.has("ShiftRight");
 export const eyeHeight = player => (player.y ?? 0) + 1.33 - crouchDrop * (player.crouchFraction ?? Number(Boolean(player.crouching)));
+
+// The pad is a second input source. Keep keyboard state independent so
+// releasing one hand never drops a key still held with the other.
+export function connectMatchTouch(stage, {ready, resume, changed, jump}) {
+  const panel=document.createElement("div");
+  panel.id="touch-drive";
+  panel.setAttribute("role","group");
+  panel.setAttribute("aria-label","Touch movement");
+  panel.innerHTML=`<div id="touch-stick" role="img" aria-label="Drag to walk, drag to the rim to sprint">
+    <span>Move</span></div>
+    <button id="touch-jump" type="button" class="dark-button" aria-keyshortcuts="J">Jump</button>
+    <button id="touch-crouch" type="button" class="dark-button" aria-pressed="false" aria-keyshortcuts="C">Crouch</button>`;
+  stage.append(panel);
+  const stick=panel.querySelector("#touch-stick");
+  const crouch=panel.querySelector("#touch-crouch");
+  const state={forward:0,strafe:0,sprint:false,crouch:false,clear};
+  let pad=null;
+  function render(x=pad?.dx??0,y=pad?.dy??0) {
+    stick.style.setProperty("--dx",x+"px");
+    stick.style.setProperty("--dy",y+"px");
+    stick.toggleAttribute("data-moving",!!(state.forward||state.strafe));
+    stick.toggleAttribute("data-running",state.sprint && !state.crouch);
+    stick.firstElementChild.textContent=state.crouch?"Low":state.sprint?"Run":pad?"Walk":"Move";
+  }
+  function neutral() {
+    pad=null;
+    state.forward=state.strafe=0;
+    state.sprint=false;
+    render();
+  }
+  function clear() {
+    state.crouch=false;
+    crouch.setAttribute("aria-pressed","false");
+    neutral();
+  }
+  function move(event) {
+    if(pad?.id!==event.pointerId)return;
+    const x=event.clientX-pad.x,y=event.clientY-pad.y;
+    const distance=Math.hypot(x,y);
+    const amount=distance/pad.radius;
+    // A dead zone avoids drift. Hysteresis keeps a sprint steady near the rim.
+    const direction=amount<.16 ? 0 : 1/distance;
+    state.forward=Math.round(-y*direction*100)/100;
+    state.strafe=Math.round(x*direction*100)/100;
+    state.sprint=amount>=(state.sprint ? .7 : .82);
+    const travel=Math.min(distance,pad.radius)*.58*direction;
+    pad.dx=x*travel;
+    pad.dy=y*travel;
+    render();
+  }
+  stick.addEventListener("pointerdown",event=>{
+    if(pad || event.button!==0 || !ready())return;
+    event.preventDefault();
+    resume();
+    stick.setPointerCapture(event.pointerId);
+    const box=stick.getBoundingClientRect();
+    pad={id:event.pointerId,x:box.left+box.width/2,y:box.top+box.height/2,radius:box.width/2};
+    move(event);
+    changed();
+  });
+  // Motion is sampled by the existing 40 ms send loop. Always send a stop
+  // immediately, even if a browser cancels the gesture between frames.
+  stick.addEventListener("pointermove",move);
+  for(const type of ["pointerup","lostpointercapture","pointercancel"]){
+    stick.addEventListener(type,event=>{
+      if(pad?.id!==event.pointerId)return;
+      neutral();
+      changed();
+    });
+  }
+  panel.addEventListener("mousedown",event=>event.preventDefault());
+  panel.addEventListener("contextmenu",event=>event.preventDefault());
+  bindTouchAction(panel.querySelector("#touch-jump"),()=>{
+    if(!ready())return;
+    resume();
+    jump();
+  });
+  bindTouchAction(crouch,()=>{
+    if(!ready())return;
+    resume();
+    state.crouch=!state.crouch;
+    crouch.setAttribute("aria-pressed",String(state.crouch));
+    render();
+    changed();
+  });
+  return state;
+}
+
+// A second finger does not generate a compatibility click in mobile Chrome.
+// A primary tap, keyboard activation or mouse click still follows the normal path.
+export function bindTouchAction(button, action) {
+  button.addEventListener("pointerup",event=>{
+    if(event.pointerType==="touch" && !event.isPrimary &&
+       button.contains(document.elementFromPoint(event.clientX,event.clientY)))action();
+  });
+  button.addEventListener("click",action);
+}
