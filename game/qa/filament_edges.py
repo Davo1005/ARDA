@@ -17,7 +17,7 @@ PROFILES = ((10, 950), (12, 1200), (6, 1450), (7, 1580), (14, 1320), (8, 1250),
             (16, 1350), (11, 920), (22, 1430), (12, 1270), (17, 1050))
 
 
-REPLAY = """async ({sizes,teams,phases,profiles,split})=>{
+REPLAY = """async ({sizes,teams,phases,profiles,split,sidearms})=>{
   const {HeldDeviceView}=await import('/loadout-view.js');
   const {playableTiles,isFirearm,scopeSlot}=await import('/assets/loadout/ui/device-tiles.js');
   const check=(ok,msg)=>{if(!ok) throw Error(msg)};
@@ -41,7 +41,7 @@ REPLAY = """async ({sizes,teams,phases,profiles,split})=>{
     for(const [j,phase] of [31,44].entries())
       ink.fillText(team.toUpperCase()+'     /     '+phase+'%',20+(2*i+j)*367,65);
   }
-  const bg=document.createElement('canvas'),records=[],scopes=[],borders=new WeakMap();
+  const bg=document.createElement('canvas'),records=[],scopes=[],borders=new WeakMap(),plates={};
   const draw=ctx.drawImage.bind(ctx);
   let layers=[];
   ctx.drawImage=(...args)=>{layers.push({args,matrix:ctx.getTransform()});draw(...args)};
@@ -127,6 +127,13 @@ REPLAY = """async ({sizes,teams,phases,profiles,split})=>{
               'split order '+id);
           }else check(layers.length===1&&layers[0].args[0]===first.surface,'residual layer '+id);
           const m=poses[tag]=await measure(f);
+          if(sidearms&&tag===44&&[18,31].includes(slot)&&index===Number((slot===31)!==(w===640))){
+            ctx.globalCompositeOperation='destination-over';draw(bg,0,0);ctx.globalCompositeOperation='source-over';
+            const plate=document.createElement('canvas');
+            plate.width=Math.round(.6*w);plate.height=h/2;
+            plate.getContext('2d').drawImage(canvas,plate.width-w,plate.height-h);
+            plates[[slot,team,w].join('-')]=plate.toDataURL();
+          }
           if(m.cuts){
             const col=2*index+Number(tag===44),row=2*Number(w===640)+Number(slot===31);
             const x=16+col*360,y=70+row*218;
@@ -195,7 +202,8 @@ REPLAY = """async ({sizes,teams,phases,profiles,split})=>{
       }
     }
   }
-  return {records,scopes,gallery:sheet.toDataURL('image/webp',.96),contact:detail.toDataURL()};
+  return {records,scopes,gallery:sheet.toDataURL('image/webp',.96),contact:detail.toDataURL(),
+    ...(sidearms?{plates}:{})};
 }"""
 
 
@@ -209,8 +217,8 @@ def verify_images(report, folder):
         assert digest((Path(folder)/name).read_bytes()) == wanted
 
 
-def verify(report, before=None):
-    """Validate measurements offline, permitting color-only changes in split reload frames."""
+def verify_views(report, *, original_cuffs):
+    """Check the common coverage and pose invariants for extracted players."""
     records = report['records']
     expected = {(slot, team, w) for slot in range(18, 39) for team in TEAMS for w, _ in SIZES}
     assert len(records) == len(expected)
@@ -228,7 +236,7 @@ def verify(report, before=None):
             assert p['area'] > w*h*.004 and p['clear'] >= 10, (slot, w, tag, p)
             # Retain the two pre-existing cuff contacts in the control.
             existing = {(18,960):(11,16), (31,960):(7,16), (18,640):(5,9), (31,640):(2,9)}
-            cuts = existing.get((slot,w), (0,0))[tag == '44'] if tag in ('40','44') else 0
+            cuts = existing.get((slot,w), (0,0))[tag == '44'] if original_cuffs and tag in ('40','44') else 0
             assert p['cuts'] == cuts and ('clip' in p) == bool(cuts), (slot, w, tag, p['cuts'])
             assert len(p['alpha']) == len(p['rgba']) == 64
             if slot < 35:
@@ -239,6 +247,13 @@ def verify(report, before=None):
             assert poses['idle'] == poses['settled'] == poses['return'], (slot, w)
             assert poses['cancel']['rgba'] == row['clean']
             assert poses['recoil']['rgba'] != poses['idle']['rgba']
+    return expected, progress
+
+
+def verify(report, before=None):
+    """Validate measurements offline, permitting color-only changes in split reload frames."""
+    expected, progress = verify_views(report, original_cuffs=True)
+    records = report['records']
     if before is None:
         return
     verify(before)
@@ -259,7 +274,7 @@ def verify(report, before=None):
     assert changed == {case for case in expected if case[0] in SPLIT}, changed
 
 
-def capture(game, out, receipt, compare):
+def run_browser(game, out, receipt, compare, *, study=None):
     from playwright.sync_api import sync_playwright
     from goldspoke_checks_masks import OPEN
     from prismline_art import LOAD
@@ -292,8 +307,15 @@ def capture(game, out, receipt, compare):
             report['mapRevision'] = page.evaluate(LOAD, 'gyumri')
             assert report['mapRevision'] == record['worlds']['gyumri']
             result = page.evaluate(REPLAY, dict(sizes=SIZES, teams=TEAMS, phases=PHASES,
-                                                profiles=PROFILES, split=SPLIT))
+                                                profiles=PROFILES, split=SPLIT, sidearms=study is not None))
+            if study:
+                study(page, result)
             assert not errors, errors
+    return report, result
+
+
+def capture(game, out, receipt, compare):
+    report, result = run_browser(game, out, receipt, compare)
     pictures = {}
     for key, ext in [('gallery','webp'), ('contact','png')]:
         url = result.pop(key)

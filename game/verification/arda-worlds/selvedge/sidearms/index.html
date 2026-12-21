@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Five-SeveN և P250</title>
+<style>
+*{box-sizing:border-box}
+body{background:#10181d;color:#edf2f4;margin:0;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1100px;width:94%;margin:auto;padding:18px 0 40px}
+header,.row,.bar,figcaption,.tray,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.bar,figcaption{justify-content:space-between}
+header{border-bottom:1px solid #38464e;padding-bottom:12px}
+header b{color:#8ce8d2;letter-spacing:.22em;font-size:20px}
+a{color:#95e8d7;text-underline-offset:4px;font-size:14px}
+h1,h2{font-size:clamp(21px,3.6vw,34px);line-height:1.35;margin:18px 0 6px}
+h2{font-size:21px}
+p{color:#c6d2d8;max-width:86ch;margin:6px 0 13px}
+button,select{border:1px solid #52626b;border-radius:7px;color:inherit;background:#202e36;font:600 14px/1.3 system-ui,sans-serif;min-height:42px;padding:8px 14px;cursor:pointer}
+button:hover,select:hover{border-color:#8ce8d2}
+button[aria-pressed=true],#play{color:#102321;background:#89e3cc;border-color:transparent}
+:is(a,button,input,select):focus-visible{outline:3px solid #ffbd76;outline-offset:2px}
+button:disabled{opacity:.68}
+.bar{margin:8px 0 12px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+figure{margin:0;background:#1c2931;border-radius:10px;overflow:hidden}
+figcaption{padding:8px 12px}
+figcaption b{color:#ffd19e}
+figure+figure b{color:#89e3cc}
+canvas,img{display:block;width:100%;height:auto}
+canvas{background:#202d34}
+output{font-variant-numeric:tabular-nums;font-size:14px}
+.tray{margin:12px 0}
+#play{min-width:117px}
+input{flex:1;min-width:100px;width:auto;margin:0 5px;accent-color:#86e4cf;height:34px;cursor:ew-resize}
+#progress{min-width:62px;text-align:right;font-size:18px;font-weight:600}
+#note{font-size:14px;line-height:1.7}
+#room{margin-top:12px;border-radius:9px}
+#detail{margin-top:24px}
+footer{margin-top:18px;gap:18px}
+@media(max-width:670px){
+  main{padding-top:10px}.pair{gap:6px}.bar,.row,.tray{gap:6px}
+  figcaption{padding:6px 9px;font-size:14px}button,select{font-size:13px;padding:7px 10px}
+  p{font-size:14px}output{font-size:13px}#play{min-width:100px}
+  input{order:-1;flex:1 0 95%;margin:0}#progress{margin-left:auto}
+}
+@media(max-width:490px){
+ .pair{grid-template-columns:1fr}
+ .row{width:100%}.row>*{flex:auto}
+ .tray{justify-content:space-between}#progress{min-width:50px;font-size:15px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><b>ARDA</b><a href="http://127.0.0.1:5081/">Բացել տեղական խաղը ↗</a></header>
+<h1>Վերալիցքավորում վազքի ընթացքում</h1>
+<p>Նայիր աջ թևքի ծայրին։ Երբ խաղացողը կողաշարժից անցնում էր արագ վազքի, ներքևում կտրված եզր էր երևում։ Հիմա դաստակը մի փոքր պակաս է շրջվում։</p>
+<div class="bar">
+<div class="row" role="group" aria-label="Զենք" id="guns">
+<button aria-pressed="true" data-slot="18">Five-SeveN</button>
+<button aria-pressed="false" data-slot="31">P250</button>
+</div>
+<div class="row">
+<button id="peak">Տեսնել 44% պահը</button>
+<button id="zoom" aria-pressed="false">Թևքը 5×</button>
+</div>
+</div>
+<div class="pair">
+<figure><figcaption><b>Առաջ</b><output id="old"></output></figcaption>
+<canvas width="480" height="320" aria-label="Նախորդ տարբերակ"></canvas></figure>
+<figure><figcaption><b>Հիմա</b><output id="now"></output></figcaption>
+<canvas width="480" height="320" aria-label="Թարմացված տարբերակ"></canvas></figure>
+</div>
+<div class="tray">
+<button id="play" disabled>Դիտել</button>
+<select aria-label="Ցուցադրման արագություն" id="speed">
+<option value="1">1×</option><option value="0.5">½×</option><option value="0.25" selected>¼×</option>
+</select>
+<input type="range" min="0" max="64" value="28" aria-label="Կադր" id="frame">
+<output for="frame" id="progress"></output>
+</div>
+<p id="note">Սահիչով ընտրիր կադրը։ Թիվը ցույց է տալիս թևքի կտրված եզրի տեսանելի պիքսելները։ Երկու տեսարաններում էլ խաղի կադրերը ցուցադրվում են Գյումրիի նույն անշարժ ֆոնին։</p>
+<p id="error" hidden role="alert">Չհաջողվեց բացել կադրերը։ Բացիր էջը ներբեռնված ամբողջ պանակից։</p>
+<h2 id="title">Խաղ երկու մասնակցով</h2>
+<div class="row" id="actions" role="group" aria-label="Խաղի պահ">
+<button aria-pressed="true">Սկիզբ</button>
+<button aria-pressed="false">Միջնամաս</button>
+<button aria-pressed="false">Կրակոց</button>
+</div>
+<img id="room" alt="">
+<a href="edges/comparison.png"><img id="detail" src="edges/comparison.png" alt="Թևքի եզրը՝ երկու թիմերով և երկու չափերով"></a>
+<footer><a href="pose-after/cyan.webp">Ատրճանակների գունազարդումները</a><a href="../../filament/index.html">Մյուս վեց զենքերը</a><a href="README.md">Ստուգումների տվյալները</a></footer>
+</main>
+<script>
+const shots={"steps":[0.0,1.5625,3.125,4.6875,6.25,7.8125,10,10.9375,12.5,14.0625,15.625,17.1875,18,20.3125,21.875,23,25.0,27,28.125,29.6875,31,32.8125,34.375,36,37.5,39.0625,40,42.1875,44,45.3125,46.875,48.4375,50.0,51.5625,53.125,54.6875,56.25,57.8125,59.375,60.9375,62,64.0625,65.625,67.1875,68.75,70.3125,71.875,73.4375,75.0,76.5625,78,79.6875,81.25,82.8125,84.375,85.9375,87.5,89.0625,90.625,92.1875,93.75,95.3125,96.875,98.4375,100.0],"18":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,8,11,15,16,15,12,7,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"31":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,7,13,16,16,15,11,7,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]};
+const el=id=>document.getElementById(id);
+const views=[...document.querySelectorAll('canvas')].map(c=>c.getContext('2d'));
+let slot=18,frame=28,action=0,zoom=false,request=0,sheets=null,startedAt=0,offset=0,animation=null;
+let paused=false;
+const scene=new Image();
+scene.src='film-after/scene.webp';
+const surfaces=views.map(()=>{const c=document.createElement('canvas');c.width=480;c.height=320;return c.getContext('2d')});
+function paint(){
+  if(!sheets)return;
+  const pct=shots.steps[frame];
+  el('frame').value=frame;
+  el('progress').textContent=Math.round(pct*10)/10+'%';
+  views.forEach((ctx,i)=>{
+    const stage=surfaces[i];
+    stage.drawImage(scene,0,0);
+    stage.drawImage(sheets[i],(frame%8)*480,Math.floor(frame/8)*320,480,320,0,0,480,320);
+    ctx.imageSmoothingEnabled=false;
+    if(zoom)ctx.drawImage(stage.canvas,336,256,96,64,0,0,480,320);
+    else ctx.drawImage(stage.canvas,0,0);
+    const cuts=shots[slot][i][frame];
+    el(i?'now':'old').textContent=cuts+' պիքսել';
+  });
+}
+function stop(resume=false){
+  cancelAnimationFrame(animation);animation=null;paused=resume&&frame<64;
+  el('play').textContent=paused?'Շարունակել':'Դիտել';
+}
+function tick(now){
+  const percent=offset+(now-startedAt)*Number(el('speed').value)*100/(slot===18?950:920);
+  while(frame<64&&shots.steps[frame+1]<=percent)frame++;
+  paint();
+  if(frame===64)stop();
+  else animation=requestAnimationFrame(tick);
+}
+function play(){
+  offset=shots.steps[frame];startedAt=performance.now();
+  el('play').textContent='Դադար';animation=requestAnimationFrame(tick);
+}
+function room(){
+  const slug=slot===18?'five-seven':'p250';
+  const name=slot===18?'Five-SeveN':'P250';
+  el('title').textContent=name+' · խաղ երկու մասնակցով';
+  el('room').alt=name+' · '+el('actions').children[action].textContent;
+  el('room').src='room-after/cyan-'+slug+['-travel','','-shot'][action]+'.webp';
+}
+async function load(){
+  const token=++request;
+  stop();room();sheets=null;
+  el('play').disabled=true;el('error').hidden=true;
+  for(const ctx of views)ctx.clearRect(0,0,480,320);
+  for(const id of ['old','now'])el(id).textContent='…';
+  try{
+    const images=['before','after'].map(side=>{
+      const img=new Image();img.src='film-'+side+'/cyan-'+slot+'.webp';return img;
+    });
+    await Promise.all([scene,...images].map(img=>img.decode()));
+    if(token!==request)return;
+    sheets=images;paint();el('play').disabled=false;
+  }catch(e){if(token===request)el('error').hidden=false}
+}
+function tabs(id,select){
+  const group=el(id);
+  [...group.children].forEach((b,i)=>b.onclick=()=>{
+    for(const button of group.children)button.setAttribute('aria-pressed',String(b===button));
+    select(b,i);
+  });
+}
+tabs('guns',b=>{slot=Number(b.dataset.slot);load()});
+tabs('actions',(_,i)=>{action=i;room()});
+el('zoom').onclick=()=>{zoom=!zoom;el('zoom').setAttribute('aria-pressed',String(zoom));paint()};
+el('peak').onclick=()=>{stop();frame=28;paint()};
+el('play').onclick=()=>{if(animation!==null)stop(true);else{if(!paused)frame=0;paint();play()}};
+el('speed').onchange=()=>{if(animation!==null){stop();play()}};
+el('frame').oninput=e=>{frame=Number(e.target.value);stop(true);paint()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&animation!==null)stop(true)});
+load();
+</script>
+</body>
+</html>

@@ -29,9 +29,13 @@ To inspect a saved residential variant in an isolated game copy, run `python too
 
 ### Local player · 22 December 2026
 
-[Filament](../game/verification/arda-worlds/filament/README.md) is the current verified pair at `0922bdae7987`. Use `--checkpoint filament` and `python -I -B game/qa/filament_check.py --port 5081`. Both archives are under `../ARDA-Verified-0922bda/` on the build machine. Ports 5080 and 5081 serve `.local-check/filament-final/live`. Keep the profile in place. Follow START-HERE on another computer.
+[Selvedge sidearms](../game/verification/arda-worlds/selvedge/sidearms/README.md) is the current verified pair at `3cf1d6c85b82`. Use `--checkpoint selvedge` and `python -I -B game/qa/selvedge_check.py --port 5081`. Both ZIPs are in `../ARDA-Verified-3cf1d6c/` on the build machine. Ports 5080 and 5081 serve `.local-check/selvedge-final/live`. Keep the profile. Follow START-HERE on a new computer.
 
-[Compare cropped and full-camera materials](../game/verification/arda-worlds/filament/index.html). Crops pass their origin to the finish stage. Continue to index the pixel and depth buffers locally. The 792 cropped layers match the reference before compositing. All 96 moving Chrome samples match after compositing. Use `--all` with pendulum_layers.mjs. The wider movement test exposed an old sleeve cut on two pistols that do not use split layers. The proposed wrist angle is still outside the shipped build.
+[Compare the pistols](../game/verification/arda-worlds/selvedge/sidearms/index.html). The reload angle for slots 18 and 31 is 0.245 radians. Slot 25 keeps its split magazine and 0.29 radians. The four build manifests are in `selvedge/`. Use `selvedge/sidearms/` for the new combat checks and viewer. The older [Spindle Quay material](../game/verification/arda-worlds/selvedge/index.html) remains at its original paths.
+
+[Filament](../game/verification/arda-worlds/filament/README.md) was the preceding build at `0922bdae7987`.
+
+[Compare cropped and full-camera materials](../game/verification/arda-worlds/filament/index.html). Crops pass their origin to the finish stage. Continue to index the pixel and depth buffers locally. The 792 cropped layers match the reference before compositing. All 96 moving Chrome samples match after compositing. Use `--all` with pendulum_layers.mjs. The wider movement test exposed an old sleeve cut on two pistols that do not use split layers. The later sidearm pass applied the tested angle.
 
 [Pendulum](../game/verification/arda-worlds/pendulum/README.md) was the previous game build at `abfeb47bd2e5`.
 
