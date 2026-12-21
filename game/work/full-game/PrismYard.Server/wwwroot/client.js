@@ -2410,7 +2410,7 @@ function applyState(state) {
   if(changed){
     updatePhase(state,old?.phase);
     const prepare=state.phase==="waiting" || state.phase==="playing";
-    arena.heldDevice.prepareLoadout(prepare ? player : null,canvas,state.phase==="playing");
+    arena.heldDevice.prepareLoadout(prepare ? player : null,canvas,state.phase==="playing",state.gunGame?.slots);
   }
   else if(state.phase==="finished" && (old.heldCount!==state.heldCount || old.activeCount!==state.activeCount)){
     element("announcer").textContent=updateRestartAction(state);

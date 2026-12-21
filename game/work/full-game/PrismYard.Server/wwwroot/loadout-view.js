@@ -13,6 +13,10 @@ import { acceptedLongUse, drawLongCell, firearmHandPose, longUseOffset } from '.
 
 const sprites = new Map();
 const handSprites = new Map();
+// Keep the most common switches first. Prepare the remaining firearms in
+// catalogue order so the first switch to a less common gun can reuse its art.
+const handPriority = new Set([19,35,18,33,27,24,26,30,25]);
+for (const {slot} of playableTiles) if (isFirearm(slot)) handPriority.add(slot);
 
 // The glove and grip overlap. Interpolate depth across each convex face so
 // the visible surface at the wrist does not depend on a whole face's midpoint.
@@ -265,18 +269,27 @@ export class HeldDeviceView {
 
   // Prioritize the common switches without delaying room entry or drawing
   // a placeholder. A synchronous first draw always wins a race with a reply.
-  prepareLoadout(player,canvas,playing) {
+  prepareLoadout(player,canvas,playing,gunGameSlots) {
     if (!player || !canvas.clientWidth || !canvas.clientHeight) return this.#prepare([]);
     const width=Math.min(1440,canvas.clientWidth);
     const height=Math.round(width*canvas.clientHeight/canvas.clientWidth);
     const scale=handScale(Math.min(width*.48,height*.76));
     const team=player.team;
     const queue=[];
-    // Keep the starter, knife and scoped rifle ahead of the next four
-    // switches. Send only one job at a time so a phase change can cancel it.
-    for (const slot of [19,35,18,33,27,24,26,30,25]) {
-      if (playing && slot===player.activeSlot) continue;
+    // Gun Game only allows the server's promotion sequence.
+    const slots=Array.isArray(gunGameSlots) ? gunGameSlots.filter(isFirearm) : handPriority;
+    for (const slot of slots) {
       const skin=skinForPlayerDevice(player,slot);
+      // Protect matching surfaces from FIFO eviction when teams or scales
+      // change and the worker fills the rest of this loadout.
+      const key=handKey(scale,team,slot,skin);
+      if (handSprites.has(key)) {
+        const sprite=handSprites.get(key);
+        handSprites.delete(key);
+        handSprites.set(key,sprite);
+        continue;
+      }
+      if (playing && slot===player.activeSlot) continue;
       queue.push({slot,team,scale,skin});
     }
     this.#prepare(queue);

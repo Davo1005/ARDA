@@ -30,8 +30,8 @@ async function selection(slot,skin) {
   if (!skin && slot===25) return (await import("./bases/tec-9.js")).default;
   if (!skin && slot===26) return (await import("./bases/ump-45.js")).default;
   if (!skin && slot===30) return (await import("./bases/galil-ar.js")).default;
-  // Only a returning player can request another slot. Resolve it through the
-  // same catalogue as the HUD, never a path constructed from stored data.
+  // Resolve the rest of the loadout through the HUD catalogue. Returning
+  // players may also have a stored slot, which must never become a path.
   const {catalogBases}=await import("./catalog.js");
   const {prop}=catalogBases.find(item=>item.slot===slot);
   if (!skin) return prop;
