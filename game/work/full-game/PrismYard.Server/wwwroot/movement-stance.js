@@ -3,4 +3,4 @@ export const stanceKeys = ["KeyC", "ControlLeft", "ControlRight", "ShiftLeft", "
 export const crouchDrop = .38;
 export const crouchHeld = keys => keys.has("KeyC") || keys.has("ControlLeft") || keys.has("ControlRight");
 export const sprintHeld = keys => keys.has("ShiftLeft") || keys.has("ShiftRight");
-export const eyeHeight = player => (player.y ?? 0) + 1.33 - (player.crouching ? crouchDrop : 0);
+export const eyeHeight = player => (player.y ?? 0) + 1.33 - crouchDrop * (player.crouchFraction ?? Number(Boolean(player.crouching)));

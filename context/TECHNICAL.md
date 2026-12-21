@@ -27,9 +27,13 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Stride checks · 21 December 2026
+
+The current local package is `.local-check/stride-r1`. [QA recipes](../game/verification/arda-worlds/stride/README.md) use isolated accounts. The simulation keeps the ground acceleration shared with bots. Air braking and steering use 2.4 and 9 game units per second squared. The launch multiplier lasts until landing. The server samples air at most 1/120 s apart and splits the landing interval. [Verification](../game/qa/verify_web_package.py) builds from committed files with separate local data. The local ZIP needs ASP.NET Core Runtime 10. Keep local mail out of production.
+
 ### Foldsignal checks · 21 December 2026
 
-The current local package is `.local-check/foldsignal-r3`. Rebuild from source on a second machine. See [the repeatable checks](../game/verification/arda-worlds/foldsignal/README.md#starting-elsewhere). The four changed JS files and two updated atlas images affect one map revision. The client can reuse prepared Canvas geometry on the pending first preview when leaving Explore. It creates fresh projection and depth state and rejects mismatched scenes, revisions, lighting and detail. [Lifecycle and performance checks](../game/verification/arda-worlds/foldsignal/render/README.md) include resize, rapid return and WebGL.
+Foldsignal used `.local-check/foldsignal-r3`. Rebuild from source on a second machine. See [the repeatable checks](../game/verification/arda-worlds/foldsignal/README.md#starting-elsewhere). The four changed JS files and two updated atlas images affect one map revision. The client can reuse prepared Canvas geometry on the pending first preview when leaving Explore. It creates fresh projection and depth state and rejects mismatched scenes, revisions, lighting and detail. [Lifecycle and performance checks](../game/verification/arda-worlds/foldsignal/render/README.md) include resize, rapid return and WebGL.
 
 [Gate images](../game/verification/arda-worlds/foldsignal/index.html) show existing dispatch geometry extended on both faces. Camera samples compare the address and train windows separately. The signs have no new collision or hit surfaces. See [paths and sightlines](../game/verification/arda-worlds/foldsignal/checks/regression.json) and [story history](../game/verification/arda-worlds/foldsignal/story/README.md).
 

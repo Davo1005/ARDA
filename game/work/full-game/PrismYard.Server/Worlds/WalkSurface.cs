@@ -45,7 +45,15 @@ internal sealed partial class WorldDefinition
     internal double SweepGround(double start, double end, double across, bool alongX,
         double feetY, out bool crossedDrop)
     {
-        crossedDrop = false;
+        var limit = SweepToEdge(start, end, across, alongX, feetY, out var dropDistance);
+        crossedDrop = double.IsFinite(dropDistance);
+        return limit;
+    }
+
+    internal double SweepToEdge(double start, double end, double across, bool alongX,
+        double feetY, out double dropDistance)
+    {
+        dropDistance = double.PositiveInfinity;
         if (start == end || WalkSurfaces.Count == 0)
         {
             return end;
@@ -65,7 +73,10 @@ internal sealed partial class WorldDefinition
             CheckEdge(center - halfLength);
             CheckEdge(center + halfLength);
         }
-        crossedDrop = firstDrop <= direction * (end - start);
+        if (firstDrop <= Math.Abs(end - start))
+        {
+            dropDistance = firstDrop;
+        }
         return end;
 
         void CheckEdge(double edge)

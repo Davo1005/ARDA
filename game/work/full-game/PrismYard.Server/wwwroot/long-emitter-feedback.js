@@ -124,6 +124,9 @@ export class LongEmitterFeedback {
     for (const player of state.players) {
       const previous = this.players.get(player.id);
       const sameSpawn = previous && previous.spawn === player.spawnSequence;
+      // Pulse IDs span the whole player. Empty/reload counters belong to
+      // individual magazines, so switching slots establishes a new baseline.
+      const sameMagazine = sameSpawn && previous.slot === player.activeSlot;
       const ammo = player.longAmmo;
       const pulse = player.pulseSequence;
       const empty = ammo?.emptySequence ?? 0;
@@ -148,13 +151,13 @@ export class LongEmitterFeedback {
             this.localHitAt = now;
           }
         }
-        if (empty > previous.empty) cue("long-empty", empty);
-        if (reload > previous.reload) cue("long-reload-complete", reload);
+        if (sameMagazine && empty > previous.empty) cue("long-empty", empty);
+        if (sameMagazine && reload > previous.reload) cue("long-reload-complete", reload);
       }
       next.set(player.id, {spawn: player.spawnSequence, slot: player.activeSlot,
         pulse: sameSpawn ? Math.max(pulse, previous.pulse) : pulse,
-        empty: sameSpawn ? Math.max(empty, previous.empty) : empty,
-        reload: sameSpawn ? Math.max(reload, previous.reload) : reload});
+        empty: sameMagazine ? Math.max(empty, previous.empty) : empty,
+        reload: sameMagazine ? Math.max(reload, previous.reload) : reload});
     }
     this.players = next;
   }

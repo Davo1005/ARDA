@@ -32,6 +32,27 @@ function keepOutsideWalls(view, target, blocks, feetY) {
   return view;
 }
 
+// Blend only the local camera. Server hit volumes and the stance flag stay authoritative.
+class StanceTrack {
+  constructor(crouching, now) {
+    this.from = this.to = Number(Boolean(crouching));
+    this.at = now;
+  }
+
+  sample(crouching, now) {
+    const progress = Math.min(1, Math.max(0, (now - this.at) / 100));
+    const eased = progress * progress * (3 - 2 * progress);
+    const value = this.from + (this.to - this.from) * eased;
+    const target = Number(Boolean(crouching));
+    if (target !== this.to) {
+      this.from = value;
+      this.to = target;
+      this.at = now;
+    }
+    return value;
+  }
+}
+
 class HeightTrack {
   constructor(player, now) {
     this.spawn = player.spawnSequence;
@@ -59,6 +80,7 @@ export class MovementView {
   #last = null;
   #heights = new Map();
   #observedAt = 0;
+  #stance = null;
 
   constructor(onPosition) {
     this.onPosition = onPosition;
@@ -68,6 +90,7 @@ export class MovementView {
     this.#last = null;
     this.#motion.observe(null, 0);
     this.#heights.clear();
+    this.#stance = null;
   }
 
   #height(player, now) {
@@ -111,6 +134,8 @@ export class MovementView {
     }
     const view = this.#motion.sample(now);
     view.y = this.#height(player,now);
+    this.#stance ??= new StanceTrack(player.crouching, now);
+    view.crouchFraction = this.#stance.sample(player.crouching, now);
     return keepOutsideWalls(view,player,blocks,feetY);
   }
 }

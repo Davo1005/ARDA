@@ -1891,8 +1891,8 @@ function resumeControls() {
 }
 function updateControlHint() {
   let hint=defaultHint;
-  if(document.pointerLockElement===canvas)hint="Shift sprint / Ctrl or C crouch · Mouse to turn · 1–9 weapons · K knife · Click or Space to use · P Team Beacon · Esc release controls";
-  else if(mouseUnavailable)hint="Shift sprint / Ctrl or C crouch · ← → turn · 1–9 weapons · K knife · Space to use · P Team Beacon · Esc release controls";
+  if(document.pointerLockElement===canvas)hint="Shift sprint / Ctrl or C crouch / J jump · Mouse to turn · 1–9 weapons · K knife · Click or Space to use · P Team Beacon · Esc release controls";
+  else if(mouseUnavailable)hint="Shift sprint / Ctrl or C crouch / J jump · ← → turn · 1–9 weapons · K knife · Space to use · P Team Beacon · Esc release controls";
   element("control-hint").textContent=hint;
 }
 function hideFeedback() {
@@ -2750,10 +2750,13 @@ element("use-device").addEventListener("click",()=>activateHudAction(useDevice))
 reloadButton.addEventListener("click",()=>activateHudAction(reloadLongCell));
 element("team-beacon").addEventListener("click",()=>activateHudAction(placeTeamBeacon));
 canvas.addEventListener("keydown",event=>{
+  if(document.activeElement!==canvas || snapshot?.phase!=="playing" || !element("released").hidden ||
+    event.isComposing || event.altKey || event.metaKey)return;
+  // Accept stance combinations only when this canvas received the Control keydown.
+  const heldControl=keys.has("ControlLeft") || keys.has("ControlRight");
+  if(event.ctrlKey && !heldControl && !stanceKeys.includes(event.code))return;
   const slot=equipmentShortcuts.get(event.code);
   if(event.code==="KeyP"||event.code==="KeyR"||slot!==undefined){
-    if(document.activeElement!==canvas||snapshot?.phase!=="playing"||!element("released").hidden||
-      event.isComposing||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
     event.preventDefault();
     if(event.repeat)return;
     if(event.code==="KeyP")placeTeamBeacon();
@@ -2761,14 +2764,14 @@ canvas.addEventListener("keydown",event=>{
     else send({type:"equip",slot});
     return;
   }
-  if(event.code==="KeyJ"&&!event.altKey&&!event.ctrlKey&&!event.metaKey&&snapshot?.phase==="playing"){
+  if(event.code==="KeyJ"){
     event.preventDefault();
     if(!event.repeat&&snapshot.players.find(player=>player.id===identity.id)?.grounded)send({type:"jump"});
     return;
   }
-  if(snapshot?.phase!=="playing"||!controls.has(event.code)||event.altKey||event.metaKey)return;
+  if(!controls.has(event.code))return;
   event.preventDefault();
-  if(event.repeat||!element("released").hidden)return;
+  if(event.repeat)return;
   if(event.code==="Space"){useDevice();return}
   keys.add(event.code);sendInput();
 });

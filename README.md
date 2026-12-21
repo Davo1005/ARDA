@@ -8,7 +8,7 @@ With Git, Python 3 and the .NET 10 SDK installed, run `python tools/run_local.py
 
 ## Play
 
-The default M4A4 and the other 16 firearms and four Chroma knives are available under **Open loadout**. Hold the right mouse button with the AWP for a 3× scope. Move with WASD, hold Shift to sprint, and hold Ctrl or C to crouch. Press K to equip the Chroma Crescent. Each knife adds 18% to movement speed.
+The default M4A4 and the other 16 firearms and four Chroma knives are available under **Open loadout**. Hold the right mouse button with the AWP for a 3× scope. Move with WASD, hold Shift to sprint, and hold Ctrl or C to crouch. Press J to jump and K to equip the Chroma Crescent. Each knife adds 18% to movement speed.
 
 ## Windows without Python
 

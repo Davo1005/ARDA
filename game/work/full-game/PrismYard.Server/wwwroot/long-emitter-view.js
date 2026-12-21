@@ -1,17 +1,52 @@
 import { isFirearm } from "./assets/loadout/ui/device-tiles.js";
+
+// Presentation only. Durations are milliseconds. The room owns cadence and ammo.
+const rifle = {kick: .9, settle: 220, draw: 200, tilt: .19};
+const sidearm = {kick: .73, settle: 175, draw: 145, tilt: .29};
+const heavy = {kick: .97, settle: 215, draw: 175, tilt: .24};
+const compact = {kick: .62, settle: 160, draw: 160, tilt: .22};
+const scatter = {kick: 1, settle: 235, draw: 225, tilt: .16};
+const scoped = {kick: .84, settle: 240, draw: 240, tilt: .13};
+const handling = new Map([
+  [18,sidearm], [19,rifle], [20,heavy], [21,scatter], [22,rifle], [23,heavy],
+  [24,compact], [25,sidearm], [26,compact], [27,scoped], [28,compact], [29,rifle],
+  [30,rifle], [31,sidearm], [32,compact], [33,rifle], [34,compact]
+]);
+
 // These curves affect the local canvas only. The world trace uses the accepted
 // server endpoint even while the foreground artwork is settling.
-export function longUseOffset(elapsedMs) {
-  if (elapsedMs < 0 || elapsedMs >= 240) return 0;
-  if (elapsedMs < 40) return 1 - .65 * (1 - elapsedMs / 40) ** 2;
-  const remaining = 1 - (elapsedMs - 40) / 200;
-  return remaining ** 2 * (3 - 2 * remaining);
+export function longUseOffset(elapsedMs, slot) {
+  const {kick = 1, settle = 240} = handling.get(slot) ?? {};
+  if (elapsedMs < 0 || elapsedMs >= settle) return 0;
+  if (elapsedMs < 40) return kick * (1 - .65 * (1 - elapsedMs / 40) ** 2);
+  const remaining = 1 - (elapsedMs - 40) / (settle - 40);
+  return kick * remaining ** 2 * (3 - 2 * remaining);
+}
+
+function ease(t) {
+  return t <= 0 ? 0 : t >= 1 ? 1 : t*t*(3-2*t);
+}
+
+// Rotate the grip and both arms together. A reload turns in, seats with a
+// short lift and returns to aim. An interrupted reload leaves no queued pose.
+export function firearmHandPose(slot, ammo, sinceSnapshot, sinceDraw, sinceEmpty) {
+  const {draw, tilt} = handling.get(slot) ?? rifle;
+  if (!ammo?.reloading && sinceDraw >= draw && sinceEmpty >= 120) return null;
+  const dry = 1 - ease(sinceEmpty / 120);
+  if (ammo?.reloading && ammo.reloadDurationMs > 0 && Number.isFinite(ammo.reloadRemainingMs)) {
+    const progress = 1 - (ammo.reloadRemainingMs - sinceSnapshot) / ammo.reloadDurationMs;
+    const turn = ease(progress/.23) - ease((progress-.73)/.27);
+    const seat = ease((progress-.55)/.07) - ease((progress-.62)/.1);
+    return {x: -.046*turn, y: .078*turn - .027*seat + .013*dry, angle: -tilt*turn + .048*seat};
+  }
+  const lower = 1 - ease(sinceDraw / draw);
+  return {x: .038*lower, y: .135*lower + .013*dry, angle: -.12*lower + .026*dry};
 }
 
 export function acceptedLongUse(player, previous) {
   const use = player.lastLongUse;
   if (!previous || previous.id !== player.id || previous.spawnSequence !== player.spawnSequence) return null;
-  if (!isFirearm(player.activeSlot) || use?.sourceId !== player.id || use.pulseSequence !== player.pulseSequence ||
+  if (!isFirearm(player.activeSlot) || use?.sourceId !== player.id || use.slot !== player.activeSlot || use.pulseSequence !== player.pulseSequence ||
       !(player.pulseSequence > previous.pulseSequence)) return null;
   return use.outcome === 'hit' || use.outcome === 'miss' ? use : null;
 }

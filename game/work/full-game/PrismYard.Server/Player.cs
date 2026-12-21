@@ -87,13 +87,19 @@ internal sealed class Player(string name, string team, string model = PlayerMode
         {
             throw new ArgumentOutOfRangeException(nameof(seconds), "Moving a player requires a nonnegative interval.");
         }
-        var push = Loadout.AdvanceFeedback(seconds);
-        var next = movement.Advance(this, world, forward, strafe, seconds, push);
-        IsMoving = next.X != X || next.Z != Z;
-        (X, Z) = next;
+        IsMoving = false;
+        do
+        {
+            var step = Grounded ? seconds : movement.StepDuration(seconds, world.GroundHeight(X, Z));
+            var push = Loadout.AdvanceFeedback(step);
+            var next = movement.Advance(this, world, forward, strafe, step, push);
+            IsMoving |= next.X != X || next.Z != Z;
+            (X, Z) = next;
+            seconds -= step;
+        } while (seconds > 1e-12);
     }
 
-    public bool TryJump() => movement.TryJump();
+    public bool TryJump() => movement.TryJump(Loadout.MoveScale);
 
     public void MoveByDevice(double yaw, double distance, WorldDefinition world)
     {

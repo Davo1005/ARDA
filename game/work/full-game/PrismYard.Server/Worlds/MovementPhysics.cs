@@ -5,12 +5,16 @@ internal sealed class MovementPhysics
     internal const double WalkSpeed = 6;
     internal const double Acceleration = 30;
     internal const double Braking = 60;
+    internal const double AirAcceleration = 9;
+    internal const double AirBraking = 2.4;
+    private const double MaxAirStep = 1.0 / 120;
     private const double JumpSpeed = 3;
     private const double Gravity = 12;
     private double velocityX;
     private double velocityZ;
     private double verticalSpeed;
     private bool touchingWall;
+    private double launchScale = 1;
 
     internal (double X, double Z) WalkVelocity => (velocityX, velocityZ);
     public double Y { get; private set; }
@@ -27,7 +31,7 @@ internal sealed class MovementPhysics
         touchingWall = Arena.TouchesWall(x, z, world, feetY: Y);
     }
 
-    public bool TryJump()
+    public bool TryJump(double moveScale)
     {
         if (!Grounded)
         {
@@ -35,7 +39,29 @@ internal sealed class MovementPhysics
         }
         Grounded = false;
         verticalSpeed = JumpSpeed;
+        launchScale = moveScale;
         return true;
+    }
+
+    // Split the interval at touchdown so the rest of the tick uses ground braking.
+    // Short air steps also let the swept feet clear the top of a ledge mid-jump.
+    internal double StepDuration(double remaining, double floor)
+    {
+        if (Grounded)
+        {
+            return remaining;
+        }
+        var step = Math.Min(remaining, MaxAirStep);
+        var discriminant = verticalSpeed * verticalSpeed + 2 * Gravity * (Y - floor);
+        if (discriminant >= 0)
+        {
+            var touchdown = (verticalSpeed + Math.Sqrt(discriminant)) / Gravity;
+            if (touchdown > 1e-8 && touchdown < step)
+            {
+                return touchdown;
+            }
+        }
+        return step;
     }
 
     private void FollowGround(double ground, bool crossedDrop, double seconds)
@@ -67,16 +93,30 @@ internal sealed class MovementPhysics
     {
         var (sin, cos) = Math.SinCos(player.Yaw);
         var speed = WalkSpeed * player.StanceSpeedScale / Math.Max(1, double.Hypot(forward, strafe));
-        var rate = forward == 0 && strafe == 0 ? Braking : Acceleration;
+        var idle = forward == 0 && strafe == 0;
+        var rate = Grounded ? (idle ? Braking : Acceleration) : (idle ? AirBraking : AirAcceleration);
         var walk = Integrate((forward * sin + strafe * cos) * speed, (forward * cos - strafe * sin) * speed, rate, seconds);
-        var scale = player.Loadout.MoveScale;
+        // Equipping a lighter item mid-jump cannot multiply the takeoff velocity.
+        var scale = Grounded ? player.Loadout.MoveScale : launchScale;
         var desiredX = player.X + walk.X * scale + push.X;
         var desiredZ = player.Z + walk.Z * scale + push.Z;
         var wallLimitedX = Arena.SweepPlayerAxis(player.X, desiredX, player.Z, alongX: true, world, Y);
-        var nextX = world.SweepGround(player.X, wallLimitedX, player.Z, true, Y, out var dropX);
+        var nextX = world.SweepToEdge(player.X, wallLimitedX, player.Z, true, Y, out var dropX);
         var wallLimitedZ = Arena.SweepPlayerAxis(player.Z, desiredZ, nextX, alongX: false, world, Y);
-        var nextZ = world.SweepGround(player.Z, wallLimitedZ, nextX, false, Y, out var dropZ);
-        FollowTravel(world, player.X, player.Z, nextX, nextZ, dropX || dropZ, seconds);
+        var nextZ = world.SweepToEdge(player.Z, wallLimitedZ, nextX, false, Y, out var dropZ);
+        var drop = double.IsFinite(dropX) || double.IsFinite(dropZ);
+        if (Grounded && drop)
+        {
+            // Only the portion beyond the support edge contributes to free fall.
+            var fraction = Math.Min(EdgeFraction(dropX, desiredX - player.X),
+                EdgeFraction(dropZ, desiredZ - player.Z));
+            seconds *= 1 - fraction;
+        }
+        if (Grounded)
+        {
+            launchScale = scale;
+        }
+        FollowTravel(world, player.X, player.Z, nextX, nextZ, drop, seconds);
         // At a tangent, floating-point noise must not retrigger contact on the same wall.
         var atWall = nextX != wallLimitedX || nextZ != wallLimitedZ
             || Arena.TouchesWall(nextX, nextZ, world, touchingWall ? 1e-9 : 0, Y);
@@ -95,6 +135,9 @@ internal sealed class MovementPhysics
         }
         return (nextX, nextZ);
     }
+
+    private static double EdgeFraction(double distance, double travel) =>
+        travel == 0 ? 1 : Math.Min(1, distance / Math.Abs(travel));
 
     public bool TryDeviceStep(WorldDefinition world, double x, double z, double nextX, double nextZ)
     {

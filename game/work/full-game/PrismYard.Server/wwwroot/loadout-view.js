@@ -6,7 +6,7 @@ import { colorRamp, emitterSurfaceLight, heldTexture, quantizeEmitterExposure, t
 import { expansionHandPose, projectHeldPoint } from './expansion-action-view.js';
 import { hasHeldEmitterArt, heldEmitterSprite, prepareHeldEmitterArt } from './held-emitter-art.js';
 import { studyPoseOverlay } from './held-study-pose.js';
-import { acceptedLongUse, drawLongCell, longUseOffset } from './long-emitter-view.js';
+import { acceptedLongUse, drawLongCell, firearmHandPose, longUseOffset } from './long-emitter-view.js';
 
 const sprites = new Map();
 
@@ -146,6 +146,9 @@ export class HeldDeviceView {
   #walkStart = 0;
   #movedAt = -Infinity;
   #pulsedAt = -Infinity;
+  #drawAt = -Infinity;
+  #pulseSequence = 0;
+  #emptySequence = 0;
   #pendingLaunch = null;
   #emptyAt = -Infinity;
   #ammoSampleAt = 0;
@@ -165,7 +168,9 @@ export class HeldDeviceView {
     const authoritativeLong = isFirearm(player.activeSlot) && 'lastLongUse' in player;
     if (!last || last.id !== player.id || last.spawnSequence !== player.spawnSequence) {
       this.#movedAt = this.#pulsedAt = -Infinity;
-      this.#emptyAt = -Infinity;
+      this.#emptyAt = this.#drawAt = -Infinity;
+      this.#pulseSequence = player.pulseSequence ?? 0;
+      this.#emptySequence = player.longAmmo?.emptySequence ?? 0;
       this.#ammoSampleAt = now;
     } else {
       const step = Math.hypot(player.x-last.x,player.z-last.z);
@@ -177,23 +182,29 @@ export class HeldDeviceView {
           player.activeSlot >= 15 || last.activeSlot >= 15)) {
         this.#pulsedAt = -Infinity;
         this.#emptyAt = -Infinity;
+        this.#drawAt = authoritativeLong ? now : -Infinity;
       }
       if (authoritativeLong) {
         const use = acceptedLongUse(player, last);
-        if (use) {
+        if (use && use.pulseSequence > this.#pulseSequence) {
           this.#pendingLaunch = use;
           this.#pulsedAt = now;
+          this.#drawAt = this.#emptyAt = -Infinity;
         }
       } else if (player.pulseSequence > last.pulseSequence) this.#pulsedAt = now;
       const ammo = player.longAmmo, previousAmmo = last.longAmmo;
-      if (ammo && (ammo.reloadRemainingMs !== previousAmmo?.reloadRemainingMs ||
+      this.#pulseSequence = Math.max(this.#pulseSequence, player.pulseSequence ?? 0);
+      if (ammo && (player.activeSlot !== last.activeSlot || ammo.reloadRemainingMs !== previousAmmo?.reloadRemainingMs ||
           ammo.reloadStartedSequence !== previousAmmo?.reloadStartedSequence)) this.#ammoSampleAt = now;
-      if (isFirearm(player.activeSlot) && player.activeSlot === last.activeSlot && ammo?.emptySequence > previousAmmo?.emptySequence) {
+      if (player.activeSlot !== last.activeSlot) this.#emptySequence = ammo?.emptySequence ?? 0;
+      if (isFirearm(player.activeSlot) && ammo?.emptySequence > this.#emptySequence) {
+        this.#emptySequence = ammo.emptySequence;
         this.#emptyAt = now;
       }
+      if (ammo?.reloading) this.#drawAt = -Infinity;
     }
     this.#last = player;
-    return authoritativeLong && !this.#reducedMotion.matches ? longUseOffset(now - this.#pulsedAt) : 0;
+    return authoritativeLong && !this.#reducedMotion.matches ? longUseOffset(now - this.#pulsedAt, player.activeSlot) : 0;
   }
 
   frame(ctx,player,now,directLight,longMotion) {
@@ -242,7 +253,12 @@ export class HeldDeviceView {
     if (!frame) return;
     const {sprite,pose,x,y,unit,age,motion,authoritativeLong} = frame;
     const {surface,scale} = sprite, {width,height} = ctx.canvas;
-    const hand = motion && expansionHandPose(player.deviceKey, player.expansionActionProgress);
+    // A newly accepted shot always launches from the unrotated frame used
+    // by takeCarrierOrigin, even if equip and fire arrived together.
+    const hand = motion && (authoritativeLong
+      ? age > 0 && firearmHandPose(player.activeSlot, player.longAmmo, now-this.#ammoSampleAt,
+          now-this.#drawAt, now-this.#emptyAt)
+      : expansionHandPose(player.deviceKey, player.expansionActionProgress));
     if (hand) {
       ctx.save();
       const pivotX = width * .75, pivotY = height - unit * .22;

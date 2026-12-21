@@ -1510,6 +1510,10 @@ Closed ROSE-NORTH, ROSE-RELAY and ROSE-FIRED. Environment art restored ground un
 
 Closed ROSE-PLATFORM-LINE, ROSE-EDGE-RAYS, ROSE-TERRACE-COST and COIL-COUNTER-SIGHT. The [guide](../../game/verification/arda-worlds/brassline/index.html) shows the inlay and the 25 mm and 465 mm margins. [Both teams](../../game/verification/arda-worlds/brassline/routes/README.md) completed 800 existing and 128 additional bot goals. [All 24 worlds](../../game/verification/arda-worlds/brassline/checks/README.md) retained routes and audio behaviour. [The terrace comparison](../../game/verification/arda-worlds/brassline/README.md) isolates the skyline and jar paint while holding the full shadow map. [The two cover issues](../../game/verification/arda-worlds/brassline/edges/README.md) are reproduced. Their visual fixes remain open.
 
+## Stride · 21 December 2026
+
+[Movement tests](../../game/verification/arda-worlds/stride/movement/README.md) passed the ten simulation schedules and every published ramp. [Handling checks](../../game/verification/arda-worlds/stride/handling/README.md) covered the 21 slots. [Two local players](../../game/verification/arda-worlds/stride/README.md) confirmed stance, weapon swaps, reload and landing. Track the remaining scope and device limitations in [the release plan](release-dec24.md).
+
 ## Foldsignal · 21 December 2026
 
 | Ticket | Owner and review | Verified result |
@@ -2082,8 +2086,7 @@ Closed COIL-COUNTER-RAIL, COIL-SPAWN-ANGLES and the ROSE-WALNUT experiment. [The
 
 | Ticket | Owner | Player experience and acceptance |
 |---|---|---|
-| FPS-MOVE | Gameplay · QA | Test sprint, knife speed, crouch, airborne input and release on flat ground, stairs, ramps and near corners. Keep both teams and bots on the same collision rules. |
-| FPS-GUN | Combat · QA | Check each weapon family, swaps, repeated presses, reload, feedback and authoritative ammo with two players. Keep the current inventory and fictional values. |
+| FPS-FIRE | Combat · QA | Integrate the [release plan](release-dec24.md) weapon rules. Recheck the six existing pursuit contacts with gameplay QA. |
 | RESONANCE-CANVAS | Rendering · QA | Compare [synchronous readback and moving views](../../game/verification/arda-worlds/pinroll/README.md#local-drawing-times) in one foreground tab. Reverse the camera order, repeat with and without pixel reads, then check a real device when available. Keep postcard fidelity and distinguish callback intervals from display latency. |
 | BREAKWATER-TUG-DEVICE | Exploration · QA | Extend the [private interruption trial](../../game/verification/arda-worlds/rivetmark/walk/README.md) to another direction key, rotation and app switching. Repeat on real hardware when available. Retain 272 choices, lens reversals, manual heading and movement. |
 | SALT-RADIO-FRAME | Exploration · QA | Try an eye near 1.06 m only in the magnified story frame. Check all three bands, the two stamped crystals, the patch, all three needles, the first step and zoom transitions across the screen sizes. Keep [the signed atlas views](../../game/verification/arda-worlds/copperband/plates.json) and survey controls fixed. |
