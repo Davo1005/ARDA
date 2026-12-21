@@ -29,7 +29,13 @@ To inspect a saved residential variant in an isolated game copy, run `python too
 
 ### Occupied Coalclay and local WSS · 21 December 2026
 
-[Shoulder](../game/verification/arda-worlds/shoulder/README.md) is the current local pair from `f7f74ce3f851`. Use `--checkpoint shoulder` for both packages. Run `python -I -B game/qa/shoulder_check.py --port 5081` to check the receipts, world revisions and 52 client files. Omit the port for offline use. The two running ports served all 1,249 player assets. Both fresh packages ran separately.
+[Handback](../game/verification/arda-worlds/handback/README.md) is the current local pair at `a84f1bb0001b`. Use `--checkpoint handback` for both packages. Run `python -I -B game/qa/handback_check.py --port 5081` for both receipts, client files, revisions and evidence. The running HTTP process serves the updated client. Fresh isolated instances tested the new server routes with TLS.
+
+The two WebSocket endpoints accept GET and extended CONNECT. Chrome on an HTTP/2 origin previously got 405 after a successful login. Both endpoints retain GameConnection validation. The authenticated Chrome socket fixture reconnects both teams in turn and then pairs them in the queue. Next use the full game UI on HTTPS and repeat on the actual proxy after provisioning. Keep the intermittent threaded HTTP/1.1 timeout as a separate issue.
+
+LongEmitterFeedback accepts a switch only with a complete matching firearm receipt. For a manual switch the muzzle uses the last known aim for the previous gun when available. Gun Game uses current aim because progression occurs on the scoring shot. The server still supplies the endpoint.
+
+[Shoulder](../game/verification/arda-worlds/shoulder/README.md) records the prior local pair from `f7f74ce3f851`. At `3362429b`, use `--checkpoint shoulder` for both packages. Run `python -I -B game/qa/shoulder_check.py --port 5081` to check the receipts, world revisions and 52 client files. Omit the port for offline use. The two running ports served all 1,249 player assets. Both fresh packages ran separately.
 
 The main client connects `MovementView.onPeers` to `LongEmitterFeedback.presentPeers`. This supplies horizontal and vertical interpolation before the first trace draw. Resolve once against the same spawn, slot and pulse, then leave the world origin fixed. When combining an equip with a previous shot, use the original gun and skin for the fallback. Verify the first-seen gun-to-knife receipt separately. Signal's two slightly overextended support poses now translate both hands together before solving the elbows.
 

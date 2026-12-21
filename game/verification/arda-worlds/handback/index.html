@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Կրակոցից հետո</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10171b;color:#f1f4ef;font:16px/1.55 system-ui,sans-serif}
+main{width:min(1120px,93%);margin:3vh auto 6vh}
+header,nav,footer{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid #394449;padding-bottom:12px;color:#adbfbc;font-size:14px}
+strong{color:#77e0ca;letter-spacing:.14em}
+h1{font-size:clamp(24px,3.5vw,42px);letter-spacing:-.03em;margin:.4em 0 .1em}
+p{margin:.3em 0 1em;color:#bdd0d0;max-width:80ch}
+nav{margin:14px 0;gap:9px;justify-content:flex-start}
+button{background:transparent;border:1px solid #536369;color:#edf2ed;border-radius:6px;padding:9px 16px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#8ce2cd;border-color:#8ce2cd;color:#0f1d22;font-weight:bold}
+button:hover{border-color:#fff}
+button:focus-visible{outline:3px solid #ffdb99;outline-offset:2px}
+figure{margin:0;position:relative}
+img{display:block;width:100%;height:auto;border-radius:6px}
+figcaption{position:absolute;top:12px;left:12px;padding:6px 12px;background:#102027ef;border-radius:4px;color:#ffdc96}
+footer{margin:20px 0 0;border-top:1px solid #394449;padding-top:15px}
+a{color:#8ce2cd}
+@media(max-width:580px){button{font-size:14px;padding:7px 10px}figcaption{font-size:12px;top:4px;left:4px}header{gap:2px}}
+</style>
+<main>
+<header><strong>ARDA</strong><span>Երևան · 8×8 · M4A4</span></header>
+<h1>Կրակոցից անմիջապես հետո</h1>
+<p>Խաղացողը կրակում է, շրջվում ու հանում դանակը։ Երբ երկու գործողության տվյալները միասին էին հասնում, կրակահետքը կորչում էր։ Համեմատիր պաստառի դիմացի լուսավոր գիծը։</p>
+<nav aria-label="Տարբերակ">
+<button data-side="before" aria-pressed="false">Մինչև ուղղումը</button>
+<button data-side="after" aria-pressed="true">Հիմա</button>
+</nav>
+<figure>
+<img width="1120" height="630" src="after/combined-first.webp" alt="Խաղացողը դանակով ու կրակահետքը պաստառի դիմաց">
+<figcaption aria-live="polite">Հիմա · +12 մվ</figcaption>
+</figure>
+<nav aria-label="Կադր">
+<button data-frame="prior" aria-pressed="false">−90 մվ</button>
+<button data-frame="first" aria-pressed="true">+12 մվ</button>
+<button data-frame="settled" aria-pressed="false">+72 մվ</button>
+</nav>
+<p>Ժամանակը հաշվում ենք զենքը փոխելու պահից։ Կադրերը վերցված են նույն դիտակետից՝ խաղային սերվերի տվյալները բրաուզերում վերարտադրելիս։</p>
+<footer><a href="before/comparison.webp">Նախորդ կադրերը</a><a href="after/comparison.webp">Նոր կադրերը</a><a href="README.md">Ստուգումները</a></footer>
+</main>
+<script>
+const find=q=>document.querySelector(q);
+for(const button of document.querySelectorAll('button'))button.onclick=()=>{
+  for(const b of button.parentElement.children)b.setAttribute('aria-pressed',String(b===button));
+  const side=find('[data-side][aria-pressed=true]'),frame=find('[data-frame][aria-pressed=true]');
+  const img=find('img');
+  img.src=side.dataset.side+'/combined-'+frame.dataset.frame+'.webp';
+  img.alt=frame.dataset.frame==='prior'?'Խաղացողը պահում է M4A4-ը':
+    side.dataset.side==='before'?'Դանակը ձեռքին է, կրակահետքը չի երևում':'Դանակը ձեռքին է, կրակահետքը երևում է';
+  find('figcaption').textContent=side.textContent+' · '+frame.textContent;
+};
+</script>
+</html>

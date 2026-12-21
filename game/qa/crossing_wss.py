@@ -94,15 +94,27 @@ class Account:
         return ws.get_header('Cookie')
 
 
-def play(url,tls,accounts,world,revision):
+def play(url,tls,accounts,world,revision,*,room='CROSSING',on_hold=None):
+    assert re.fullmatch(r'[A-Z0-9-]{1,16}',room)
     start=monotonic()
     peers={}
     ids={}
     counts=[0,0]
     received=[None,None]
+    handshakes=[]
     with ExitStack() as stack:
         def join(i,previous=None):
-            path=f'/ws/CROSSING?size=1&gameMode=casual&world={world}&name=Visitor{i}'
+            began=monotonic()
+            try:
+                admit(i,previous,began)
+            except Exception as error:
+                elapsed=round((monotonic()-began)*1000)
+                print(f'WSS {world} seat {i} return={bool(previous)} at {elapsed} ms, '
+                      f'{len(handshakes)} upgrades, {type(error).__name__}',flush=True)
+                raise
+
+        def admit(i,previous,began):
+            path=f'/ws/{room}?size=1&gameMode=casual&world={world}&name=Visitor{i}'
             protocols=[]
             if previous:
                 protocols=['py-return.v1.'+previous['returnProof']]
@@ -110,10 +122,11 @@ def play(url,tls,accounts,world,revision):
             peer=stack.enter_context(connect('wss'+url[5:]+path,origin=url,ssl=tls,proxy=None,
                 additional_headers={'Cookie':accounts[i]},subprotocols=protocols,
                 compression='deflate' if not i else None,close_timeout=2,open_timeout=8,max_queue=128))
+            handshakes.append(round((monotonic()-began)*1000,2))
             compressed='permessage-deflate' in peer.response.headers.get('Sec-WebSocket-Extensions','')
             assert not compressed  # The game enables compression from 3v3 upwards.
             welcome=json.loads(peer.recv(timeout=6))
-            assert welcome['type']=='welcome' and welcome['room']=='CROSSING'
+            assert welcome['type']=='welcome' and welcome['room']==room
             assert welcome['returned']==bool(previous) and welcome['mapRevision']==revision
             assert welcome['returnProof']
             if previous:
@@ -165,6 +178,8 @@ def play(url,tls,accounts,world,revision):
         wait('reload',lambda s,p,q:p['longAmmo']['reloading'])
         peers[0].close(code=1001)
         wait('hold',lambda s,p,q: s['heldCount']==1 and s['activeCount']==1 and not p,(1,))
+        if on_hold is not None:
+            on_hold()
         join(0,ids[0])
         wait('return',lambda s,p,q:p and q and s['heldCount']==0 and not p['longAmmo']['reloading']
              and not p['crouching'] and not p['sprinting'] and p['pulseSequence']==1
@@ -190,9 +205,9 @@ def play(url,tls,accounts,world,revision):
         assert all(r['roundId']==round_id and r['phase']=='playing' for r in received)
         return dict(world=world,frames=counts,clients=2,deflate=[False,False],sameRound=True,
                     crouch=True,acceptedShots=1,interruptedMagazine=[11,24],freshReload=[12,23],heldReturn=True,
-                    knifeSprintAndStop=True,elapsedSeconds=round(monotonic()-start,3))
+                    knifeSprintAndStop=True,upgradeMs=handshakes,elapsedSeconds=round(monotonic()-start,3))
 
-async def full_room(url,tls,cookies,size,revision):
+async def full_room(url,tls,cookies,size,revision,*,exercise=None):
     """Send one volley from each seat, keeping a plain peer for comparison."""
     async with AsyncExitStack() as stack:
         players={}
@@ -216,7 +231,7 @@ async def full_room(url,tls,cookies,size,revision):
             peers.append(peer)
         assert list(players.values()).count('cyan')==list(players.values()).count('amber')==size
 
-        async def common(volley):
+        async def common(volley,loaded=None):
             end=monotonic()+12
             first=None
             for peer in peers:
@@ -230,7 +245,11 @@ async def full_room(url,tls,cookies,size,revision):
                     assert state['activeCount']==size*2 and not state['heldCount']
                     if not all(p['pulseSequence']==volley for p in roster):
                         continue
-                    assert all(p['longAmmo']['loaded']==12-volley for p in roster)
+                    expected=12-volley if loaded is None else loaded
+                    if loaded is not None and any(p['longAmmo']['reloading'] or
+                                                  p['longAmmo']['loaded']!=expected for p in roster):
+                        continue
+                    assert all(p['longAmmo']['loaded']==expected for p in roster)
                     if first is None:
                         first=state
                     assert state==first
@@ -244,6 +263,8 @@ async def full_room(url,tls,cookies,size,revision):
             await peer.send('{"type":"pulse"}')
         fired=await common(1)
         assert fired['roundId']==ready['roundId']
+        if exercise is not None:
+            await exercise(peers,common,fired)
         return dict(world='gyumri',perTeam=size,clients=len(peers),deflate=sum(compressed),
                     matchingSnapshots=2,acceptedShots=sum(p['pulseSequence'] for p in fired['players']))
 

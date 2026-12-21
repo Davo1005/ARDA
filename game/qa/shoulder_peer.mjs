@@ -237,7 +237,7 @@ for(const interruption of ['respawn','rollback','rejoin','staleUse']){
   const movement=new MovementView();
   movement.onPeers=(peers,t)=>feed.presentPeers(peers,t);
   const a=actor('signal','amber',19), b={...actor('signal','amber',27),pulseSequence:7,
-    lastLongUse:{sourceId:a.id,pulseSequence:7,slot:19,weaponId:a.deviceKey,outcome:'miss',x:3,y:1,z:20}};
+    lastLongUse:{sourceId:a.id,pulseSequence:7,slot:19,weaponId:a.deviceKey,skinId:'m4a4-base',outcome:'miss',x:3,y:1,z:20}};
   for(const [now,p] of [[300,a],[350,b],[355,b]]){
     feed.update({phase:'playing',roundId:'r',players:[self,p]},self.id,{play:n=>cues.push(n)},now);
   }
