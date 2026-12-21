@@ -27,9 +27,15 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Bowline checks
+
+The current local package is `.local-check/bowline-loft-live`. Rebuild using [START-HERE](START-HERE.md) and run the [Bowline smoke test](../game/verification/arda-worlds/bowline/README.md#starting-elsewhere). The clean build covered 1,319 staged inputs, 1,237 packaged web files and 1,145 HTTP assets per port. Compare [all five source hashes](../game/verification/arda-worlds/bowline/release.json), including the shared client, CSS and tour module. Spindle alone changed revision to `bb2f4f2829c9`. Use [this atlas ledger](../game/verification/arda-worlds/bowline/atlas.json) for the next capture.
+
+The [paired checks](../game/verification/arda-worlds/bowline/checks/README.md) preserve all 24 layouts, 3,987 compiled bodies, 384 starts, 2,368 route visits and 22 walks. All 28 fixed silhouette pairs match in both engines. Two partial WebGL edge colours differed. Narrow WebGL p95 rose from 2.70 to 2.90 ms. Canvas median measured 24.80 ms. The [live route replay](../game/verification/arda-worlds/bowline/live.json) includes 61 scanner visits and 42 tug visits per input.
+
 ### Shutter checks
 
-The current local package is `.local-check/shutter-live`. For a new machine follow [START-HERE](START-HERE.md) and run [the Shutter smoke check](../game/verification/arda-worlds/shutter/README.md#starting-elsewhere). A clean build used 1,319 staged files. All 1,237 packaged web assets matched and both ports served 1,145 checked assets. Kestrel alone changed revision to `269c8df579a0`. Verify the shared tour, stylesheet and atlas views module along with the lantern art and two WebP pictures.
+The Shutter package was `.local-check/shutter-live`. For a new machine follow [START-HERE](START-HERE.md) and run [the Shutter smoke check](../game/verification/arda-worlds/shutter/README.md#starting-elsewhere). A clean build used 1,319 staged files. All 1,237 packaged web assets matched and both ports served 1,145 checked assets. Kestrel alone changed revision to `269c8df579a0`. Verify the shared tour, stylesheet and atlas views module along with the lantern art and two WebP pictures.
 
 [The suite](../game/verification/arda-worlds/shutter/checks/README.md) matched 3,987 compiled methods, 720 masks, 128 Kestrel routes, 192 door returns, 18,472 arrival samples and 245,904 accepted shots per build including repeats. Paired median changes were 0.000, −0.050 and −0.375 ms. Seven first Kestrel colour samples differed. Two controlled repeats reproduced the references. [Holding back the skyline](../game/verification/arda-worlds/shutter/checks/sky.json) did not reproduce the differing hashes. Keep the initial records and investigate the sky rendering path separately.
 

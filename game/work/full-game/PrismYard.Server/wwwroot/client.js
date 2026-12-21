@@ -334,6 +334,7 @@ function closeInspection(restoreFocus=true,{keepPostcard=false}={}) {
   if(!current)return;
   audio.environment.stop();
   setExpandedView(false);
+  inspectionPanel.removeAttribute("data-skiff");
   gridButton.setAttribute("aria-pressed","false");
   expandViewButton.hidden=true;
   clearMagnifier();
@@ -492,6 +493,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         else delete badge.dataset.stage;
       }
       const dial=progress?.departure?.destination;
+      inspectionPanel.toggleAttribute("data-skiff",!!dial?.skiff);
       inspectionView.toggleAttribute("data-upper-detail",!!(dial?.moonwake || dial?.bellows || dial?.haulback || (world==="reedline-conservatory" && followingStory && crew && dial?.name===crew.name)));
       const seedChoices=dial?.survey && ["water","packets","harvest"].includes(dial.survey);
       const options=storyOptions(currentStory(progress),progress);

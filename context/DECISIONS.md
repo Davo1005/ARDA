@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Bowline · water passes as cloth
+
+The sailmakers need the same two triangles on all three sacks as on the cargo. Keep the diagonal steel load bearers. [Fold the painted canvas over them](../game/verification/arda-worlds/bowline/README.md) on both faces. Raise just the automatic 2× eye at Twin sails, including the first question of Pass the scan. The preview lost four of the six projected tips on four screens. Keep the original stop, heading, walking controls and manual crouch.
+
+Use the [side controls](../game/verification/arda-worlds/bowline/skiff/README.md) for Deliver case on short landscape touchscreens when the panel fits. Keep the other routes, player audio choices and silent defaults. Preserve the [colour experiment](../game/verification/arda-worlds/bowline/colour/README.md) as QA evidence. A single browser and GPU cannot establish the internal cause. The Coalclay van is still a trial.
+
 ### Shutter · one lamp at two distances
 
 [The radio](../game/verification/arda-worlds/shutter/watch/README.md) and the passenger are separate destinations. Show the painted mitten and lamp at normal scale on both sides of the case. The transmitter close-up shows the brass star. Use Rescue watch for the side window. Keep the shutter timing, scanner choice, all eight replies, winch and manual views. The tour and atlas carry the same short directions.

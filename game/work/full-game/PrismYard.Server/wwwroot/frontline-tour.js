@@ -618,6 +618,8 @@ export function crewView(world,scene){
     index:visits[world][0]===0 ? 0 : 2};
   // Keep the top of the ration tanks and the gold fill limits in the 2× view.
   if(world==="cloudbell-conservatory")stop.detailHeight=.22;
+  // At the water sacks a crouched 2× view cuts the tips off the tall sails.
+  if(world==="cape-town")stop.lowPanel=false;
   return withOutpostView(world,stop);
 }
 

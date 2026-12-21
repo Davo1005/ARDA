@@ -16,8 +16,16 @@ function sails(p,cloth,x,y,z,r){
   p.patch(cloth,[at(.063,-.21),at(.063,.262),at(.46,-.21)]);
 }
 
+// A folded canvas sleeve slips over the diagonal steel stay on each face.
+// Its outer edge meets the sack. The stitched inset sits clear of the stay.
 function disguise(p,x){
-  const z=.531;
+  const z=.546;
+  for(const s of [-1,1]){
+    const l=x+s*.177,r=x+s*.191;
+    const top=1.354+s*.183,fold=1.354+s*.193;
+    p.patch(s<0?"svSlate":"svHem",[[l,1.171,z],[l,1.537,z],[r,1.547,.498],[r,1.161,.498]]);
+    p.patch(s<0?"svHem":"svSlate",[[x-.177,top,z],[x+.177,top,z],[x+.191,fold,.498],[x-.191,fold,.498]]);
+  }
   p.rect("svHem",x,1.354,z,.354,.366);
   p.rect(cargo,x,1.354,z+.002,.326,.32);
   sails(p,sail,x,1.347,z+.006,.315);
@@ -29,6 +37,16 @@ function disguise(p,x){
       p.rect(yarn,x+side*.162,1.354+u,z+.007,.014,.043);
     }
     p.brace(webbing,x+side*.125,1.552,x+side*.108,1.598,.024,.509);
+  }
+  // Leather loops secure the two upper corners. A brass eye and dark
+  // centre pick up the same hardware as the crew's cutting table.
+  for(const s of [-1,1]){
+    const u=x+s*.119;
+    p.rect(webbing,u,1.496,z+.004,.036,.06);
+    p.patch(webbing,[[u-.018,1.526,z+.004],[u+.018,1.526,z+.004],
+      [u+.018,1.552,.509],[u-.018,1.552,.509]]);
+    p.disk(yarn,u,1.466,z+.012,.023,10);
+    p.disk(rubber,u,1.466,z+.014,.011,8);
   }
   p.rect(rubber,x,1.598,.504,.138,.037);
   p.rect(alloy,x,1.603,.509,.082,.019);
