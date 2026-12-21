@@ -1,7 +1,7 @@
 import {connectExhibitSwitch,showExhibit} from "./exhibit-switch.js";
 import {connectPlateExposure} from "./plate-exposure.js";
 import {connectPinnedPostcards} from "./pinned-postcards.js";
-import { ArenaView, scopeMagnification } from "./arena.js";
+import { ArenaView } from "./arena.js";
 import { drawScopeGlass } from "./long-emitter-feedback.js";
 import { connectExploreTouch, connectExploreDragLook } from "./explore-touch.js";
 import {connectFieldJournal} from "./field-journal.js";
@@ -3040,7 +3040,8 @@ function mouseRejected() {
 function turnView(radians) {
   // Match the narrower projection so small adjustments travel the same
   // distance across the reticle with a mouse, arrow keys or a drag.
-  yaw=wrapYaw(yaw+radians/(arena.scoped?scopeMagnification:1));
+  const magnification=arena.scoped?3:1;
+  yaw=wrapYaw(yaw+radians/magnification);
 }
 function beginScope(event) {
   if(event.button!==2 || snapshot?.phase!=="playing" || manual.open || !element("released").hidden || pauseStaleInput(performance.now()))return;
