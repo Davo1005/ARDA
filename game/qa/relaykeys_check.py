@@ -69,8 +69,10 @@ def shots(player):
     old=previous('launch/summary')
     assert all(launch[key]==old[key] for key in ('modes','images','mapRevision'))
     modules=old['modules'].copy()
-    for name in ('loadout-view.js','assets/arda/devices/held-firearm.js'):
-        modules[name]=read('release')['changedFiles'][name]
+    pins=read('release')['changedFiles']
+    for name in ('loadout-view.js','assets/arda/devices/held-firearm.js','arena.js','world-renderer.js'):
+        if name in pins:
+            modules[name]=pins[name]
     assert launch['modules']==modules
     for name in ('immediate','lag'):
         data=read(name+'/summary')

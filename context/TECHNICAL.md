@@ -29,7 +29,11 @@ To inspect a saved residential variant in an isolated game copy, run `python too
 
 ### Local player · 22 December 2026
 
-[Pivot](../game/verification/arda-worlds/pivot/README.md) is the current verified pair at `f020edaab717`. Use `--checkpoint pivot` and `python -I -B game/qa/pivot_check.py --port 5081`. The build machine keeps both archives at `../ARDA-Verified-f020eda/`. The two loopback ports 5080 and 5081 serve `.local-check/pivot-final/live`. Preserve the existing profile and follow START-HERE on another computer.
+[Halfturn](../game/verification/arda-worlds/halfturn/README.md) is the current verified pair at `fc2404a5fbaa`. Use `--checkpoint halfturn` and `python -I -B game/qa/halfturn_check.py --port 5081`. The build machine has both ZIPs in `../ARDA-Verified-fc2404a/`. Both loopback ports 5080 and 5081 serve `.local-check/aperture/live`. Keep existing profiles. Follow START-HERE on another computer.
+
+[See the first turn](../game/verification/arda-worlds/halfturn/index.html). The shared renderer shrinks a canvas before growing its other dimension. Every map revision incorporates depot-renderer.js. Both catalogues and their 24 revision pairs are recorded in [catalog.json](../game/verification/arda-worlds/halfturn/catalog.json). Keep prior evidence tied to its own build. When the matching hand is resident at the other scale, an idle worker can warm its layers during a reload. This is disabled for reduced motion and devices reporting at most 2 GiB. Unknown memory allows preparation. No other hand is inserted.
+
+[Pivot](../game/verification/arda-worlds/pivot/README.md) was the previous verified pair at `f020edaab717`.
 
 [Reload and scope comparisons](../game/verification/arda-worlds/pivot/index.html). On a 512 ↔ 720 change the renderer retains the active team, slot and finish at the previous size before the next insertion. Scoped frames skip the hand, so the resize handler does this too. The 21-entry cache can still evict it under pressure. Dropping a queued reload leaves an in-flight job paired with its reply. An evicted job discards its reply without allocating layer canvases. Neither readiness nor the weapon's timing depends on these canvases.
 

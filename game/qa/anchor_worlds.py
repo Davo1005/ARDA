@@ -51,11 +51,18 @@ def moves(fold,game,rig,reference):
     return round(time.monotonic()-t,3)
 
 
-def bots(safestop,game,out):
+def bots(safestop,game,out,versions):
     t=time.monotonic()
     prior=pursuit.check(safestop,out/'before')
     current=pursuit.check(game,out/'after')
-    pursuit.compare(prior,current,out)
+    # Shared rendering changes can update every map revision. Check both
+    # identities against their own records and compare all other fields.
+    reference=read(Path(__file__).resolve().parents[1]/'verification/arda-worlds/safestop/distribution/verification.json')
+    assert prior['assembly']==reference['serverSha256']
+    assert all(row['mapRevision']==reference['worlds'][row['world']] for row in prior['rows'])
+    revised=[dict(row,mapRevision=versions[row['world']]) for row in prior['rows']]
+    assert revised==current['rows']
+    pursuit.compare(dict(prior,rows=revised),current,out)
     return round(time.monotonic()-t,3)
 
 
@@ -114,7 +121,7 @@ def run(args):
     start=time.monotonic()
     with ThreadPoolExecutor(2) as pool:
         m=pool.submit(moves,fold,game,rig,args.reference)
-        b=pool.submit(bots,prior,game,runs)
+        b=pool.submit(bots,prior,game,runs,record['worlds'])
         timings=dict(movement=m.result(),bots=b.result(),total=round(time.monotonic()-start,3))
     test.verify(rig,[fold,game],record['worlds'])
     summary=routes(record,dict(serverSha256=digest(prior/'PrismYard.Server.dll')),rig/'verified/movement.json',runs/'chase.json')

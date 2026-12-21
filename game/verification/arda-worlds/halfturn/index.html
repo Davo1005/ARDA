@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Առաջին կադրը շրջումից հետո</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#303f49;--dim:#b7c6cf;--text:#f3f7fa;--a:#ffbe83;--b:#82e2d5;--box:#14212a}
+body{margin:0;background:#0a1116;color:var(--text);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1190px;margin:auto;padding:clamp(14px,3vw,42px)}
+header,footer,.tools,nav,figcaption,.details{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+header,footer{color:var(--dim);font-size:.9rem;border-bottom:1px solid var(--line);padding:0 0 12px}
+header b{font-size:1.28rem;color:var(--b);letter-spacing:.2em}
+footer{margin-top:32px;border-top:1px solid var(--line);border-bottom:none;padding-top:14px}
+a{color:var(--b)}a:hover{text-decoration:none}
+h1{font-size:clamp(1.65rem,3vw,2.55rem);line-height:1.28;margin:26px 0 10px}
+p{color:var(--dim);margin:8px 0;max-width:92ch}
+.metrics,.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0 26px}
+.metrics div,figure{margin:0;padding:14px 16px;background:var(--box);border:1px solid var(--line);border-radius:12px}
+.metrics div{display:flex;flex-direction:column;justify-content:space-between;color:var(--dim);font-size:.91rem}
+.metrics b{font:600 clamp(1.2rem,2vw,1.65rem)/1.4 system-ui;font-variant-numeric:tabular-nums;color:var(--b)}
+.metrics span,figcaption b{color:var(--a)}
+nav{gap:5px;justify-content:flex-start}
+button{background:transparent;color:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer;font:inherit}
+button:hover{border-color:var(--b)}
+button[aria-pressed=true]{color:#06241f;background:var(--b);border-color:var(--b)}
+#teams button:last-child[aria-pressed=true]{background:var(--a);border-color:var(--a);color:#271504}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+#steps{margin-top:16px}
+#steps button{font-size:.9rem;min-height:38px}
+#steps button[aria-pressed=true]{background:#283d4a;color:white;border-color:#7394a7}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0}
+figure{padding:0;overflow:hidden;display:flex;flex-direction:column}
+figcaption,.details{padding:11px 16px}
+figure+figure b{color:var(--b)}
+figcaption span,.details small{color:var(--dim)}
+figure a{display:flex;flex-grow:1;justify-content:center;align-items:center;background:#070c10;cursor:zoom-in}
+figure a:focus-visible{outline-offset:-4px}
+img{width:100%;height:auto;display:block;object-fit:contain;max-height:50vh}
+.details{font-variant-numeric:tabular-nums;gap:6px}
+#note{font-size:.94rem;min-height:3em}
+summary{cursor:pointer;padding:12px 0;color:var(--b)}
+details{margin-top:18px;border-top:1px solid var(--line)}
+@media(max-width:760px){.pair,.metrics{grid-template-columns:1fr;gap:9px}.metrics div{flex-direction:row;align-items:center;gap:10px;padding:10px 12px}.metrics b{white-space:nowrap;font-size:1.1rem}button{font-size:.91rem;padding:7px 10px}img{max-height:49vh}.details,figcaption{padding:10px 12px}.metrics{margin:14px 0 18px}}
+.tools{margin:20px 0 14px}
+#steps button{padding:7px 13px}
+#steps button[aria-pressed=true]{background:var(--b);border-color:var(--b);color:#082426}
+#stamp{font-size:.91rem;color:var(--b)}
+.metrics{margin-bottom:8px}
+@media(max-width:600px){h1{font-size:1.5rem;margin:18px 0 8px}.metrics{margin-top:14px}.metrics div{padding:8px 10px}.tools{margin:12px 0}#steps button{padding:6px 9px}}
+</style>
+<main>
+<header><b>ARDA</b><span>Տեղական խաղ · 22 դեկտեմբերի 2026</span></header>
+<h1>Առաջին կադրը շրջումից հետո</h1>
+<p>Ընտրիր թիմն ու զենքը։ Համեմատիր՝ ինչպես է խաղը պահում նշանոցը, շարժում պահունակը կամ ընդհատում լիցքավորումը՝ ատրճանակին անցնելիս։</p>
+<div class="metrics">
+<div>Զենքի գծագրման մեդիանը¹<b><span>34,6</span> → 0,5 մվ</b></div>
+<div>Չափազանց մեծ միջանկյալ պատկերներ<b><span>18</span> → 0</b></div>
+<div>Միևնույն չափի կրկնակի վերագրումներ<b><span>12</span> → 0</b></div>
+</div>
+<div class="tools">
+<nav id="guns" aria-label="Փորձ"><button>M4A4</button><button>M4A4 → Five-SeveN</button><button>AWP · 3×</button></nav>
+<nav id="modes" aria-label="Պայմաններ"><button></button><button></button></nav>
+<nav id="teams" aria-label="Թիմ"><button>Cyan</button><button>Amber</button></nav>
+</div>
+<nav id="steps" aria-label="Կադր"></nav>
+<div id="shots" class="pair" aria-live="polite">
+<figure><figcaption><b>Առաջ · f020eda</b><span></span></figcaption><a><img></a><div class="details"><strong></strong><small></small></div></figure>
+<figure><figcaption><b>Հիմա · fc2404a</b><span></span></figcaption><a><img></a><div class="details"><strong></strong><small></small></div></figure>
+</div>
+<p id="stamp"></p>
+<p id="note"></p>
+<details><summary>Փորձարկման պայմանները</summary>
+<p>¹ Առանձին փորձով չափել ենք վեց զենքի պատկերի պատրաստման և գծագրման ժամանակը երկու թիմում։ Երկու չափի պատկերներն էլ արդեն հիշողության մեջ էին, իսկ ֆոնային մշակիչը՝ ազատ։ Նշված է 12 չափման մեդիանը։ Ամբողջ տեսարանի գծագրումը կարող է ավելի երկար տևել։</p>
+<p>Մյուս երկու ցուցանիշները 3× նշանոցով էկրանի 24 շրջումներից են։ Խաղը հիմա փոքրացնում է պատկերի մի կողմը, հետո մեծացնում մյուսը։ Վերջնական պատկերները համընկել են։ Փորձերն անցկացրել ենք համակարգչի Chrome-ում։</p>
+</details>
+<footer><a href="README.md">Ստուգումների արդյունքներ</a><a href="../pivot/index.html">Կրկնակի շրջումներ</a><a href="../coldframe/index.html">Բոլոր 17 հրազենները</a></footer>
+</main>
+<script>
+const data=[[[["Սկիզբ", ["reload-start/turn-cyan-0.webp", "M4A4", "0,2 մվ", "830 × 1376"], ["reload-end/turn-cyan-0.webp", "M4A4", "0,1 մվ", "830 × 1376"]], ["1", ["reload-start/turn-cyan-1.webp", "M4A4", "59,1 մվ", "12% · 1323 × 550"], ["reload-end/turn-cyan-1.webp", "M4A4", "0,1 մվ", "12% · 1323 × 550"]], ["2", ["reload-start/turn-cyan-2.webp", "M4A4", "< 0,1 մվ", "29% · 830 × 1376"], ["reload-end/turn-cyan-2.webp", "M4A4", "< 0,1 մվ", "37% · 830 × 1376"]], ["3", ["reload-start/turn-cyan-3.webp", "M4A4", "0,1 մվ", "50% · 1323 × 550"], ["reload-end/turn-cyan-3.webp", "M4A4", "0,1 մվ", "53% · 1323 × 550"]], ["4", ["reload-start/turn-cyan-4.webp", "M4A4", "< 0,1 մվ", "70% · 830 × 1376"], ["reload-end/turn-cyan-4.webp", "M4A4", "0,1 մվ", "74% · 830 × 1376"]], ["Կրակոց", ["reload-start/turn-cyan-5.webp", "M4A4", "< 0,1 մվ", "830 × 1376"], ["reload-end/turn-cyan-5.webp", "M4A4", "< 0,1 մվ", "830 × 1376"]]], [["Սկիզբ", ["reload-start/turn-amber-0.webp", "M4A4", "< 0,1 մվ", "1323 × 550"], ["reload-end/turn-amber-0.webp", "M4A4", "< 0,1 մվ", "1323 × 550"]], ["1", ["reload-start/turn-amber-1.webp", "M4A4", "57,5 մվ", "12% · 830 × 1376"], ["reload-end/turn-amber-1.webp", "M4A4", "0,3 մվ", "17% · 830 × 1376"]], ["2", ["reload-start/turn-amber-2.webp", "M4A4", "0,1 մվ", "33% · 1323 × 550"], ["reload-end/turn-amber-2.webp", "M4A4", "0,1 մվ", "38% · 1323 × 550"]], ["3", ["reload-start/turn-amber-3.webp", "M4A4", "< 0,1 մվ", "49% · 830 × 1376"], ["reload-end/turn-amber-3.webp", "M4A4", "0,2 մվ", "62% · 830 × 1376"]], ["4", ["reload-start/turn-amber-4.webp", "M4A4", "0,2 մվ", "70% · 1323 × 550"], ["reload-end/turn-amber-4.webp", "M4A4", "0,1 մվ", "76% · 1323 × 550"]], ["Կրակոց", ["reload-start/turn-amber-5.webp", "M4A4", "0,1 մվ", "1323 × 550"], ["reload-end/turn-amber-5.webp", "M4A4", "0,1 մվ", "1323 × 550"]]], [["Սկիզբ", ["reload-start/steady-cyan-0.webp", "M4A4", "0,1 մվ", "830 × 1376"], ["reload-end/steady-cyan-0.webp", "M4A4", "0,1 մվ", "830 × 1376"]], ["1", ["reload-start/steady-cyan-1.webp", "M4A4", "< 0,1 մվ", "10% · 824 × 1376"], ["reload-end/steady-cyan-1.webp", "M4A4", "0,1 մվ", "14% · 824 × 1376"]], ["2", ["reload-start/steady-cyan-2.webp", "M4A4", "0,1 մվ", "32% · 830 × 1376"], ["reload-end/steady-cyan-2.webp", "M4A4", "0,2 մվ", "35% · 830 × 1376"]], ["3", ["reload-start/steady-cyan-3.webp", "M4A4", "< 0,1 մվ", "52% · 824 × 1376"], ["reload-end/steady-cyan-3.webp", "M4A4", "0,1 մվ", "52% · 824 × 1376"]], ["4", ["reload-start/steady-cyan-4.webp", "M4A4", "< 0,1 մվ", "69% · 830 × 1376"], ["reload-end/steady-cyan-4.webp", "M4A4", "0,1 մվ", "69% · 830 × 1376"]], ["Կրակոց", ["reload-start/steady-cyan-5.webp", "M4A4", "0,2 մվ", "830 × 1376"], ["reload-end/steady-cyan-5.webp", "M4A4", "< 0,1 մվ", "830 × 1376"]]], [["Սկիզբ", ["reload-start/steady-amber-0.webp", "M4A4", "< 0,1 մվ", "1323 × 550"], ["reload-end/steady-amber-0.webp", "M4A4", "0,1 մվ", "1323 × 550"]], ["1", ["reload-start/steady-amber-1.webp", "M4A4", "0,1 մվ", "12% · 1317 × 550"], ["reload-end/steady-amber-1.webp", "M4A4", "0,2 մվ", "14% · 1317 × 550"]], ["2", ["reload-start/steady-amber-2.webp", "M4A4", "< 0,1 մվ", "29% · 1323 × 550"], ["reload-end/steady-amber-2.webp", "M4A4", "0,1 մվ", "35% · 1323 × 550"]], ["3", ["reload-start/steady-amber-3.webp", "M4A4", "0,1 մվ", "49% · 1317 × 550"], ["reload-end/steady-amber-3.webp", "M4A4", "< 0,1 մվ", "54% · 1317 × 550"]], ["4", ["reload-start/steady-amber-4.webp", "M4A4", "0,1 մվ", "70% · 1323 × 550"], ["reload-end/steady-amber-4.webp", "M4A4", "0,1 մվ", "76% · 1323 × 550"]], ["Կրակոց", ["reload-start/steady-amber-5.webp", "M4A4", "< 0,1 մվ", "1323 × 550"], ["reload-end/steady-amber-5.webp", "M4A4", "< 0,1 մվ", "1323 × 550"]]]], [[["Լիցքավորում", ["interrupt-start/turn-cyan-before.webp", "M4A4", "11 / 24", "830 × 1376"], ["interrupt-end/turn-cyan-before.webp", "M4A4", "11 / 24", "830 × 1376"]], ["Շրջում", ["interrupt-start/turn-cyan-turned.webp", "M4A4", "11 / 24", "1323 × 550"], ["interrupt-end/turn-cyan-turned.webp", "M4A4", "11 / 24", "1323 × 550"]], ["Ատրճանակ", ["interrupt-start/turn-cyan-pistol.webp", "Five-SeveN", "10 / 20", "1323 × 550"], ["interrupt-end/turn-cyan-pistol.webp", "Five-SeveN", "10 / 20", "1323 × 550"]], ["Վերադարձ", ["interrupt-start/turn-cyan-back.webp", "M4A4", "11 / 24", "1323 × 550"], ["interrupt-end/turn-cyan-back.webp", "M4A4", "11 / 24", "1323 × 550"]], ["Նոր փորձ", ["interrupt-start/turn-cyan-fresh.webp", "M4A4", "10 / 24", "1323 × 550"], ["interrupt-end/turn-cyan-fresh.webp", "M4A4", "10 / 24", "1323 × 550"]], ["Հետ շրջում", ["interrupt-start/turn-cyan-restored.webp", "M4A4", "10 / 24", "830 × 1376"], ["interrupt-end/turn-cyan-restored.webp", "M4A4", "10 / 24", "830 × 1376"]], ["Կրակոց", ["interrupt-start/turn-cyan-fired.webp", "M4A4", "11 / 22", "830 × 1376"], ["interrupt-end/turn-cyan-fired.webp", "M4A4", "11 / 22", "830 × 1376"]]], [["Լիցքավորում", ["interrupt-start/turn-amber-before.webp", "M4A4", "11 / 24", "1323 × 550"], ["interrupt-end/turn-amber-before.webp", "M4A4", "11 / 24", "1323 × 550"]], ["Շրջում", ["interrupt-start/turn-amber-turned.webp", "M4A4", "11 / 24", "830 × 1376"], ["interrupt-end/turn-amber-turned.webp", "M4A4", "11 / 24", "830 × 1376"]], ["Ատրճանակ", ["interrupt-start/turn-amber-pistol.webp", "Five-SeveN", "10 / 20", "830 × 1376"], ["interrupt-end/turn-amber-pistol.webp", "Five-SeveN", "10 / 20", "830 × 1376"]], ["Վերադարձ", ["interrupt-start/turn-amber-back.webp", "M4A4", "11 / 24", "830 × 1376"], ["interrupt-end/turn-amber-back.webp", "M4A4", "11 / 24", "830 × 1376"]], ["Նոր փորձ", ["interrupt-start/turn-amber-fresh.webp", "M4A4", "10 / 24", "830 × 1376"], ["interrupt-end/turn-amber-fresh.webp", "M4A4", "10 / 24", "830 × 1376"]], ["Հետ շրջում", ["interrupt-start/turn-amber-restored.webp", "M4A4", "10 / 24", "1323 × 550"], ["interrupt-end/turn-amber-restored.webp", "M4A4", "10 / 24", "1323 × 550"]], ["Կրակոց", ["interrupt-start/turn-amber-fired.webp", "M4A4", "11 / 22", "1323 × 550"], ["interrupt-end/turn-amber-fired.webp", "M4A4", "11 / 22", "1323 × 550"]]], [["Լիցքավորում", ["interrupt-start/fixed-cyan-before.webp", "M4A4", "11 / 24", "830 × 1376"], ["interrupt-end/fixed-cyan-before.webp", "M4A4", "11 / 24", "830 × 1376"]], ["Ատրճանակ", ["interrupt-start/fixed-cyan-pistol.webp", "Five-SeveN", "10 / 20", "830 × 1376"], ["interrupt-end/fixed-cyan-pistol.webp", "Five-SeveN", "10 / 20", "830 × 1376"]], ["Վերադարձ", ["interrupt-start/fixed-cyan-back.webp", "M4A4", "11 / 24", "830 × 1376"], ["interrupt-end/fixed-cyan-back.webp", "M4A4", "11 / 24", "830 × 1376"]], ["Նոր փորձ", ["interrupt-start/fixed-cyan-fresh.webp", "M4A4", "10 / 24", "830 × 1376"], ["interrupt-end/fixed-cyan-fresh.webp", "M4A4", "10 / 24", "830 × 1376"]], ["Կրակոց", ["interrupt-start/fixed-cyan-fired.webp", "M4A4", "11 / 22", "830 × 1376"], ["interrupt-end/fixed-cyan-fired.webp", "M4A4", "11 / 22", "830 × 1376"]]], [["Լիցքավորում", ["interrupt-start/fixed-amber-before.webp", "M4A4", "11 / 24", "1323 × 550"], ["interrupt-end/fixed-amber-before.webp", "M4A4", "11 / 24", "1323 × 550"]], ["Ատրճանակ", ["interrupt-start/fixed-amber-pistol.webp", "Five-SeveN", "10 / 20", "1323 × 550"], ["interrupt-end/fixed-amber-pistol.webp", "Five-SeveN", "10 / 20", "1323 × 550"]], ["Վերադարձ", ["interrupt-start/fixed-amber-back.webp", "M4A4", "11 / 24", "1323 × 550"], ["interrupt-end/fixed-amber-back.webp", "M4A4", "11 / 24", "1323 × 550"]], ["Նոր փորձ", ["interrupt-start/fixed-amber-fresh.webp", "M4A4", "10 / 24", "1323 × 550"], ["interrupt-end/fixed-amber-fresh.webp", "M4A4", "10 / 24", "1323 × 550"]], ["Կրակոց", ["interrupt-start/fixed-amber-fired.webp", "M4A4", "11 / 22", "1323 × 550"], ["interrupt-end/fixed-amber-fired.webp", "M4A4", "11 / 22", "1323 × 550"]]]], [[["Ուղղահայաց", ["scene-start/webgl-cyan-tall-first.webp", "AWP · 3×", "5 / 10", "830 × 1296"], ["scene-end/webgl-cyan-tall-first.webp", "AWP · 3×", "5 / 10", "830 × 1296"]], ["Կայուն · 1", ["scene-start/webgl-cyan-tall-steady.webp", "AWP · 3×", "5 / 10", "830 × 1296"], ["scene-end/webgl-cyan-tall-steady.webp", "AWP · 3×", "5 / 10", "830 × 1296"]], ["Հորիզոնական", ["scene-start/webgl-cyan-wide-first.webp", "AWP · 3×", "5 / 10", "1249 × 550"], ["scene-end/webgl-cyan-wide-first.webp", "AWP · 3×", "5 / 10", "1249 × 550"]], ["Կայուն · 2", ["scene-start/webgl-cyan-wide-steady.webp", "AWP · 3×", "5 / 10", "1249 × 550"], ["scene-end/webgl-cyan-wide-steady.webp", "AWP · 3×", "5 / 10", "1249 × 550"]]], [["Ուղղահայաց", ["scene-start/webgl-amber-tall-first.webp", "AWP · 3×", "5 / 10", "830 × 1296"], ["scene-end/webgl-amber-tall-first.webp", "AWP · 3×", "5 / 10", "830 × 1296"]], ["Կայուն · 1", ["scene-start/webgl-amber-tall-steady.webp", "AWP · 3×", "5 / 10", "830 × 1296"], ["scene-end/webgl-amber-tall-steady.webp", "AWP · 3×", "5 / 10", "830 × 1296"]], ["Հորիզոնական", ["scene-start/webgl-amber-wide-first.webp", "AWP · 3×", "5 / 10", "1249 × 550"], ["scene-end/webgl-amber-wide-first.webp", "AWP · 3×", "5 / 10", "1249 × 550"]], ["Կայուն · 2", ["scene-start/webgl-amber-wide-steady.webp", "AWP · 3×", "5 / 10", "1249 × 550"], ["scene-end/webgl-amber-wide-steady.webp", "AWP · 3×", "5 / 10", "1249 × 550"]]], [["Ուղղահայաց", ["scene-start/software-cyan-tall-first.webp", "AWP · 3×", "5 / 10", "830 × 1296"], ["scene-end/software-cyan-tall-first.webp", "AWP · 3×", "5 / 10", "830 × 1296"]], ["Կայուն · 1", ["scene-start/software-cyan-tall-steady.webp", "AWP · 3×", "5 / 10", "830 × 1296"], ["scene-end/software-cyan-tall-steady.webp", "AWP · 3×", "5 / 10", "830 × 1296"]], ["Հորիզոնական", ["scene-start/software-cyan-wide-first.webp", "AWP · 3×", "5 / 10", "1249 × 550"], ["scene-end/software-cyan-wide-first.webp", "AWP · 3×", "5 / 10", "1249 × 550"]], ["Կայուն · 2", ["scene-start/software-cyan-wide-steady.webp", "AWP · 3×", "5 / 10", "1249 × 550"], ["scene-end/software-cyan-wide-steady.webp", "AWP · 3×", "5 / 10", "1249 × 550"]]], [["Ուղղահայաց", ["scene-start/software-amber-tall-first.webp", "AWP · 3×", "5 / 10", "830 × 1296"], ["scene-end/software-amber-tall-first.webp", "AWP · 3×", "5 / 10", "830 × 1296"]], ["Կայուն · 1", ["scene-start/software-amber-tall-steady.webp", "AWP · 3×", "5 / 10", "830 × 1296"], ["scene-end/software-amber-tall-steady.webp", "AWP · 3×", "5 / 10", "830 × 1296"]], ["Հորիզոնական", ["scene-start/software-amber-wide-first.webp", "AWP · 3×", "5 / 10", "1249 × 550"], ["scene-end/software-amber-wide-first.webp", "AWP · 3×", "5 / 10", "1249 × 550"]], ["Կայուն · 2", ["scene-start/software-amber-wide-steady.webp", "AWP · 3×", "5 / 10", "1249 × 550"], ["scene-end/software-amber-wide-steady.webp", "AWP · 3×", "5 / 10", "1249 × 550"]]]]];
+let team=0,gun=0,mode=0,step=1;
+const el=id=>document.getElementById(id);
+function pressed(id,index){
+ Array.from(el(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+}
+function show(){
+ pressed('guns',gun);pressed('teams',team);pressed('steps',step);pressed('modes',mode);
+ const [title,...shots]=data[gun][mode*2+team][step];
+ document.querySelectorAll('figure').forEach((figure,i)=>{
+  const [path,name,stat,label]=shots[i];
+  const img=figure.querySelector('img');
+  figure.querySelector('span').textContent=name;
+  figure.querySelector('strong').textContent=stat;
+  figure.querySelector('small').textContent=label;
+  img.alt=(i?'Հիմա':'Առաջ')+' · '+name+' · '+title+' · '+(team?'Amber':'Cyan');
+  img.src=path;
+  figure.querySelector('a').href=path;
+ });
+ el('stamp').textContent=[
+ 'Երկու կրակոցից հետո՝ 10/24, վերալիցքավորումից հետո՝ 12/22, վերջին կրակոցից հետո՝ 11/22։',
+ 'Ատրճանակին անցնելն ընդհատեց լիցքավորումը։ Հրացանին վերադառնալիս պահունակում մնացել էր 11 փամփուշտ։',
+ '3× նշանոցը մնաց կենտրոնում։ Բոլոր 16 զույգ պատկերները համընկան։'
+ ][gun];
+ el('note').textContent=[
+ 'Միլիվայրկյանները վերաբերում են միայն զենքի պատկերին։ Տոկոսը ցույց է տալիս վերալիցքավորման ընթացքը։',
+ 'Ցուցադրված են պահունակի և պահուստի փամփուշտները։ Երկու խաղացողների տվյալները բոլոր փուլերում համընկան։',
+ 'Չափերը խաղային դաշտի պիքսելներով են։ Հղումով կարող ես բացել յուրաքանչյուր կադրն առանձին։'
+ ][gun];
+}
+function select(i,m){
+ gun=i;mode=m;step=gun===2?2:1;
+ const names=gun===2?['WebGL','Ծրագրային']:['Շրջում','Առանց շրջելու'];
+ names.forEach((text,k)=>el('modes').children[k].textContent=text);
+ el('steps').replaceChildren(...data[gun][2*mode+team].map(([title],j)=>{
+  const b=document.createElement('button');b.textContent=title;b.onclick=()=>{step=j;show()};return b;
+ }));
+ show();
+}
+Array.from(el('teams').children).forEach((b,i)=>b.onclick=()=>{team=i;show()});
+Array.from(el('modes').children).forEach((b,i)=>b.onclick=()=>select(gun,i));
+Array.from(el('guns').children).forEach((b,i)=>b.onclick=()=>select(i,0));
+select(0,0);
+</script>
+</html>

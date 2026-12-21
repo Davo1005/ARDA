@@ -262,13 +262,20 @@ def effect_views():
 
 
 def release(port, *, predecessor='551e2f973db1e499022ab6807a1cd25fa2410e3f', models=('ak-47','m4a4'),
-            controls=('client.js','movement-stance.js','yard.css'), expected_pins=62):
+            controls=('client.js','movement-stance.js','yard.css'), expected_pins=62, renderer_update=False):
     player,server=read('player'),read('internal-server')
     release=read('release')
     assert release['previousCommit']==predecessor
     assert player['commit']==server['commit']==REV
     assert player['serverSha256']==server['serverSha256']
-    assert release['worlds']==player['worlds']==server['worlds']==previous('release')['worlds']
+    assert release['worlds']==player['worlds']==server['worlds']
+    earlier=previous('release')['worlds']
+    if renderer_update:
+        # depot-renderer.js contributes to the revision of every map.
+        assert 'depot-renderer.js' in controls and earlier.keys()==release['worlds'].keys()
+        assert len(set(earlier.values())|set(release['worlds'].values()))==48
+    else:
+        assert release['worlds']==earlier
     assert len(player['worlds'])==24 and player['files']==3153 and player['compressedPairs']==946
     assert player['servedAssets']==1253 and server['servedAssets']==1248
     assert server['files']==3141 and server['internalOnly'] and server['installationUnchanged']

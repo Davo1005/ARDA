@@ -233,7 +233,7 @@ def room(browser,url,out,receipt,rotate):
     return rows
 
 
-def verify(data,folder):
+def verify(data,folder,*,warm_resident=False):
     """Verify both wire streams, observed paints and the first-frame WebPs offline."""
     if not __debug__:
         raise RuntimeError('Enable assertions for verification')
@@ -292,12 +292,24 @@ def verify(data,folder):
             assert actual==expected==hashes.setdefault((team,scale),expected)
         extra=len(row['hashes'])-len({initial,other})
         if not rotate:
-            assert not extra and not row['jobs']
+            assert not extra
+            if warm_resident:
+                assert all(job[0]=='reload' for job in row['jobs'])
+            else:
+                assert not row['jobs']
+        if warm_resident:
+            # One matching, already resident hand per player. Its layers
+            # must be requested during this reload, before the first resize.
+            warm,=[job for job in row['jobs'] if job[0]=='reload']
+            assert warm[2]+initial==1232 and warm[3]==initial
+            assert samples[0][0]==warm[4]+1<sizes[1][0]
         rebuilt+=extra
         for kind,slot,scale,atPost,start,result,end,atFinish in row['jobs']:
             assert kind in ('equip','reload') and result in ('reply','cancel')
             assert 1<=start<=end<=row['frames']
-            assert scale==atPost==visible(start+int(kind=='reload'))[3]
+            assert atPost==visible(start+int(kind=='reload'))[3]
+            if not (kind=='reload' and warm_resident):
+                assert scale==atPost
             assert visible(end)[3]==atFinish
             if result=='cancel':
                 assert kind=='equip' and atFinish!=scale
@@ -305,7 +317,7 @@ def verify(data,folder):
             if kind=='reload':
                 assert slot==19 and result=='reply'
                 reloads+=1
-            if result=='reply' and atFinish!=scale:
+            if result=='reply' and atFinish!=scale and not (kind=='reload' and warm_resident):
                 late+=1
         assert len(row['images'])==6
         for j in range(6):
@@ -345,9 +357,11 @@ if __name__=='__main__':
     parser=ArgumentParser(description=__doc__)
     for arg in ('game','receipt','out'):
         parser.add_argument(arg,type=Path)
+    parser.add_argument('--warm-resident',action='store_true',
+                        help='Require the other cached size to start preparation on the first reload frame')
     args=parser.parse_args()
     if not __debug__ or args.out.resolve().is_relative_to(args.game.resolve()):
         parser.error('Enable assertions and use an unused output directory.')
     report=run(args.game.resolve(),json.loads(args.receipt.read_bytes()),args.out.resolve())
-    print(verify(report,args.out))
+    print(verify(report,args.out,warm_resident=args.warm_resident))
     (args.out/'summary.json').write_bytes((json.dumps(report,separators=(',',':'))+'\n').encode())
