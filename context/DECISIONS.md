@@ -190,6 +190,12 @@ The porters’ key sits on both the upper radio face and the lower chest. Keep b
 
 Keep the bolt holes cut through the split rail plate. Coplanar rings flickered in the crouched van view. [The four panel headers](../game/verification/arda-worlds/splice/index.html#2) show the footpath under the fracture and a projected line over it. Keep the real rescue cradle visible below the stranded car. [Cyan 8 and Amber 1](../game/verification/arda-worlds/splice/step.html#sight) can hit each other on ticks 4–45 with either assignment. A few pixels of an opponent can appear earlier. Preserve both cabinet edges. Use the retained-start check when both builds already shelter the lead seats.
 
+### Potsherd · the gardeners’ labels
+
+The AI marked the pollinating moth as a pest. Leave the existing blue dots, pollen trail and middle lamp legible. [Clay tags](../game/verification/arda-worlds/potsherd/README.md) give the three discarded reed pots a common seed stamp on both faces. They remain a false lead. In the Reeds story only, put Expand below the tags. The [comparison](../game/verification/arda-worlds/potsherd/layout/README.md) explains why moving the button for ordinary visits too would hide it on desktop.
+
+Keep the [Kiln Arcade screen](../game/verification/arda-worlds/potsherd/kiln/README.md) in place. The shallow return delays C7’s first reply against A6 by 261 mm. Leave [Water tug touch changes](../game/verification/arda-worlds/potsherd/walk/README.md) in private copies pending interruption and device tests.
+
 ### Waxmark · the water carriers
 
 [Press the wax](../game/verification/arda-worlds/waxmark/README.md) inside the original copper rectangles. Keep the golden drops, pale loop on the middle flask, lid gaps and the checked seal at the far bank intact. The AI gripper, routes and water puzzle remain unchanged. Prefer the expanded 2× view for small screens.

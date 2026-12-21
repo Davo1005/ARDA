@@ -40,6 +40,21 @@ function mount(m,paint){
   }
 }
 
+// The growers pressed a seed into the pale slip on each fired tag.
+// The uneven ends and cord holes sit below the brass lip of the pot.
+function clayTag(p,x){
+  const stamp=(material,depth,outline)=>p.patch(material,
+    outline.map(([u,v])=>[x+u*.001,.625+v*.001,depth]));
+  stamp(ink,.429,[[-28,-6],[-23,-10],[22,-10],[27,-5],[27,5],[21,10],[-24,10],[-28,6]]);
+  stamp(brass,.430,[[-26,-5],[-21,-8],[20,-8],[25,-4],[25,4],[20,9],[-22,9],[-26,5]]);
+  stamp("rlWarm",.431,[[-24,-4],[-21,-7],[19,-7],[23,-4],[23,3],[19,7],[-21,7],[-24,4]]);
+  for(const side of [-1,1]){
+    p.rect(clay,x+.017*side,.625,.432,.009,.011);
+    p.rect(ink,x+.017*side,.625,.433,.005,.006);
+  }
+  stamp(ink,.435,[[-5,-5],[-5,0],[-2,4],[5,5],[4,0],[1,-4]]);
+}
+
 function nursery(p){
   // Copper hand crank, a small spare coil and the protected line to the middle lamp.
   const x=-.281,y=.757;
@@ -87,6 +102,7 @@ function nursery(p){
     p.patch(clay,[[u-.034,.606,.428],[u+.034,.606,.428],[u+.046,.642,.428],[u-.046,.642,.428]]);
     p.rect(brass,u,.644,.431,.099,.013);
     p.rect(cream,u,.625,.433,.018,.014);
+    clayTag(p,u);
   }
 }
 

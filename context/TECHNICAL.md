@@ -27,9 +27,15 @@ Windows supplies SQLite. On Linux, install the system SQLite 3 library and run t
 
 To inspect a saved residential variant in an isolated game copy, run `python tools/run_local.py --city-draft tokyo --port 5082 --data-dir .local-check/preview-profile` in a Git checkout. The launcher verifies the draft files and prints the preview URL. Normal play includes the ten selected houses.
 
+### Potsherd checks
+
+The current local package is `.local-check/potsherd-final-live`. On a fresh checkout use [the startup guide](START-HERE.md) and `python -B game/qa/potsherd_smoke.py --url http://127.0.0.1:5081`. The [release](../game/verification/arda-worlds/potsherd/release.json) follows fitted Waxmark at `60d3b60c`. Only Reedline Conservatory changed revision, to `0654c4a38414`. The [reed bed](../game/work/full-game/PrismYard.Server/wwwroot/assets/worlds/reedline-conservatory/power.js) gained 48 faces and 180 triangles. Only `08-crew-now.webp` changed in the atlas.
+
+The [match tests](../game/verification/arda-worlds/potsherd/checks/README.md) used `.local-check/potsherd-live`. The [final package](../game/verification/arda-worlds/potsherd/final.json) has the identical assembly, world revisions and uncompressed assets apart from `client.js`. The new `data-upper-detail` condition requires Reedline, the active story and its crew stop. Compare the [layout traces](../game/verification/arda-worlds/potsherd/layout/README.md) before changing the normal Visit outpost frame. Use the final package as the next baseline. Both player ports passed the corrected tour and verified 1,145 HTTP assets apiece. The three paired median frame deltas were 0.000 ms on this machine.
+
 ### Waxmark desktop follow-up
 
-The current package is `.local-check/waxmark-fit-live`. [The desktop check](../game/verification/arda-worlds/waxmark/fit/README.md) covers the final `yard.css` change after the artwork below. Use `python -B game/qa/waxmark_frame.py verify` for the five layouts. The same smoke command checks the final stylesheet as well as the three art assets. The game and map revisions remain unchanged by the style fix.
+The Waxmark package was `.local-check/waxmark-fit-live`. [The desktop check](../game/verification/arda-worlds/waxmark/fit/README.md) covers the final `yard.css` change after the artwork below. Use `python -B game/qa/waxmark_frame.py verify` for the five layouts. The same smoke command checks the final stylesheet as well as the three art assets. The game and map revisions remain unchanged by the style fix.
 
 ### Waxmark checks
 

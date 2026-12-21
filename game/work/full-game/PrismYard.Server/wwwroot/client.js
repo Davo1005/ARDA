@@ -490,7 +490,7 @@ async function openInspection(opener,{world:destinationWorld,previousVisit=null,
         else delete badge.dataset.stage;
       }
       const dial=progress?.departure?.destination;
-      inspectionView.toggleAttribute("data-upper-detail",!!(dial?.moonwake || dial?.bellows || dial?.haulback));
+      inspectionView.toggleAttribute("data-upper-detail",!!(dial?.moonwake || dial?.bellows || dial?.haulback || (world==="reedline-conservatory" && followingStory && crew && dial?.name===crew.name)));
       const seedChoices=dial?.survey && ["water","packets","harvest"].includes(dial.survey);
       const options=storyOptions(currentStory(progress),progress);
       storyButtons[0].parentElement.toggleAttribute("data-compact",!!dial?.skiff || !!dial?.glaze ||
