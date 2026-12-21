@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARDA · M4A4 · AK-47</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0e1519;color:#f3efe5;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1512px;margin:auto;padding:clamp(12px,3vw,42px)}
+header,footer,nav,.title,figcaption{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header{padding-bottom:16px;border-bottom:1px solid #314149;color:#c8d3d4;font-size:14px}
+header strong{letter-spacing:.24em;color:#fac987;font-size:22px}
+a{color:#9bddd7;text-underline-offset:4px}
+h1{line-height:1.2;margin:0;font-size:clamp(22px,2.4vw,35px)}
+.title{margin:22px 0}
+button{border:1px solid #3d505d;cursor:pointer;padding:9px 14px;
+  font:inherit;font-size:14px;color:#dfe8e9;background:#1a262e;border-radius:7px}
+button:hover{border-color:#92d4d2}
+button:focus-visible,a:focus-visible{outline:3px solid #ffce88;outline-offset:2px}
+button[aria-pressed=true]{background:#96ded0;color:#102521;border-color:#96ded0;font-weight:bold}
+nav{gap:6px;justify-content:start}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 8px}
+figure{margin:0;min-width:0}
+figcaption{color:#d9e6ea;margin-bottom:6px}
+figcaption b{font-size:18px;color:#98dace}figure:first-child b{color:#ffce88}
+img{width:100%;display:block;height:auto;border-radius:7px;background:#0b0f12}
+p{color:#ccdadc;font-size:15px;margin:8px 0;max-width:85ch}
+details{padding:14px 0;border-top:1px solid #2b3d47;margin-top:22px}
+summary{font-weight:600;cursor:pointer;color:#fac987}
+table{width:100%;max-width:680px;text-align:left;border-collapse:collapse;margin:12px 0}
+th,td{padding:7px 12px 7px 0;border-bottom:1px solid #2b3d47}
+footer{margin-top:8px;padding:16px 0;border-top:1px solid #2b3d47;font-size:14px}
+@media(max-width:840px){
+ .pair{grid-template-columns:1fr;gap:9px}
+ header,.title{gap:6px;margin-top:4px}
+ button{padding:7px 10px;font-size:13px}
+ p,table{font-size:14px}
+}
+</style>
+
+<main>
+<header><strong>ARDA</strong><span>Breakwater · 1×1</span><a href="../breech/index.html">17 հրազենները</a></header>
+<div class="title"><h1>Սենյակ վերադառնալուց հետո</h1><span>Մուտքային հաղորդագրությունների ուշացում՝ 160 մվ</span></div>
+<nav id="guns" aria-label="Ընտրել զենքն ու թիմը"></nav>
+<nav id="stages" style="margin-top:9px" aria-label="Ընտրել գործողությունը"></nav>
+<div class="pair">
+<figure><figcaption>Առաջ<b>51bc0ed</b></figcaption><a><img alt=""></a></figure>
+<figure><figcaption>Հիմա<b>6dead67</b></figcaption><a><img alt=""></a></figure>
+</div>
+<p aria-live="polite" id="explain"></p>
+<details open>
+<summary>Առաջին ցուցադրման ժամանակը</summary>
+<table>
+<thead><tr><th>21 զենք, առանց նախապատրաստման</th><th>Առաջ</th><th>Հիմա</th></tr></thead>
+<tbody>
+<tr><td>1280 × 720</td><td>35,35 մվ</td><td>25,25 մվ</td></tr>
+<tr><td>640 × 360</td><td>22,60 մվ</td><td>15,85 մվ</td></tr>
+</tbody>
+</table>
+<p>Աղյուսակում Chrome-ի առանձին փորձի միջնարժեքներն են։ Չափվել է զենքի պատկերը պատրաստելու և կտավին փոխանցելու ժամանակը։ Վերևի կադրերում երևում է նույն դիրքերի ստուգումը ցանցային խաղում։</p>
+<p>Սպասասրահում M4A4-ի, AK-47-ի, AWP-ի, Five-SeveN-ի ու Chroma Crescent-ի պատկերների պատրաստումը տևեց 218–349 մվ։ Դրանից հետո դրանց առաջին ցուցադրման միջնարժեքը 0,1 մվ էր։ Ընթացող խաղին միանգամից միանալիս ձեռքի զենքի պատկերը կարող է դեռ պատրաստ չլինել։</p>
+</details>
+<footer><a href="after/paired.webp">Կրակոց և շարժում</a><a href="after/aim.webp">AWP · 3× նշանոց</a><a href="README.md">Ստուգումների տվյալները</a></footer>
+</main>
+<script>
+const guns=[['cyan-19','M4A4 · կապույտ'],['amber-19','M4A4 · դեղին'],['cyan-33','AK-47 · կապույտ'],['amber-33','AK-47 · դեղին']];
+const stages=[
+  ['immediate-reload','Անմիջապես լիցքավորել','Սենյակ վերադառնալուց անմիջապես հետո խաղացողը սեղմեց R։ Երկու խաղացողն էլ պահունակում տեսան 11 փամփուշտ։'],
+  ['immediate-lateBlade','Անցնել դանակին','Լիցքավորումն ընդհատվեց։ Նույնիսկ ուշացած պատասխանը ստանալուց հետո ձեռքում մնաց դանակը։'],
+  ['delayed-reload','Լիցքավորել մեկ վայրկյան անց','Այս փորձում լիցքավորման պատկերները հասցրին պատրաստվել ֆոնային ռեժիմում։'],
+  ['immediate-loaded','Ավարտել լիցքավորումը','Հրազենին վերադառնալուց ու նորից լիցքավորելուց հետո երկու խաղացողն էլ տեսան 12 փամփուշտ։ Լիցքավորման ավարտի ազդանշանը հնչեց մեկ անգամ։']
+];
+const selected=[0,0];
+function refresh(){
+  const [key,name]=guns[selected[0]], [suffix,action,note]=stages[selected[1]];
+  document.querySelectorAll('nav').forEach((node,n)=>Array.from(node.children).forEach((button,i)=>
+    button.setAttribute('aria-pressed',String(selected[n]===i))));
+  document.querySelectorAll('figure img').forEach((img,i)=>{
+    const file=(i?'after':'before')+'/'+key+'-'+suffix+'.webp';
+    img.alt=[i?'Հիմա':'Առաջ',name,action].join(' · ');
+    img.parentNode.href=img.src=file;
+  });
+  document.querySelector('#explain').textContent=note;
+}
+[guns,stages].forEach((options,n)=>options.forEach(([,title],i)=>{
+  const button=document.createElement('button');
+  button.textContent=title;
+  button.onclick=()=>{selected[n]=i;refresh()};
+  document.querySelectorAll('nav')[n].append(button);
+}));
+refresh();
+</script>
