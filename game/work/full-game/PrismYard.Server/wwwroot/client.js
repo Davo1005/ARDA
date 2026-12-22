@@ -1996,9 +1996,10 @@ function resumeControls() {
 function updateControlHint() {
   const label=element("control-hint");
   if(awaitingState){
-    if(label.hasAttribute("data-controls"))return;
-    label.dataset.controls=label.textContent;
+    if(label.firstElementChild?.hasAttribute("data-delayed"))return;
+    label.dataset.controls??=label.textContent;
     const warning=document.createElement("span");
+    warning.dataset.delayed="";
     warning.textContent="Connection delayed. Press controls again when updates resume.";
     label.replaceChildren(warning);
     return;
@@ -2023,7 +2024,17 @@ function updateControlHint() {
   if(pad && document.pointerLockElement!==canvas){
     hint="Drag the pad to move · Push to the rim to sprint · Swipe the view to turn · Hold Fire for Auto · Tap Crouch again to stand. "+hint;
   }
-  element("control-hint").textContent=hint;
+  if(snapshot?.phase!=="playing"){
+    label.textContent=hint;
+    return;
+  }
+  // Reserve the longer automatic-fire hint for every weapon, including
+  // while the connection warning temporarily replaces the visible text.
+  label.dataset.controls=automatic?hint:hint.replace("Click or Space to use","Hold left mouse or Space to fire")
+    .replace("Space to use","Hold Space to fire");
+  const controls=document.createElement("span");
+  controls.textContent=hint;
+  label.replaceChildren(controls);
 }
 function hideFeedback() {
   clearTimeout(feedbackTimer);

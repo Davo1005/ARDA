@@ -100,8 +100,7 @@ kbd:last-of-type{margin-right:4px}
 .player-tag span{color:#c8c7cb}
 .pulse-status{right:16px}
 .match-strip{justify-content:space-between;gap:12px;padding:13px 0;color:#c0bfc9;font-size:11px}
-/* Keep the original hint's wrapping while the connection warning is visible.
-   Moving the action buttons to a different row also resizes the arena. */
+/* Reserve the longest hint across weapon changes and connection warnings. */
 #control-hint[data-controls]{display:grid;align-items:center}
 #control-hint[data-controls]::before{content:attr(data-controls);visibility:hidden;grid-area:1/1}
 #control-hint[data-controls]>span{grid-area:1/1}
@@ -1663,6 +1662,32 @@ dialog dd{margin:0;font-size:14px}
   border-color: #caf6ef;
 }
 
+/* Keep stable space for the magazine when its label changes or the
+   player draws a knife. Resizing the strip also resizes the camera. */
+#knife-status {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  color: #c0bfc9;
+  text-align: center;
+  font-size: 11px;
+}
+#reload-device[hidden] + #knife-status { display: flex; }
+@media (min-width: 900px) and (min-height: 601px) {
+  #round-actions {
+    display: grid;
+    flex: 0 0 clamp(272px, 24vw, 332px);
+    grid-template-columns: 64px minmax(0,1fr) 78px;
+    grid-template-rows: minmax(60px,auto);
+    gap: 4px;
+  }
+  #round-actions button { min-width: 0; padding: 5px 4px; line-height: 1.25; }
+  #round-actions:has(#touch-scope:not([hidden])) {
+    grid-template-columns: 54px 40px minmax(0,1fr) 70px;
+  }
+  #team-beacon::before { display: none; }
+}
+
 /* Magazine feedback follows server snapshots, including interrupted reloads. */
 #reload-device {
   position: relative;
@@ -1711,7 +1736,7 @@ dialog dd{margin:0;font-size:14px}
       border-color: #ffbb91;
       font-weight: bold;
     }
-    & #reload-device { flex: 1; max-width: 360px; }
+    & #reload-device, & #knife-status { flex: 1; min-width: 0; max-width: 360px; }
     & #team-beacon { max-width: 110px; }
     & .hud {
       inset: 6px 7px auto;
