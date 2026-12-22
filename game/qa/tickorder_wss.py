@@ -203,7 +203,7 @@ if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('archive_folder', type=Path)
     parser.add_argument('output', type=Path)
-    parser.add_argument('--checkpoint', choices=('cornerrun', 'seatclock', 'returnrace', 'playagain', 'stillaim'), default='cornerrun')
+    parser.add_argument('--checkpoint', choices=('cornerrun', 'seatclock', 'returnrace', 'playagain', 'stillaim', 'shiftfire'), default='cornerrun')
     args = parser.parse_args()
     if not __debug__ or args.output.exists():
         parser.error('Enable assertions and supply a new output file')

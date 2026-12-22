@@ -60,7 +60,7 @@ CHECK="""()=>{
 }"""
 
 
-def connect(pw,address,url,room,i,errors):
+def connect(pw,address,url,room,i,errors,*,observe=None):
     from anchor_tabs import INPUT
     from carryover_scope import OBSERVE
     from frontline_load_check import register
@@ -84,6 +84,8 @@ def connect(pw,address,url,room,i,errors):
     p.evaluate(OBSERVE)
     p.evaluate(INPUT)
     p.evaluate(CHECK)
+    if observe:
+        p.evaluate(observe)
     p.locator('#player-name').fill(('Copper','Willow')[i])
     p.locator('#team-size').select_option('1')
     p.locator('#room-code').fill(room)

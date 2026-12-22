@@ -24,7 +24,7 @@ def read(name):
     return json.loads((ROOT / (name + '.json')).read_bytes())
 
 
-def capture(folder, test, receipt):
+def capture(folder, test, receipt, *, read=read, root=ROOT):
     data = read(folder + '/summary')
     assert data['commit'] == receipt['commit'] and data['archiveSha256'] == receipt['sha256']
     if test is not gapreset_fire:
@@ -35,20 +35,20 @@ def capture(folder, test, receipt):
             assert data[key] == receipt[field]
         elif test is not gapreset_fire and (test is not gapreset_drive or key == 'server'):
             assert data[field] == receipt[field]
-    result = test.verify(data, ROOT / folder)
+    result = test.verify(data, root / folder)
     print(folder, result)
     return data
 
 
-def stage(name, receipt, pins, reference):
+def stage(name, receipt, pins, reference, *, read=read, root=ROOT):
     count = stillaim_hold.verify(read(name + '-hold'), receipt, reference)
     assert count == (4 if reference else 0)
     print(name, 'late scope and crouch activations', count)
-    gap = capture('gap/' + name, stillaim_gap, receipt)
+    gap = capture('gap/' + name, stillaim_gap, receipt, read=read, root=root)
     assert gap['clientSha256'] == pins['client.js'] and gap['hudSha256'] == pins['loadout-hud.js']
     assert gap['reference'] is reference
-    capture('tabs/' + name, stillaim_tabs, receipt)
-    capture('touch/' + name, stillaim_touch, receipt)
+    capture('tabs/' + name, stillaim_tabs, receipt, read=read, root=root)
+    capture('touch/' + name, stillaim_touch, receipt, read=read, root=root)
 
 
 def check(port=None):
@@ -61,13 +61,17 @@ def check(port=None):
     assert release['worlds'] == old['worlds'] == player['worlds']
     prior.client.check_client(port, release)
     stage('prior', prior.read('player'), old['changedFiles'], True)
-    stage('current', player, pins, False)
-    for name, test in [('drive', gapreset_drive), ('fire', gapreset_fire), ('scope', gapreset_scope)]:
-        capture('reset/' + name, test, player)
-    prior.browser('current', player, pins, False, read=read, root=ROOT)
-    print('Narrow touch retries', prior.playagain_retry.verify(read('retry'), player))
+    controls(player, pins, read=read, root=ROOT)
     prior.gameplay(player, internal, read=read, root=ROOT, previous=prior, revision=REV, modules=MODULES)
     print('Verified delayed weapon controls, scoped tab switches and both packages.')
+
+
+def controls(player, pins, *, read, root):
+    stage('current', player, pins, False, read=read, root=root)
+    for name, test in [('drive', gapreset_drive), ('fire', gapreset_fire), ('scope', gapreset_scope)]:
+        capture('reset/' + name, test, player, read=read, root=root)
+    prior.browser('current', player, pins, False, read=read, root=root)
+    print('Narrow touch retries', prior.playagain_retry.verify(read('retry'), player))
 
 
 if __name__ == '__main__':
