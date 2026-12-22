@@ -1817,6 +1817,7 @@ function send(packet) {
   if(packet.type==="equip" && packet.slot!==snapshot?.players.find(p=>p.id===identity?.id)?.activeSlot){
     // A real switch cancels held fire and pending taps before the reply.
     // Re-selecting the current weapon leaves those inputs intact.
+    forgetOpeningShot();
     trigger.release();
     weaponActions.cancelTouches();
   }
@@ -1834,6 +1835,13 @@ function send(packet) {
   const seenSlot=weaponAction ? observed?.activeSlot : undefined;
   const seenEquip=weaponAction ? observed?.equipSequence : undefined;
   socket.send(JSON.stringify({...packet,sequence,seenTimeMs,seenSpawn:observed?.spawnSequence,seenSlot,seenEquip}));
+  // A ready shot can reach the server before its receipt reaches this screen.
+  // Offer one explicit reload in socket order. Never predict the ammo count.
+  if(packet.type==="pulse" && observed?.weaponReady && observed.longAmmo?.reserve>0 &&
+     observed.longAmmo.loaded===observed.longAmmo.capacity && !reloadButton.hidden){
+    openingShotUntil=performance.now()+pauseInputMs;
+    reloadButton.setAttribute("aria-disabled","false");
+  }
   // Prepare the requested art while the server decides which slot to equip.
   if(packet.type==="equip")arena.heldDevice.prioritizeEquip(packet.slot);
 }
@@ -1846,6 +1854,7 @@ function clearTouch() {
   pad?.clear();
 }
 function clearControls() {
+  forgetOpeningShot();
   clearTouch();
   trigger.release();
   keys.clear();
@@ -1856,6 +1865,7 @@ function pauseStaleInput(now) {
   if(snapshot?.phase!=="playing" || now-lastStateAt<pauseInputMs)return false;
   if(!awaitingState){
     awaitingState=true;
+    reloadButton.setAttribute("aria-disabled","true");
     clearControls();
     setScope(false);
     updateControlHint();
@@ -2392,6 +2402,7 @@ function applyState(state) {
   if(changed || respawned || previousPlayer?.activeSlot!==player.activeSlot ||
      previousPlayer?.equipSequence!==player.equipSequence){
     // Also catch authoritative weapon changes such as Gun Game progression.
+    forgetOpeningShot();
     weaponActions.cancelTouches();
     trigger.release();
     setScope(false);
@@ -2975,6 +2986,12 @@ reloadButton.className=element("use-device").className;
 reloadButton.setAttribute("aria-keyshortcuts","R");
 reloadButton.hidden=true;
 touchScope.after(reloadButton);
+let openingShotUntil=0;
+function forgetOpeningShot(){
+  if(!openingShotUntil)return;
+  openingShotUntil=0;
+  reloadButton.setAttribute("aria-disabled","true");
+}
 function updateReloadControl(player,phase){
   const ammo=player.longAmmo;
   touchScope.hidden=!hasTouch || phase!=="playing" || player.activeSlot!==scopeSlot;
@@ -2997,21 +3014,28 @@ function updateReloadControl(player,phase){
     reloadButton.textContent=label;
     reloadButton.setAttribute("aria-label",actionLabel+" · "+ammo.loaded+"/"+ammo.capacity+" loaded · "+ammo.reserve+" reserve · "+mode+accuracy);
   }
-  reloadButton.setAttribute("aria-disabled",String(ammo.reloading||ammo.loaded>=ammo.capacity||ammo.reserve<=0));
+  const full=ammo.loaded>=ammo.capacity;
+  if(!full || ammo.reloading || performance.now()>=openingShotUntil)openingShotUntil=0;
+  reloadButton.setAttribute("aria-disabled",String(ammo.reloading || (full && !openingShotUntil) || ammo.reserve<=0));
 }
 function reloadLongCell(){
+  const now=performance.now();
+  if(pauseStaleInput(now) || reloadButton.hidden)return;
   trigger.release();
-  if(!reloadButton.hidden && reloadButton.getAttribute("aria-disabled")==="false")send({type:"reload"});
+  if(now>=openingShotUntil)forgetOpeningShot();
+  if(reloadButton.getAttribute("aria-disabled")!=="false")return;
+  forgetOpeningShot();
+  send({type:"reload"});
 }
 function activateHudAction(action) {
   if(snapshot?.phase!=="playing" || manual.open || postRoundShop.open)return;
   action();
   resumeControls();
 }
-// Tapping an action must not blur the arena and drop an active scope
-// between pointerdown and click. Keyboard focus still releases controls.
+// Preserve the scope and pending shot until the action receives its click.
+// Keyboard focus still releases controls.
 element("round-actions").addEventListener("mousedown",event=>{
-  if(event.button===0 && document.activeElement===canvas && hasTouch)event.preventDefault();
+  if(event.button===0 && document.activeElement===canvas && (hasTouch || event.target===reloadButton))event.preventDefault();
 });
 // The compact rack sits beside the lens. Finish the click before its
 // focus change restores the regular layout, otherwise the button moves.
