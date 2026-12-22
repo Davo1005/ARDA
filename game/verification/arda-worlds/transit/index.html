@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Խաղի առաջին գործարկումը</title>
+<style>
+:root{color-scheme:dark;--mint:#75ead4;--amber:#ffd07b;--muted:#a9c0c5;--line:#31454b}
+*{box-sizing:border-box}
+body{margin:0;color:#f0f5f6;background:#0d1619;font:16px/1.55 "Segoe UI",sans-serif}
+main{margin:auto;padding:24px 0 42px;width:min(1000px,92%)}
+header,footer,nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,footer{justify-content:space-between}
+header{padding-bottom:16px;border-bottom:1px solid var(--line)}
+header,footer,figcaption{color:var(--muted);font-size:14px}
+header strong{color:var(--mint);font:900 italic 26px Arial;letter-spacing:3px}
+h1{margin:24px 0 6px;font-size:clamp(23px,4vw,35px);line-height:1.22}
+p{margin:0;color:var(--muted);max-width:81ch}
+nav{margin:20px 0 12px}
+button{border:1px solid #456169;color:inherit;background:transparent;padding:10px 13px;border-radius:6px;font:inherit;font-size:14px;cursor:pointer;min-height:44px}
+button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#0d1619;font-weight:600}
+button:hover{border-color:var(--mint)}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+a{color:var(--mint);text-underline-offset:4px}
+article{border-radius:10px;background:#17262a;padding:20px;margin:16px 0}
+[hidden]{display:none}
+main{min-width:0}
+h2{font-size:21px;line-height:1.25;margin:0 0 8px}
+nav{margin:12px 0 16px}
+button{flex:1 0 auto}
+figure{margin:0}
+img{display:block;max-width:100%;width:100%;height:auto;border-radius:5px}
+figcaption{padding-top:6px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+small{color:var(--mint);font-weight:600;font-size:14px}
+#amber small{color:var(--amber)}
+footer{padding-top:10px;border-top:1px solid var(--line)}
+@media(max-width:660px){.pair{grid-template-columns:1fr}article{padding:13px}button{padding:10px}}
+</style>
+<main>
+<header><strong>ARDA</strong><span>22 դեկտեմբեր 2026 · Տեղական փորձարկում</span></header>
+<h1>Առաջին գործարկումը նոր պանակից</h1>
+<p>GitHub-ից վերցրինք խաղի համար անհրաժեշտ 1 398 ֆայլերը։ Լիսաբոնի տան պահպանված տարբերակը բացեցինք առանձին, հետո վերադարձանք հիմնական խաղ ու երկու խաղացողով միացանք Երևանում։</p>
+<article>
+<h2>Լիսաբոն · Casa do Azulejo</h2>
+<p>Նայիր աջ պատշգամբին։ Պահպանված տեսարանում արտաքին սանդուղքը բացակայում է։ Նորից գործարկելիս այն իր տեղում է։</p>
+<nav aria-label="Տան տեսարանները">
+<button aria-pressed="true" aria-controls="first">Սկզբում</button>
+<button aria-pressed="false" aria-controls="saved">Նախադիտում</button>
+<button aria-pressed="false" aria-controls="again">Վերադարձ</button>
+</nav>
+<figure id="first"><img src="before.jpg" width="960" height="540" alt="Երկու պատշգամբ ու աջից բարձրացող սանդուղք"><figcaption>Հիմնական քարտեզը՝ նախքան տան տարբերակը բացելը։</figcaption></figure>
+<figure id="saved" hidden><img src="preview.jpg" width="960" height="540" alt="Նույն տունը՝ առանց արտաքին սանդուղքի"><figcaption>Փոխվել է միայն Լիսաբոնի քարտեզը։ Տեսարանը բացվել է ժամանակավոր պանակից։</figcaption></figure>
+<figure id="again" hidden><img src="after.jpg" width="960" height="540" alt="Սանդուղքն ու ճաղաշարքը կրկին երևում են"><figcaption>24 քարտեզների տարբերակներն ու գների ֆայլը համընկնում են սկզբնականի հետ։</figcaption></figure>
+</article>
+<article>
+<h2>Երևան · Երկու խաղացողի վերադարձը</h2>
+<p>Սկզբում շրջապատի ու քայլերի ձայներն անջատված էին։ Ամեն խաղացող ընտրեց իր ձայնը, կորցրեց կապը, վերաբացեց էջն ու վերադարձավ իր թիմ։</p>
+<nav aria-label="Խաղացողի թիմ">
+<button aria-pressed="true" aria-controls="cyan">Փիրուզագույն</button>
+<button aria-pressed="false" aria-controls="amber">Սաթագույն</button>
+</nav>
+<div id="cyan"><small>40% · Շրջապատի ձայնը միացված է, քայլերն անջատված են</small>
+<div class="pair">
+<figure><img src="cyan-before.webp" alt="Երևանի կայարանը խաղացողի դիրքից"><figcaption>Մինչ կապի ընդհատումը · 12 փամփուշտ</figcaption></figure>
+<figure><img src="cyan-after.webp" alt="Խաղացողի տեսադաշտը վերադառնալուց, շարժվելուց ու մեկ կրակոցից հետո"><figcaption>Մեկ կրակոցից հետո · 11 փամփուշտ</figcaption></figure>
+</div></div>
+<div id="amber" hidden><small>70% · Քայլերը միացված են, շրջապատի ձայնն անջատված է</small>
+<div class="pair">
+<figure><img src="amber-before.webp" alt="Երևանի կայարանը խաղացողի դիրքից"><figcaption>Մինչ կապի ընդհատումը · 12 փամփուշտ</figcaption></figure>
+<figure><img src="amber-after.webp" alt="Խաղացողի տեսադաշտը վերադառնալուց, շարժվելուց ու մեկ կրակոցից հետո"><figcaption>Մեկ կրակոցից հետո · 11 փամփուշտ</figcaption></figure>
+</div></div>
+</article>
+<footer><a href="README.md">Ստուգման արդյունքները</a><a href="transfer.json">Տվյալները</a><a href="worlds.json">24 քարտեզները</a></footer>
+</main>
+<script>
+for (const bar of document.querySelectorAll('nav')) {
+  const buttons = [...bar.querySelectorAll('button')];
+  for (const button of buttons) button.onclick = () => {
+    for (const item of buttons) {
+      item.setAttribute('aria-pressed', String(item === button));
+      document.getElementById(item.getAttribute('aria-controls')).hidden = item !== button;
+    }
+  };
+}
+</script>
+</html>

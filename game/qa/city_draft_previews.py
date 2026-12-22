@@ -18,6 +18,35 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
+def capture(browser,url,city):
+    page=browser.new_page(viewport={'width':1024,'height':650})
+    page.set_default_timeout(14000)
+    errors=[]
+    page.on('pageerror',lambda err:errors.append(str(err)[:100]))
+    page.on('response',lambda r:errors.append(r.url.split('?')[0].split('/')[-1]) if r.status>=500 else None)
+    try:
+        page.goto(url+'/?world='+city,wait_until='domcontentloaded')
+        page.locator('#arda-intro-skip').click()
+        page.wait_for_function("city=>document.querySelector('#world').value===city",arg=city)
+        page.locator('#inspect-lobby').click()
+        page.wait_for_function("!document.querySelector('#inspect-postcard').disabled")
+        view=page.locator('#inspect-view')
+        view.wait_for(state='visible')
+        page.wait_for_timeout(260)
+        title=page.locator('#inspect-title').inner_text()
+        image=view.screenshot(type='jpeg',quality=79)
+        assert len(image)>2500 and title
+        page.keyboard.press('Escape')
+        page.locator('#inspect-panel').wait_for(state='hidden')
+        assert not errors,errors
+        return image,title
+    except Exception:
+        print(city,errors,page.locator('#inspect-hint').text_content()[:100],flush=True)
+        raise
+    finally:
+        page.context.close()
+
+
 def preview(name,entry,integrated,browser,out):
     from verify_web_package import environment,local_game
     city=entry['city']
@@ -49,32 +78,8 @@ def preview(name,entry,integrated,browser,out):
             layout=api('/api/arena?world='+city)
             assert layout['world']==city
             assert layout['mapRevision']==next(w['mapRevision'] for w in worlds if w['key']==city)
-            page=browser.new_page(viewport={'width':1024,'height':650})
-            page.set_default_timeout(14000)
-            errors=[]
-            page.on('pageerror',lambda err:errors.append(str(err)[:100]))
-            page.on('response',lambda r:errors.append(r.url.split('?')[0].split('/')[-1]) if r.status>=500 else None)
-            try:
-                page.goto(url+'/?world='+city,wait_until='domcontentloaded')
-                page.locator('#arda-intro-skip').click()
-                page.wait_for_function("city=>document.querySelector('#world').value===city",arg=city)
-                page.locator('#inspect-lobby').click()
-                page.wait_for_function("!document.querySelector('#inspect-postcard').disabled")
-                view=page.locator('#inspect-view')
-                view.wait_for(state='visible')
-                page.wait_for_timeout(260)
-                title=page.locator('#inspect-title').inner_text()
-                image=view.screenshot(type='jpeg',quality=79)
-                assert len(image)>2500 and title
-                page.keyboard.press('Escape')
-                page.locator('#inspect-panel').wait_for(state='hidden')
-                assert not errors,errors
-                (out/(name+'.jpg')).write_bytes(image)
-            except Exception:
-                print(name,errors,page.locator('#inspect-hint').text_content()[:100],flush=True)
-                raise
-            finally:
-                page.context.close()
+            image,title=capture(browser,url,city)
+            (out/(name+'.jpg')).write_bytes(image)
     return dict(city=city,files=len(entry['files']),title=title,
                 revision=layout['mapRevision'],image=sha256(image).hexdigest())
 

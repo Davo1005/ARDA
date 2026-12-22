@@ -29,6 +29,8 @@ To inspect a saved residential variant in an isolated game copy, run `python too
 
 ### Local player · 22 December 2026
 
+[Clean Git transfer](../game/verification/arda-worlds/transit/README.md) verified default startup, separate game stores, the saved Lisbon house and two Yerevan players on the same Windows computer. The [comparison](../game/verification/arda-worlds/transit/index.html) includes a fixed camera on both balconies. For verification from a full checkout, run `python -I -B game/qa/transit_check.py --port 5081`. The sparse checkout in the new computer guide is sufficient for play and saved previews.
+
 [Reload interruptions and city previews](../game/verification/arda-worlds/reloadcut/README.md) use the same Map retry packages. Run `python -I -B game/qa/reloadcut_check.py --port 5081`. The [six Chrome comparisons](../game/verification/arda-worlds/reloadcut/index.html) complement 4,896 exact timing cases per package. Run `python tools/run_local.py --check-drafts` after city edits. The temporary preview keeps the original scene as saved-house.js where newer shared geometry needs extra materials. Check the result with `python -B game/qa/city_draft_previews.py .local-check/preview-test` using a new folder.
 
 [Respawns and round changes](../game/verification/arda-worlds/newlife/README.md) cover the same installed Map retry pair. Run `python -I -B game/qa/newlife_check.py --port 5081` for this and the preceding checks. [Review the 36 captures](../game/verification/arda-worlds/newlife/index.html). The packaged assembly preserved weapon cadence through a defeat and cleared it for a new round. When measuring drift, record the position before the first new shot. M4A4 recoil alone moved the player 175 mm after that shot.
