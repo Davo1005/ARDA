@@ -25,7 +25,7 @@ BOOT = """async () => {
 
 # Use the real frame transforms. Look only at opaque boundary pixels that
 # reach the viewport, so intentional off-screen wrist crops still pass.
-EDGES = """async ([includeFamas,includeGalil]) => {
+EDGES = """async ([includeFamas,includeGalil,includeMp5]) => {
   const {HeldDeviceView}=await import('/loadout-view.js');
   const rows=[];
   const edges=new WeakMap();
@@ -42,6 +42,7 @@ EDGES = """async ([includeFamas,includeGalil]) => {
   const guns=[[22,'aug',14,1320],[27,'awp',5,1780]];
   if(includeFamas)guns.push([29,'famas',15,1270]);
   if(includeGalil)guns.push([30,'galil-ar',16,1350]);
+  if(includeMp5)guns.push([24,'mp5-sd',18,1100]);
   for(const [slot,key,capacity,duration] of guns)
   for(const team of ['cyan','amber'])
   for(const [w,h,scale] of [[640,360,512],[1280,720,720]])
@@ -116,7 +117,7 @@ def buttons(page):
     return results
 
 
-def verify(data, receipt, include_famas=False, include_galil=False):
+def verify(data, receipt, include_famas=False, include_galil=False, include_mp5=False):
     if not __debug__:
         raise RuntimeError('Enable assertions')
     assert data['commit'] == receipt['commit'] and data['archive'] == receipt['sha256']
@@ -125,6 +126,8 @@ def verify(data, receipt, include_famas=False, include_galil=False):
     slots = (22, 27, 29) if include_famas else (22, 27)
     if include_galil:
         slots += (30,)
+    if include_mp5:
+        slots += (24,)
     assert data['edges'] == [
         dict(slot=slot, team=team, scale=scale, stance=stance, frames=65, split=57, clipped=0)
         for slot in slots for team in ('cyan', 'amber') for scale in (512, 720)
@@ -133,7 +136,7 @@ def verify(data, receipt, include_famas=False, include_galil=False):
     return dict(frames=65*count, splitFrames=57*count, clipped=0, controls=7)
 
 
-def capture(game, receipt, include_famas=False, include_galil=False):
+def capture(game, receipt, include_famas=False, include_galil=False, include_mp5=False):
     from playwright.sync_api import sync_playwright
     import lockback_inputs
     from verify_web_package import environment, hashes, local_game
@@ -151,7 +154,7 @@ def capture(game, receipt, include_famas=False, include_galil=False):
             page.goto(f'http://127.0.0.1:{service.port}/health')
             actions = buttons(page)
             page.goto(f'http://127.0.0.1:{service.port}/health')
-            data = dict(actions=actions, edges=page.evaluate(EDGES, [include_famas, include_galil]), chrome=browser.version,
+            data = dict(actions=actions, edges=page.evaluate(EDGES, [include_famas, include_galil, include_mp5]), chrome=browser.version,
                         commit=receipt['commit'], archive=receipt['sha256'])
     assert hashes(game) == expected
     return data
@@ -163,10 +166,11 @@ if __name__ == '__main__':
         parser.add_argument(key, type=Path)
     parser.add_argument('--famas', action='store_true')
     parser.add_argument('--galil', action='store_true')
+    parser.add_argument('--mp5', action='store_true')
     args = parser.parse_args()
     if not __debug__ or args.out.exists() or args.out.resolve().is_relative_to(args.game.resolve()):
         parser.error('Enable assertions and choose a fresh output outside the game.')
     receipt = json.loads(args.receipt.read_bytes())
-    report = capture(args.game.resolve(), receipt, args.famas, args.galil)
-    print(verify(report, receipt, args.famas, args.galil))
+    report = capture(args.game.resolve(), receipt, args.famas, args.galil, args.mp5)
+    print(verify(report, receipt, args.famas, args.galil, args.mp5))
     args.out.write_bytes((json.dumps(report, indent=2)+'\n').encode())

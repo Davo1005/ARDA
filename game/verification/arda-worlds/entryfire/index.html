@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARDA · MP5-SD</title>
+<style>
+:root{color-scheme:dark;--mint:#9ce6d2;--amber:#ffbd79;--paper:#ebf0ec;--dim:#b8c4c1;--line:#354441}
+*{box-sizing:border-box}
+body{margin:0;background:#101918;color:var(--paper);font:16px/1.55 system-ui,sans-serif}
+header,main,footer{width:min(1100px,92%);margin:auto}
+header,nav,.bar,.group,.endpoints,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,footer{padding:20px 0}
+header{border-bottom:1px solid var(--line)}
+header b{letter-spacing:.24em;font-size:21px}
+nav{gap:18px;font-size:.95rem}
+a{color:var(--mint);text-underline-offset:4px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(2.3rem,6.5vw,4rem);line-height:1.14;letter-spacing:-.05em;padding:6px 0}
+h2{font-size:clamp(1.2rem,3vw,1.62rem);line-height:1.35}
+p{margin:10px 0 19px;max-width:84ch;color:var(--dim)}
+section{margin:32px 0}
+section+section,footer{border-top:1px solid var(--line);padding-top:24px}
+small,figcaption,.tick{font-size:.88rem;color:var(--dim)}
+.group{justify-content:flex-start;gap:7px}
+button{cursor:pointer;color:var(--paper);font:inherit;font-size:.93rem;border:1px solid var(--line);background:#1d2a28;border-radius:6px;padding:9px 13px}
+button[aria-pressed=true]{background:#183f33;border-color:#67c6ad;color:var(--mint)}
+:focus-visible,button:hover{outline:2px solid var(--amber);outline-offset:3px}
+.group button:disabled{opacity:.5;cursor:default}
+#compare{background:linear-gradient(143deg,#bac3c1,#e6e9e6 59%,#b8c2c3);margin:18px 0 12px;position:relative;border-radius:10px;isolation:isolate;overflow:hidden;aspect-ratio:1100/450;--pos:49%}
+#compare.hand{aspect-ratio:1282/832}
+#compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 9px 6px #131a2038);pointer-events:none}
+#prior{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+#compare:after{position:absolute;content:"";inset:0 auto 0 var(--pos);width:2px;background:#1019188a;pointer-events:none}
+#compare span{position:absolute;top:9px;padding:3px 10px;background:#13201fe8;font-weight:600;font-size:.86rem;border-radius:5px}
+#before{left:9px;color:var(--amber)}
+#after{right:9px;color:var(--mint)}
+#divider{accent-color:var(--mint);width:100%;margin:0 0 6px;cursor:ew-resize}
+.endpoints{font-size:.91rem}
+.endpoints a:first-child,figure:first-child figcaption{color:var(--amber)}
+figcaption{margin:0 0 8px;color:var(--mint)}
+#finishes{margin-top:18px}
+#finishes button{font-size:.88rem;padding:7px 10px}
+#finishes button[aria-pressed=true]{background:#352b20;border-color:#bd8854;color:var(--amber)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:19px 0}
+.grid img{display:block;width:100%;height:auto;border-radius:8px;background:#1c2725}
+.grid a{display:block}
+#chart{margin:21px 0 0;display:grid;gap:11px;font-variant-numeric:tabular-nums}
+.timing{display:grid;grid-template-columns:90px 1fr 90px;align-items:center;gap:10px}
+.timing strong{text-align:right;font-weight:500}
+.track{display:flex;height:16px;border-radius:3px;background:#22332f;overflow:hidden}
+.track i{display:block}
+#chart .track i{background:var(--mint)}
+#chart .timing:first-child i{background:var(--amber)}
+#play.portrait img{max-height:480px;object-fit:contain}
+#numbers{font-variant-numeric:tabular-nums}
+@media(max-width:700px){.grid{grid-template-columns:1fr}section{margin:24px 0}nav{gap:12px}button{padding:8px 9px;font-size:.88rem}.timing{grid-template-columns:70px 1fr 76px;gap:6px;font-size:.86rem}#compare span{font-size:.72rem;padding:2px 5px;top:4px}#before{left:4px}#after{right:4px}}
+#measures{display:flex;gap:14px 24px;flex-wrap:wrap;margin:24px 0}
+#measures div{display:grid;gap:2px;flex:1 1 166px}
+#measures strong{font-size:1.24rem;font-variant-numeric:tabular-nums}
+</style>
+<header><b>ARDA</b><nav><a href="#play">Խաղի կադրեր</a><a href="#speed">Արագություն</a><a href="../drawclock/index.html">Galil AR</a><a href="../firstdraw/index.html">FAMAS</a><a href="../lockstep/index.html">AUG</a><a href="../glassrun/index.html">AWP</a><a href="../marchline/index.html">M4A4</a><a href="../mixedfire/index.html">AK-47</a></nav></header>
+<main>
+<section>
+<small>22.12.2026 &nbsp; / &nbsp; 07f9602</small>
+<h1>MP5-SD</h1>
+<p>Տեղաշարժիր բաժանարարն ու համեմատիր մոդելները։ Նայիր կոթի կլորացված եզրերին ու ռետինե հենակին։ Կողքից երևում են նաև նշանոցի նոր թմբուկը, խլացուցիչի օղակն ու պահունակի կոր ակոսները։</p>
+<div class="bar">
+<div id="view" class="group" role="group" aria-label="Դիտման անկյուն"><button>Կողքից</button><button>Առաջին դեմքից</button></div>
+<div id="team" class="group" role="group" aria-label="Թիմ"><button>Փիրուզագույն</button><button>Սաթագույն</button></div>
+</div>
+<div id="compare"><img id="current" alt=""><img id="prior" alt=""><span id="before">Մինչև</span><span id="after">Հիմա</span></div>
+<input id="divider" type="range" min="0" max="100" value="49" aria-label="Նախկին տեսքի բաժինը">
+<div class="endpoints"><a id="oldLink">Նախկին պատկերը</a><a id="newLink">Նոր պատկերը</a></div>
+<div id="finishes" class="group" role="group" aria-label="Կողային տեսքի տարբերակներ"></div>
+<p id="detail" aria-live="polite"></p>
+</section>
+<section id="play">
+<h2>Առաջին կրակոցից մինչև վերալիցքավորում</h2>
+<p>Խաղացողը կրակեց, շրջեց հեռախոսը և բաց թողեց կրակի կոճակը, մինչ խաղը դեռ սպասում էր սերվերի պատասխանին։ Փորձի ընթացքում ավելորդ կրակոց չեղավ։ Կադրերը վերցված են Chrome-ի հպման փորձից։</p>
+<div id="scene" class="group" role="group" aria-label="Խաղի պահ"><button>Ձեռքում</button><button>Ուղղահայաց</button><button>Շրջելուց հետո</button><button>Վերալիցքավորում</button><button>Հաջորդ կրակոց</button></div>
+<div class="grid">
+<figure><figcaption>Մինչև</figcaption><a><img id="oldShot" alt=""></a></figure>
+<figure><figcaption>Հիմա</figcaption><a><img id="newShot" alt=""></a></figure>
+</div>
+<p id="status" aria-live="polite"></p>
+</section>
+<section id="speed">
+<h2>Երբ զենքի պատկերը պատրաստ է մինչև առաջին կադրը</h2>
+<p>Նախկինում սենյակ մտնելիս խաղը դեն էր նետում պատրաստ նկարը և նորից նկարում զենքը։ Հիմա ութ փորձից ութում օգտագործեց պատրաստ պատկերը։ Ուշացած պատասխանը չփոխարինեց էկրանին արդեն երևացող զենքը։</p>
+<div id="chart" aria-label="Առաջին պատկերի մշակման միջին ժամանակը"></div>
+<p id="numbers"></p>
+</section>
+<section id="map">
+<h2>Երևան · խաղի մեկնարկը</h2>
+<p>Ընտրիր զենքի նախապատրաստման եղանակն ու թիմը։ Քարտեզի բացման ժամանակի մեջ մտնում է նաև տեսարանի պատրաստումը։ Կրակոցի համար չափվել է կոճակը սեղմելուց մինչև հետագիծը տեսնելու ժամանակը։</p>
+<div class="bar">
+<div id="mode" class="group" role="group" aria-label="Պատկերի պատրաստում"><button>Առաջին բացում</button><button>Պատրաստ պատկեր</button><button>Ֆոնային աշխատանքն անջատված</button></div>
+<div id="seat" class="group" role="group" aria-label="Խաղացողի թիմ"><button>Փիրուզագույն</button><button>Սաթագույն</button></div>
+</div>
+<div id="sample" class="group" style="margin-top:12px" role="group" aria-label="Փորձի պայմաններ"><button>Նախկին տարբերակ</button><button>Նոր · զուգահեռ ստուգումներով</button><button>Նոր · առանձին փորձ</button></div>
+<div id="measures" aria-live="polite"></div>
+<div class="grid">
+<figure><figcaption>M4A4</figcaption><a><img id="shot1" alt=""></a></figure>
+<figure><figcaption>AWP</figcaption><a><img id="shot2" alt=""></a></figure>
+</div>
+<small>Մեկ փորձ յուրաքանչյուր թիմի և եղանակի համար։ Chrome-ում պրոցեսորի աշխատանքը դանդաղեցված էր երկու անգամ։ Տարբեր փորձերի ընթացքում համակարգչի ծանրաբեռնվածությունը փոխվել է։</small>
+</section>
+</main>
+<footer><a href="README.md">Փորձերի գրանցումները</a><a href="http://127.0.0.1:5081/">Խաղալ տեղական տարբերակը</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+const names=["MP5-SD","Lantern Walk","Blue Marlin","Salt Terraces","Cinema Spool","Ridge Gondola","Woodland Berry","Umber Nautilus","Reading Room","Falling Pixels","Peacock Train"], pending=[[53.4,51.7,79.8,79.8,54,49.1,76.5,80],[2.9,7.3,3.5,8.2,2.8,7.4,3.6,8.2]], maps=[{"cold-cyan":[1724.2,1100.9,121.6,176.2,28.9],"cold-amber":[1647.7,1074.4,76.0,178.7,30.5],"prepared-cyan":[1780.4,1151.3,35.1,35.5,29.1],"prepared-amber":[1843.2,1160.5,39.8,34.5,24.6],"blocked-cyan":[1266.2,751.2,31.8,125.4,27.7],"blocked-amber":[1205.3,703.7,32.2,124.8,17.3]},{"cold-cyan":[2305.7,1337.4,61.4,158.8,38.1],"cold-amber":[2069.8,1268.5,41.6,223.6,67.0],"prepared-cyan":[2402.1,1593.0,50.8,60.5,67.7],"prepared-amber":[2304.2,1476.7,40.3,49.5,48.9],"blocked-cyan":[3948.9,2637.3,40.7,381.7,74.5],"blocked-amber":[3989.4,2783.8,110.0,334.3,67.7]},{"cold-cyan":[1760.9,1207.0,30.1,144.1,31.6],"cold-amber":[1619.4,1113.1,28.0,139.1,17.7],"prepared-cyan":[1230.8,776.3,28.6,28.1,31.4],"prepared-amber":[1248.7,747.4,28.5,33.9,32.6],"blocked-cyan":[1677.1,1156.3,37.2,131.3,23.9],"blocked-amber":[1591.3,1055.9,38.5,131.6,22.9]}];
+let side=1, team=0, finish=0, scene=0, mode=0, seat=0, sample=2;
+const teamName=()=>team?'amber':'cyan';
+function show(id,src,alt){
+ const img=el(id);
+ img.src=src+'.webp';img.alt=alt;
+ if(img.parentElement.tagName==='A')img.parentElement.href=img.src;
+}
+function compare(){
+ const src=side?teamName():'profile-'+finish;
+ const label=side?'MP5-SD · '+el('team').children[team].textContent:names[finish];
+ el('compare').classList.toggle('hand',!!side);
+ el('finishes').style.display=side?'none':'flex';
+ show('prior','entry/prior/art/'+src,'Մինչև · '+label);
+ show('current','entry/current/art/'+src,'Հիմա · '+label);
+ el('oldLink').href=el('prior').src;
+ el('newLink').href=el('current').src;
+ el('detail').textContent=side?'Թիմն ընտրելիս կփոխվեն ձեռնոցն ու խաղի կադրերը։ Ցուցադրված է հիմնական մոդելը։':'Կողային տեսք · '+label+'։ Թիմն ընտրելիս կփոխվեն ներքևի կադրերը։';
+}
+function play(){
+ const tag=['held','fire-2','returned','reload','fire-3'][scene];
+ el('play').classList.toggle('portrait',scene===1);
+ const label='MP5-SD · '+el('scene').children[scene].textContent;
+ show('oldShot','entry/prior/touch/'+teamName()+'-'+tag,'Մինչև · '+label);
+ show('newShot','entry/current/touch/'+teamName()+'-'+tag,'Հիմա · '+label);
+ el('status').textContent=[
+  'Զենքը ձեռքում է։ Պահունակում կա 18 փամփուշտ։',
+  'Սերվերի ուշացած պատասխանից հետո էկրանին երևում է մեկ կրակոցի հետագիծը։',
+  'Էկրանը նորից հորիզոնական է։ Առանց նոր հպման զենքը չի կրակում։',
+  'Վերալիցքավորման ժամանակ ձեռքն ու պահունակը միասին են շարժվում։',
+  'Հաջորդ կրակոցից հետո պահունակում մնաց 17 փամփուշտ, պահեստում՝ 35։'
+ ][scene];
+}
+function chart(){
+ const means=pending.map(row=>row.reduce((a,b)=>a+b,0)/row.length);
+ means.forEach((ms,i)=>{
+   const line=document.createElement('div'),bar=document.createElement('span');
+   line.className='timing';bar.className='track';
+   const fill=document.createElement('i'),value=document.createElement('strong');
+   fill.style.width=100*ms/Math.max(...means)+'%';
+   bar.append(fill);value.textContent=ms.toFixed(1)+' մվ';
+   line.append(i?'Հիմա':'Մինչև',bar,value);el('chart').append(line);
+ });
+ el('numbers').textContent='Ցույց է տրված պատկերի մշակման միջին ժամանակը ութ վերահսկվող փորձերում։ Քարտեզի բեռնման և ցանցի սպասման ժամանակը հաշվարկից դուրս է։ Պրոցեսորի ծանրաբեռնվածությունը տարբերվել է։';
+}
+function map(){
+ const key=['cold','prepared','blocked'][mode]+'-'+(seat?'amber':'cyan');
+ const labels=['Քարտեզի բացում','Այդ թվում՝ տեսարան','M4A4 կրակոց','Անցում AWP-ին','AWP կրակոց'];
+ el('measures').replaceChildren();
+ maps[sample][key].forEach((ms,i)=>{
+  const block=document.createElement('div'),caption=document.createElement('small'),v=document.createElement('strong');
+  caption.textContent=labels[i];v.textContent=ms.toFixed(1)+' մվ';
+  block.append(caption,v);el('measures').append(block);
+ });
+ for(let i=1;i<=2;i++)show('shot'+i,'entry/'+['prior','current','quiet'][sample]+'/start/'+key+'-shot'+i,labels[i*2]);
+}
+el('divider').oninput=()=>el('compare').style.setProperty('--pos',el('divider').value+'%');
+for(const name of names){
+ const b=document.createElement('button');b.textContent=name==='MP5-SD'?'Հիմնական':name;
+ el('finishes').append(b);
+}
+function group(id,select,initial=0){
+ const buttons=Array.from(el(id).querySelectorAll('button'));
+ buttons.forEach((button,i)=>button.onclick=()=>{
+  buttons.forEach((other,j)=>other.setAttribute('aria-pressed',String(j===i)));
+  select(i);
+ });
+ buttons[initial].click();
+}
+group('team',i=>{team=i;compare();play()});
+group('view',i=>{side=i;compare()},1);
+group('finishes',i=>{finish=i;compare()});
+group('scene',i=>{scene=i;play()});
+group('mode',i=>{mode=i;map()});
+group('seat',i=>{seat=i;map()});
+group('sample',i=>{sample=i;map()},2);
+chart();
+</script>
+</html>
