@@ -25,7 +25,7 @@ BOOT = """async () => {
 
 # Use the real frame transforms. Look only at opaque boundary pixels that
 # reach the viewport, so intentional off-screen wrist crops still pass.
-EDGES = """async ([includeFamas,includeGalil,includeMp5,includeUmp]) => {
+EDGES = """async ([includeFamas,includeGalil,includeMp5,includeUmp,includeMp7]) => {
   const {HeldDeviceView}=await import('/loadout-view.js');
   const rows=[];
   const edges=new WeakMap();
@@ -44,6 +44,7 @@ EDGES = """async ([includeFamas,includeGalil,includeMp5,includeUmp]) => {
   if(includeGalil)guns.push([30,'galil-ar',16,1350]);
   if(includeMp5)guns.push([24,'mp5-sd',18,1100]);
   if(includeUmp)guns.push([26,'ump-45',16,1160]);
+  if(includeMp7)guns.push([28,'mp7',18,1140]);
   for(const [slot,key,capacity,duration] of guns)
   for(const team of ['cyan','amber'])
   for(const [w,h,scale] of [[640,360,512],[1280,720,720]])
@@ -118,7 +119,7 @@ def buttons(page):
     return results
 
 
-def verify(data, receipt, include_famas=False, include_galil=False, include_mp5=False, include_ump=False):
+def verify(data, receipt, include_famas=False, include_galil=False, include_mp5=False, include_ump=False, include_mp7=False):
     if not __debug__:
         raise RuntimeError('Enable assertions')
     assert data['commit'] == receipt['commit'] and data['archive'] == receipt['sha256']
@@ -131,6 +132,8 @@ def verify(data, receipt, include_famas=False, include_galil=False, include_mp5=
         slots += (24,)
     if include_ump:
         slots += (26,)
+    if include_mp7:
+        slots += (28,)
     assert data['edges'] == [
         dict(slot=slot, team=team, scale=scale, stance=stance, frames=65, split=57, clipped=0)
         for slot in slots for team in ('cyan', 'amber') for scale in (512, 720)
@@ -139,7 +142,7 @@ def verify(data, receipt, include_famas=False, include_galil=False, include_mp5=
     return dict(frames=65*count, splitFrames=57*count, clipped=0, controls=7)
 
 
-def capture(game, receipt, include_famas=False, include_galil=False, include_mp5=False, include_ump=False):
+def capture(game, receipt, include_famas=False, include_galil=False, include_mp5=False, include_ump=False, include_mp7=False):
     from playwright.sync_api import sync_playwright
     import lockback_inputs
     from verify_web_package import environment, hashes, local_game
@@ -157,7 +160,7 @@ def capture(game, receipt, include_famas=False, include_galil=False, include_mp5
             page.goto(f'http://127.0.0.1:{service.port}/health')
             actions = buttons(page)
             page.goto(f'http://127.0.0.1:{service.port}/health')
-            data = dict(actions=actions, edges=page.evaluate(EDGES, [include_famas, include_galil, include_mp5, include_ump]), chrome=browser.version,
+            data = dict(actions=actions, edges=page.evaluate(EDGES, [include_famas, include_galil, include_mp5, include_ump, include_mp7]), chrome=browser.version,
                         commit=receipt['commit'], archive=receipt['sha256'])
     assert hashes(game) == expected
     return data
@@ -171,10 +174,11 @@ if __name__ == '__main__':
     parser.add_argument('--galil', action='store_true')
     parser.add_argument('--mp5', action='store_true')
     parser.add_argument('--ump', action='store_true')
+    parser.add_argument('--mp7', action='store_true')
     args = parser.parse_args()
     if not __debug__ or args.out.exists() or args.out.resolve().is_relative_to(args.game.resolve()):
         parser.error('Enable assertions and choose a fresh output outside the game.')
     receipt = json.loads(args.receipt.read_bytes())
-    report = capture(args.game.resolve(), receipt, args.famas, args.galil, args.mp5, args.ump)
-    print(verify(report, receipt, args.famas, args.galil, args.mp5, args.ump))
+    report = capture(args.game.resolve(), receipt, args.famas, args.galil, args.mp5, args.ump, args.mp7)
+    print(verify(report, receipt, args.famas, args.galil, args.mp5, args.ump, args.mp7))
     args.out.write_bytes((json.dumps(report, indent=2)+'\n').encode())

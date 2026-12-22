@@ -27,14 +27,14 @@ def read(name):
     return json.loads((ROOT / (name + '.json')).read_bytes())
 
 
-def reloading(stage, receipt, pins, awp, *, read=read, root=ROOT, famas=None, galil=None, mp5=None, ump=None):
+def reloading(stage, receipt, pins, awp, *, read=read, root=ROOT, famas=None, galil=None, mp5=None, ump=None, mp7=None):
     reference = stage == 'prior'
     path = 'reload/' + stage + '/'
     aug = read(path + 'art/summary')
     assert aug['model'] == pins[MODULES[0]]
     print(stage, 'AUG', art.verify(aug, root / path / 'art', receipt, slot=22,
                                    weapon='aug', magazine=0 if reference else 174))
-    print(stage, 'queue', lockstep_worker.verify(read(path + 'worker'), receipt, awp, aug, famas, galil, mp5, ump))
+    print(stage, 'queue', lockstep_worker.verify(read(path + 'worker'), receipt, awp, aug, famas, galil, mp5, ump, mp7))
     for name, test in [('aug', lockstep_aug), ('peer', lockstep_peer),
                        ('retry', lockstep_retry), ('touch', lockstep_touch)]:
         folder = path + name

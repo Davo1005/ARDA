@@ -417,12 +417,19 @@ def verify(data, folder, reference=False):
             'a74dfc560e7ff689806c7e2f142fd670bc38348561dd23b620e7f61199dee942',
             'b3498d357b443faa07c1e4e45e34e9eb6f2c233991845f24d1aab77f168cbce2',
         ),
+        'a84a0ad0c4851a9746dcb7ad4c092466a4b28d26': (
+            'f3c204d209ae7e0f07ca9b26afd2132d77fd85413fdac1719ed2cef47fc4b231',
+            '7c1e61b551917a4c04fd5140e38d1811e064129b5033ce698945f6e8182eda7c',
+            'c11f68a723067057ce9afd81e226002d256d2e35c2e33f1fc4fc930d201bd981',
+        ),
     }
     assert data['commit'] in packages
     assert (data['archiveSha256'], data['inventorySha256'], data['serverSha256']) == packages[data['commit']]
     previous = 'ad3a45e9f20b6009027ae29d170af78ce1c79f7640579e78ce3a1f2de8a5de2d'
     revisions = {
         '16d06c8c4d63620dbd191f007eea4e48d88cd9d4':
+            'f55a1d7d9b47936f36b781c166b4a7159316c138bcdf2f2bde003289ab66015c',
+        'a84a0ad0c4851a9746dcb7ad4c092466a4b28d26':
             'f55a1d7d9b47936f36b781c166b4a7159316c138bcdf2f2bde003289ab66015c',
     }
     assert data['revision'] == revisions.get(data['commit'], previous)

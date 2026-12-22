@@ -1,4 +1,4 @@
-"""Check three-contact UMP-45 swaps across rotation, interrupted reloads and late releases."""
+"""Check three-contact UMP-45 and MP7 swaps across rotation, interrupted reloads and late releases."""
 from argparse import ArgumentParser
 from pathlib import Path
 import json
@@ -13,6 +13,10 @@ from roundtrip_series import TEAMS, digest, join, save, setup
 
 
 REFERENCE = '07f96022763a20d69c7c50718adfe0cff4a9165f'
+PROFILES = {
+    'ump-45': dict(slot=26, capacity=16, duration=1160, cadence=195),
+    'mp7': dict(slot=28, capacity=18, duration=1140, cadence=170),
+}
 PHOTOS = ('cold', 'held', 'stale', 'knife', 'returned', 'interrupt', 'cut', 'resumed',
           'reload', 'loaded', 'late', 'fire-2', 'live', 'closed', 'fire-3', 'end')
 
@@ -20,7 +24,7 @@ PHOTOS = ('cold', 'held', 'stale', 'knife', 'returned', 'interrupt', 'cut', 'res
 # The older split-receipt observer owns the single inbound queue. This one
 # independently records the first live state, control availability and
 # unmodified authoritative projectile endpoints on both sockets.
-START = """team=>{
+START = """({team,slot,capacity,duration,cadence})=>{
   const el=id=>document.getElementById(id),ms=()=>Math.floor(performance.now());
   const q=window.entry={turns:[],receipts:[]};
   const landscape=matchMedia('(orientation:landscape)');
@@ -35,8 +39,8 @@ START = """team=>{
         if(!e.isTrusted||s.type!=='state'||s.phase!=='playing')return;
         q.started??=ms();
         const p=s.players.find(x=>x.team===team),m=p.longAmmo;
-        if(p.activeSlot===26&&(!m.automatic||m.reloadDurationMs!==1160||m.cadenceMs!==195))
-          throw Error('unexpected UMP-45 clock');
+        if(p.activeSlot===slot&&(!m.automatic||m.capacity!==capacity||m.reloadDurationMs!==duration||m.cadenceMs!==cadence))
+          throw Error('unexpected weapon profile');
         if(p.pulseSequence>q.receipts.length){
           const u=p.lastLongUse;
           q.receipts.push([u.pulseSequence,u.sourceId===p.id,u.slot,u.weaponId,u.outcome,
@@ -55,7 +59,7 @@ START = """team=>{
 
 # Snapshot the game canvas without DOM overlays. The frame and layer indices
 # come from the same render call as the pixels, before asynchronous encoding.
-FILM = """async()=>{
+FILM = """async({slot,duration})=>{
   const {ArenaView}=await import('/arena.js');
   const {HeldDeviceView}=await import('/loadout-view.js');
   const frames=new Map(),q=entry;
@@ -78,7 +82,7 @@ FILM = """async()=>{
     }
     const rows=[];
     for(const [equip,surface,scale,skin,team] of sources){
-      const expected=heldFirearm(selectedProp(26,skin),26,team,scale).surface;
+      const expected=heldFirearm(selectedProp(slot,skin),slot,team,scale).surface;
       rows.push([equip,scale,await digest(surface),await digest(expected)]);
     }
     return rows;
@@ -91,7 +95,7 @@ FILM = """async()=>{
     // Knife draw uses a default argument, so read the frame it just made.
     frame??=current;
     const layers=images.length,s=frame.sprite;
-    if(p.activeSlot===26&&(sources.at(-1)?.[0]!==p.equipSequence||sources.at(-1)?.[1]!==s.surface))
+    if(p.activeSlot===slot&&(sources.at(-1)?.[0]!==p.equipSequence||sources.at(-1)?.[1]!==s.surface))
       sources.push([p.equipSequence,s.surface,s.scale,skinForPlayerDevice(p),p.team]);
     if(layers===3){
       const parts=s.reloadLayers();
@@ -124,13 +128,13 @@ FILM = """async()=>{
     window.entryFrame=[first.frames,i,...hand,m?.reloadRemainingMs??0,this.canvas.width,this.canvas.height];
     if(i===1)capture('cold');
     if(n>=2&&hand[1]>=45&&hand[1]<200)capture('fire-'+n);
-    if(hand[0]===3&&m.reloadRemainingMs<=640)capture(i===5?'interrupt':'reload');
+    if(hand[0]===3&&duration-m.reloadRemainingMs>=520)capture(i===5?'interrupt':'reload');
     return result;
   };
 }"""
 
 
-def exercise(browser, url, out, receipt, side):
+def exercise(browser, url, out, receipt, side, profile):
     from changeover_tabs import picture
     from deckview_rotate import rotate
     from firstdraw_touch import WATCH
@@ -143,9 +147,9 @@ def exercise(browser, url, out, receipt, side):
     tabs = setup(Touch(browser), url, errors)
     actor, peer = tabs[side], tabs[1-side]
     for p in tabs:
-        p.evaluate(START, team)
+        p.evaluate(START, dict(team=team, **profile))
         p.evaluate(WATCH, team)
-    actor.evaluate(FILM)
+    actor.evaluate(FILM, profile)
     fingers = Fingers(actor)
 
     def wait(test):
@@ -195,7 +199,7 @@ def exercise(browser, url, out, receipt, side):
 
     join(tabs, 'casual', 'LP-' + token_hex(4), settle_ms=0)
     actor.bring_to_front()
-    equip(26)
+    equip(profile['slot'])
     for p in tabs:
         assert p.evaluate('audit.state.mapRevision') == receipt['worlds']['depot']
     assert actor.evaluate('audit.me.team') == team
@@ -216,7 +220,7 @@ def exercise(browser, url, out, receipt, side):
     actor.wait_for_timeout(350)
     snap('knife')
     rotate(actor, (640, 320))
-    equip(26)
+    equip(profile['slot'])
     actor.wait_for_timeout(240)
     up(pending)
     up(trigger)
@@ -230,7 +234,7 @@ def exercise(browser, url, out, receipt, side):
     equip(35)
     actor.wait_for_timeout(320)
     snap('cut')
-    equip(26)
+    equip(profile['slot'])
     actor.wait_for_timeout(540)
     snap('resumed')
     tap('#reload-device')
@@ -278,7 +282,7 @@ def exercise(browser, url, out, receipt, side):
     return dict(team=team, sameSeat=True, actor=a, peer=b, states=states, images=images)
 
 
-def run(game, receipt, out):
+def run(game, receipt, out, weapon='ump-45'):
     from playwright.sync_api import sync_playwright
     from lastseat_browser import DEFAULT
     from verify_web_package import environment, hashes, local_game
@@ -294,17 +298,17 @@ def run(game, receipt, out):
         with local_game(work, game, environment(work)) as host, pw.chromium.launch(
                 channel='chrome', args=['--mute-audio','--disable-background-networking']) as browser:
             url = f'http://127.0.0.1:{host.port}'
-            rows = [exercise(browser, url, out, receipt, side) for side in (0,1)]
+            rows = [exercise(browser, url, out, receipt, side, PROFILES[weapon]) for side in (0,1)]
             version = browser.version
     assert hashes(game) == files
-    return dict(commit=receipt['commit'], archiveSha256=receipt['sha256'], chrome=version,
+    return dict(weapon=weapon, commit=receipt['commit'], archiveSha256=receipt['sha256'], chrome=version,
                 reference=receipt['commit'] == REFERENCE,
                 inventorySha256=receipt['inventorySha256'], serverSha256=receipt['serverSha256'],
                 mode='casual', world='depot', revision=receipt['worlds']['depot'],
                 loopbackOnly=True, sound=DEFAULT, rows=rows, viewport=[640,320])
 
 
-def verify_contacts(actor):
+def verify_contacts(actor, slot):
     fire, reload, panel = 'use-device', 'reload-device', 'loadout-toggle'
     expected = []
 
@@ -327,16 +331,16 @@ def verify_contacts(actor):
         contact(fire, edge, False, False, 0)
 
     tap(panel, 0, True)
-    tap('26', 0, True)
+    tap(str(slot), 0, True)
     attempt(1, 'switch')
     tap(panel, 3, False, 2)
-    tap('26', 3, False, 2)
+    tap(str(slot), 3, False, 2)
     release(4)
     tap(reload, 4, False)
     tap(panel, 5, True)
     tap('35', 5, True)
     tap(panel, 6, True)
-    tap('26', 6, True)
+    tap(str(slot), 6, True)
     tap(reload, 7, False)
     attempt(9, 'late')
     release(10)
@@ -355,11 +359,11 @@ def verify_contacts(actor):
     assert events[33][9]-events[32][9] >= 630
     sent = actor['sent']
     assert [c[:6] for c in sent] == [
-        ['equip', 26, None, 4, 0, 'live'], ['pulse', 26, 1, 5, 1, 'switch'],
-        ['equip', 35, None, 10, 1, 'switch'], ['equip', 26, None, 14, 3, 'live'],
-        ['reload', 26, 3, 18, 4, 'live'], ['equip', 35, None, 22, 5, 'live'],
-        ['equip', 26, None, 26, 6, 'live'], ['reload', 26, 5, 28, 7, 'live'],
-        ['pulse', 26, 5, 29, 9, 'late'], ['pulse', 26, 5, 39, 10, 'live']]
+        ['equip', slot, None, 4, 0, 'live'], ['pulse', slot, 1, 5, 1, 'switch'],
+        ['equip', 35, None, 10, 1, 'switch'], ['equip', slot, None, 14, 3, 'live'],
+        ['reload', slot, 3, 18, 4, 'live'], ['equip', 35, None, 22, 5, 'live'],
+        ['equip', slot, None, 26, 6, 'live'], ['reload', slot, 5, 28, 7, 'live'],
+        ['pulse', slot, 5, 29, 9, 'late'], ['pulse', slot, 5, 39, 10, 'live']]
     assert all(len(c) == 8 and events[c[3]-1][9] <= c[6] < 500 for c in sent)
     assert all(a[7] < b[7] for a, b in zip(sent, sent[1:]))
     assert 0 < actor['started'] <= sent[0][7]
@@ -372,8 +376,9 @@ def verify_contacts(actor):
     return [sent[2][6], events[33][9]]
 
 
-def verify_states(row, edges, folder):
+def verify_states(row, edges, folder, profile):
     from shiftfire_effects import webp_size
+    capacity = profile['capacity']
     stages = {'held': (1, 1, 1), 'stale': (3, 1, 3), 'knife': (3, 3, 3),
               'returned': (4, 4, 4), 'interrupt': (5, 5, 5), 'cut': (6, 6, 6),
               'resumed': (7, 7, 7), 'reload': (8, 8, 8), 'loaded': (9, 9, 8),
@@ -402,7 +407,7 @@ def verify_states(row, edges, folder):
         else:
             label = 'Reloading' if busy else 'Reload'
             status = 'Connection delayed' if delayed else 'Reloading' if busy else 'Ready'
-            assert v['hud'] == [False, busy or loaded == 16, f'{label} · {loaded}/16 +{spare} · Auto',
+            assert v['hud'] == [False, busy or loaded == capacity, f'{label} · {loaded}/{capacity} +{spare} · Auto',
                                 delayed, status]
 
     actor = row['actor']
@@ -427,7 +432,7 @@ def verify_states(row, edges, folder):
         assert previous < frame <= actor['frames'] and edge == i
         previous = frame
         assert count == (3 if i in (5, 8) else 1)
-        assert 440 <= remaining <= 640 if i in (5, 8) else remaining == 0
+        assert 520 <= profile['duration']-remaining <= 720 if i in (5, 8) else remaining == 0
         if tag.startswith('fire-'):
             assert 45 <= age < 200
         if i < 10:
@@ -459,6 +464,11 @@ def verify(data, folder):
             'a74dfc560e7ff689806c7e2f142fd670bc38348561dd23b620e7f61199dee942',
             'b3498d357b443faa07c1e4e45e34e9eb6f2c233991845f24d1aab77f168cbce2',
         ),
+        'a84a0ad0c4851a9746dcb7ad4c092466a4b28d26': (
+            'f3c204d209ae7e0f07ca9b26afd2132d77fd85413fdac1719ed2cef47fc4b231',
+            '7c1e61b551917a4c04fd5140e38d1811e064129b5033ce698945f6e8182eda7c',
+            'c11f68a723067057ce9afd81e226002d256d2e35c2e33f1fc4fc930d201bd981',
+        ),
     }
     assert data['commit'] in packages
     assert (data['archiveSha256'], data['inventorySha256'], data['serverSha256']) == packages[data['commit']]
@@ -466,18 +476,30 @@ def verify(data, folder):
     revisions = {
         '16d06c8c4d63620dbd191f007eea4e48d88cd9d4':
             'f55a1d7d9b47936f36b781c166b4a7159316c138bcdf2f2bde003289ab66015c',
+        'a84a0ad0c4851a9746dcb7ad4c092466a4b28d26':
+            'f55a1d7d9b47936f36b781c166b4a7159316c138bcdf2f2bde003289ab66015c',
     }
     assert data['revision'] == revisions.get(data['commit'], previous)
     assert data['world'] == 'depot' and data['mode'] == 'casual' and data['loopbackOnly']
     assert data['sound'] == [65, False, False, False] and data['viewport'] == [640, 320]
     assert re.fullmatch(r'\d+(?:\.\d+){3}', data['chrome'])
     assert [row['team'] for row in data['rows']] == list(TEAMS)
-    edges = [[19, 0, 0, 12, 24, 0, 0, False], [26, 1, 0, 16, 32, 0, 0, False],
-             [26, 1, 1, 15, 32, 0, 0, False], [35, 2, 1, None, None, None, None, False],
-             [26, 3, 1, 15, 32, 0, 0, False], [26, 3, 1, 15, 32, 1, 0, True],
-             [35, 4, 1, None, None, None, None, False], [26, 5, 1, 15, 32, 1, 0, False],
-             [26, 5, 1, 15, 32, 2, 0, True], [26, 5, 1, 16, 31, 2, 1, False],
-             [26, 5, 2, 15, 31, 2, 1, False], [26, 5, 3, 14, 31, 2, 1, False]]
+    # Earlier receipts predate the weapon field and cover only UMP-45.
+    weapon = data.get('weapon', 'ump-45')
+    assert weapon in PROFILES
+    profile = PROFILES[weapon]
+    slot, capacity = profile['slot'], profile['capacity']
+    spare = 2*capacity
+
+    def gun(equip, pulse, spent, reloads, completed, busy=False):
+        return [slot, equip, pulse, capacity-spent, spare-completed, reloads, completed, busy]
+
+    edges = [[19, 0, 0, 12, 24, 0, 0, False], gun(1, 0, 0, 0, 0),
+             gun(1, 1, 1, 0, 0), [35, 2, 1, None, None, None, None, False],
+             gun(3, 1, 1, 0, 0), gun(3, 1, 1, 1, 0, True),
+             [35, 4, 1, None, None, None, None, False], gun(5, 1, 1, 1, 0),
+             gun(5, 1, 1, 2, 0, True), gun(5, 1, 0, 2, 1),
+             gun(5, 2, 1, 2, 1), gun(5, 3, 2, 2, 1)]
     frames, timings = 0, []
     for side, row in enumerate(data['rows']):
         actor, peer = row['actor'], row['peer']
@@ -488,12 +510,12 @@ def verify(data, folder):
         assert actor['poses'] == edges[:2]+edges[3:]
         endpoint = [2150, 1210, 6075 if side else -3375]
         assert actor['receipts'] == peer['receipts'] == [
-            [n, True, 26, 'ump-45', 'miss', endpoint] for n in (1, 2, 3)]
+            [n, True, slot, weapon, 'miss', endpoint] for n in (1, 2, 3)]
         for client, own in ((actor, True), (peer, False)):
-            assert client['sounds'] == [['pulse', 26, 1, own], ['long-reload-complete', 26, 1, own],
-                                        ['pulse', 26, 2, own], ['pulse', 26, 3, own]]
-        timings.append(verify_contacts(actor))
-        verify_states(row, edges, Path(folder))
+            assert client['sounds'] == [['pulse', slot, 1, own], ['long-reload-complete', slot, 1, own],
+                                        ['pulse', slot, 2, own], ['pulse', slot, 3, own]]
+        timings.append(verify_contacts(actor, slot))
+        verify_states(row, edges, Path(folder), profile)
         frames += actor['frames']
     return dict(rooms=2, shots=6, rotations=4, interrupted=2, completed=2, unintended=0,
                 images=2*len(PHOTOS), frames=frames, knifeAgesMs=timings)
@@ -503,9 +525,10 @@ if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     for key in ('game', 'receipt', 'out'):
         parser.add_argument(key, type=Path)
+    parser.add_argument('--weapon', choices=tuple(PROFILES), default='ump-45')
     args = parser.parse_args()
     if not __debug__ or args.out.exists() or args.out.resolve().is_relative_to(args.game.resolve()):
         parser.error('Enable assertions and choose an unused output directory outside the game.')
-    report = run(args.game.resolve(), json.loads(args.receipt.read_bytes()), args.out.resolve())
+    report = run(args.game.resolve(), json.loads(args.receipt.read_bytes()), args.out.resolve(), args.weapon)
     print(verify(report, args.out))
     save(args.out/'summary.json', report)

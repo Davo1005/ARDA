@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from roundtrip_series import digest
 
 PRIOR = '49f80679db2501881589623b16d8251e50a8dd50'
-PROBE = """async ([includeFamas,includeGalil,includeMp5,includeUmp]) => {
+PROBE = """async ([includeFamas,includeGalil,includeMp5,includeUmp,includeMp7]) => {
   const base='/assets/arda/devices/';
   const {getEconomyProp}=await import('/assets/economy/skins.js');
   const {heldFirearm,supportForGrip}=await import(base+'held-firearm.js');
@@ -64,6 +64,7 @@ PROBE = """async ([includeFamas,includeGalil,includeMp5,includeUmp]) => {
   if(includeGalil)guns.push([30,'galil-ar','finishes']);
   if(includeMp5)guns.push([24,'mp5-sd','mp5SdFinishes']);
   if(includeUmp)guns.push([26,'ump-45','ump45Finishes']);
+  if(includeMp7)guns.push([28,'mp7','mp7Finishes']);
   for(const [slot,key,group] of guns){
     const finishes=(await import(base+'finishes/'+key+'/index.js'))[group];
     for(const finish of [null,...finishes])for(const team of ['cyan','amber'])for(const scale of [512,720]){
@@ -89,7 +90,7 @@ PROBE = """async ([includeFamas,includeGalil,includeMp5,includeUmp]) => {
 }"""
 
 
-def verify(record, receipt, awp, aug, famas=None, galil=None, mp5=None, ump=None):
+def verify(record, receipt, awp, aug, famas=None, galil=None, mp5=None, ump=None, mp7=None):
     if not __debug__:
         raise RuntimeError('Enable assertions')
     assert record['commit'] == receipt['commit'] and record['archive'] == receipt['sha256']
@@ -105,6 +106,8 @@ def verify(record, receipt, awp, aug, famas=None, galil=None, mp5=None, ump=None
         guns.append((24, mp5))
     if ump:
         guns.append((26, ump))
+    if mp7:
+        guns.append((28, mp7))
     cases = [(slot, look['id'], team, scale) for slot, art in guns
              for look, team, scale in product(art['looks'], ('cyan', 'amber'), (512, 720))]
     assert len(cases) == 44 * len(guns)
@@ -125,7 +128,7 @@ def verify(record, receipt, awp, aug, famas=None, galil=None, mp5=None, ump=None
     return dict(jobs=len(record['posts']), layersMatched=matched)
 
 
-def capture(game, receipt, include_famas=False, include_galil=False, include_mp5=False, include_ump=False):
+def capture(game, receipt, include_famas=False, include_galil=False, include_mp5=False, include_ump=False, include_mp7=False):
     from playwright.sync_api import sync_playwright
     from verify_web_package import environment, hashes, local_game
     inventory = game / 'SHA256SUMS'
@@ -138,7 +141,7 @@ def capture(game, receipt, include_famas=False, include_galil=False, include_mp5
         with local_game(temp, game, environment(temp)) as service, pw.chromium.launch(channel='chrome') as browser:
             page = browser.new_page()
             page.goto(f'http://127.0.0.1:{service.port}/health')
-            data = page.evaluate(PROBE, [include_famas, include_galil, include_mp5, include_ump])
+            data = page.evaluate(PROBE, [include_famas, include_galil, include_mp5, include_ump, include_mp7])
             data.update(commit=receipt['commit'], archive=receipt['sha256'], chrome=browser.version)
     assert hashes(game) == expected
     return data
@@ -152,6 +155,7 @@ if __name__ == '__main__':
     parser.add_argument('--galil', type=Path)
     parser.add_argument('--mp5', type=Path)
     parser.add_argument('--ump', type=Path)
+    parser.add_argument('--mp7', type=Path)
     args = parser.parse_args()
     if not __debug__ or args.out.exists() or args.out.resolve().is_relative_to(args.game.resolve()):
         parser.error('Enable assertions and use a new file outside the game.')
@@ -160,6 +164,7 @@ if __name__ == '__main__':
     galil = json.loads(args.galil.read_bytes()) if args.galil else None
     mp5 = json.loads(args.mp5.read_bytes()) if args.mp5 else None
     ump = json.loads(args.ump.read_bytes()) if args.ump else None
-    result = capture(args.game.resolve(), manifest, bool(famas), bool(galil), bool(mp5), bool(ump))
-    print(verify(result, manifest, awp, aug, famas, galil, mp5, ump))
+    mp7 = json.loads(args.mp7.read_bytes()) if args.mp7 else None
+    result = capture(args.game.resolve(), manifest, bool(famas), bool(galil), bool(mp5), bool(ump), bool(mp7))
+    print(verify(result, manifest, awp, aug, famas, galil, mp5, ump, mp7))
     args.out.write_bytes((json.dumps(result, indent=2)+'\n').encode())

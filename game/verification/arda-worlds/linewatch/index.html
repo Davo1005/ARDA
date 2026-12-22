@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARDA · MP7</title>
+<style>
+:root{color-scheme:dark;--mint:#9ce6d2;--amber:#ffbd79;--paper:#ebf0ec;--dim:#b8c4c1;--line:#354441}
+*{box-sizing:border-box}
+body{margin:0;background:#101918;color:var(--paper);font:16px/1.55 system-ui,sans-serif}
+header,main,footer{width:min(1100px,92%);margin:auto}
+header,nav,.bar,.group,.endpoints,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,footer{padding:20px 0}
+header{border-bottom:1px solid var(--line)}
+header b{letter-spacing:.24em;font-size:21px}
+nav{gap:18px;font-size:.95rem}
+a{color:var(--mint);text-underline-offset:4px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(2.3rem,6.5vw,4rem);line-height:1.14;letter-spacing:-.05em;padding:6px 0}
+h2{font-size:clamp(1.2rem,3vw,1.62rem);line-height:1.35}
+p{margin:10px 0 19px;max-width:84ch;color:var(--dim)}
+section{margin:32px 0}
+section+section,footer{border-top:1px solid var(--line);padding-top:24px}
+small,figcaption,.tick{font-size:.88rem;color:var(--dim)}
+.group{justify-content:flex-start;gap:7px}
+button{cursor:pointer;color:var(--paper);font:inherit;font-size:.93rem;border:1px solid var(--line);background:#1d2a28;border-radius:6px;padding:9px 13px}
+button[aria-pressed=true]{background:#183f33;border-color:#67c6ad;color:var(--mint)}
+:focus-visible,button:hover{outline:2px solid var(--amber);outline-offset:3px}
+.group button:disabled{opacity:.5;cursor:default}
+#compare{background:linear-gradient(143deg,#bac3c1,#e6e9e6 59%,#b8c2c3);margin:18px 0 12px;position:relative;border-radius:10px;isolation:isolate;overflow:hidden;aspect-ratio:1100/450;--pos:33%}
+#compare.hand{aspect-ratio:1282/832}#compare.hand img{object-position:50% 0}
+#compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 9px 6px #131a2038);pointer-events:none}
+#prior{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+#compare:after{position:absolute;content:"";inset:0 auto 0 var(--pos);width:2px;background:#1019188a;pointer-events:none}
+#compare span{position:absolute;top:9px;padding:3px 10px;background:#13201fe8;font-weight:600;font-size:.86rem;border-radius:5px}
+#before{left:9px;color:var(--amber)}
+#after{right:9px;color:var(--mint)}
+#divider{accent-color:var(--mint);width:100%;margin:0 0 6px;cursor:ew-resize}
+.endpoints{font-size:.91rem}
+.endpoints a:first-child,figure:first-child figcaption{color:var(--amber)}
+figcaption{margin:0 0 8px;color:var(--mint)}
+#finishes{margin-top:18px}
+#finishes button{font-size:.88rem;padding:7px 10px}
+#finishes button[aria-pressed=true]{background:#352b20;border-color:#bd8854;color:var(--amber)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:19px 0}
+.grid img{display:block;width:100%;height:auto;border-radius:8px;background:#1c2725}
+.grid a{display:block}
+#chart{margin:21px 0 0;display:grid;gap:11px;font-variant-numeric:tabular-nums}
+.timing{display:grid;grid-template-columns:90px 1fr 90px;align-items:center;gap:10px}
+.timing strong{text-align:right;font-weight:500}
+.track{display:flex;height:16px;border-radius:3px;background:#22332f;overflow:hidden}
+.track i{display:block}
+#chart .track i{background:var(--mint)}
+#chart .timing:first-child i{background:var(--amber)}
+#play.portrait img{max-height:480px;object-fit:contain}
+#numbers{font-variant-numeric:tabular-nums}
+@media(max-width:700px){.grid{grid-template-columns:1fr}section{margin:24px 0}nav{gap:12px}button{padding:8px 9px;font-size:.88rem}.timing{grid-template-columns:70px 1fr 76px;gap:6px;font-size:.86rem}#compare span{font-size:.72rem;padding:2px 5px;top:4px}#before{left:4px}#after{right:4px}}
+#measures{display:flex;gap:14px 24px;flex-wrap:wrap;margin:24px 0}
+#measures div{display:grid;gap:2px;flex:1 1 166px}
+#measures strong{font-size:1.24rem;font-variant-numeric:tabular-nums}
+#sector{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:#1d2a28;color:var(--mint);max-width:100%}
+#walk{width:100%;accent-color:var(--mint);cursor:ew-resize}
+#play figure img{object-fit:contain;max-height:450px}
+#trend{display:block;margin:16px 0 6px;width:100%;height:auto;background:#182522;border-radius:8px}
+#walkText{display:block;font-weight:600;margin:12px 0}
+#scene{margin-top:14px}
+#field{max-width:100%;border:1px solid var(--line);font:inherit;padding:8px;background:#203330;color:var(--mint)}
+#times{font-size:.9rem}
+@media (max-width:400px){.timing{grid-template-columns:65px minmax(28px,1fr) 91px}}
+</style>
+<header><b>ARDA</b><nav><a href="#play">Խաղի կադրեր</a><a href="#speed">Հիշողություն</a><a href="../lightpass/index.html">UMP-45</a><a href="../entryfire/index.html">MP5-SD</a><a href="../drawclock/index.html">Galil AR</a><a href="../firstdraw/index.html">FAMAS</a><a href="../lockstep/index.html">AUG</a><a href="../glassrun/index.html">AWP</a><a href="../marchline/index.html">M4A4</a><a href="../mixedfire/index.html">AK-47</a></nav></header>
+<main>
+<section>
+<small>22.12.2026 &nbsp; / &nbsp; a84a0ad</small>
+<h1>MP7</h1>
+<p>Տեղաշարժիր բաժանարարն ու համեմատիր մոդելները։ Ուշադրություն դարձրու նշանոցի մուգ ապակուն, լուսավոր կետին ու կոթի մետաղական հենակներին։ Կողքից կտեսնես նաև պահունակի նոր հիմքը։</p>
+<div class="bar">
+<div id="view" class="group" role="group" aria-label="Դիտման անկյուն"><button>Կողքից</button><button>Առաջին դեմքից</button></div>
+<div id="team" class="group" role="group" aria-label="Թիմ"><button>Փիրուզագույն</button><button>Սաթագույն</button></div>
+</div>
+<div id="compare"><img id="current" alt=""><img id="prior" alt=""><span id="before">Մինչև</span><span id="after">Հիմա</span></div>
+<input id="divider" type="range" min="0" max="100" value="33" aria-label="Նախկին տեսքի բաժինը">
+<div class="endpoints"><a id="oldLink">Նախկին պատկերը</a><a id="newLink">Նոր պատկերը</a></div>
+<div id="finishes" class="group" role="group" aria-label="Կողային տեսքի տարբերակներ"></div>
+<p id="detail" aria-live="polite"></p>
+</section>
+<section id="play">
+<h2>Վերալիցքավորումն առաջին դեմքից</h2>
+<p>Կրակոցից հետո խաղացողը փոխում է զենքը, վերադառնում MP7-ին ու վերալիցքավորում։ Կադրերը երկխաղացող փորձից են։ Երկու թիմերն էլ փորձել են նույն գործողությունները։</p>
+<div id="scene" class="group" role="group" aria-label="Խաղի պահ"><button>Ձեռքում</button><button>Դանակ</button><button>Ընդհատում</button><button>Վերալիցքավորում</button><button>Կրակոց</button></div>
+<div class="grid">
+<figure><figcaption>Փիրուզագույն թիմ</figcaption><a><img id="cyanPlay" alt=""></a></figure>
+<figure><figcaption>Սաթագույն թիմ</figcaption><a><img id="amberPlay" alt=""></a></figure>
+</div>
+<p id="status" aria-live="polite"></p>
+</section>
+<section id="speed">
+<h2>Երկու շրջայց 24 քարտեզով</h2>
+<p>Խաղացողը քարտեզը փոխելիս այլևս չի պահում անցած բոլոր վայրերի լուսավորության ցանցերը։ Ընտրիր այցելությունն ու համեմատիր Chrome-ի հիշողության ծախսը։</p>
+<svg id="trend" viewBox="0 0 800 210" aria-label="Հիշողության ծախսը 48 այցելության ընթացքում" role="img">
+<path stroke="#3c544b" d="M16 55H784M16 105H784M16 155H784M400 8V202" stroke-dasharray="5 6"/>
+<polyline id="past" fill="none" stroke="#ffbd79" stroke-width="4"/>
+<polyline id="now" fill="none" stroke="#9ce6d2" stroke-width="4"/>
+<line id="cursor" y1="8" y2="202" stroke="white" stroke-width="2"/>
+</svg>
+<input id="walk" type="range" min="0" max="47" value="47" aria-label="Այցելության համարը">
+<div class="bar"><span id="walkText"></span><select id="sector" aria-label="Քարտեզ"></select>
+<div id="lap" class="group" role="group" aria-label="Շրջայց"><button>Առաջին</button><button>Երկրորդ</button></div></div>
+<div aria-live="polite"><div id="chart"></div><p id="numbers"></p><p id="times"></p></div>
+<small>Չափել ենք JavaScript-ի զբաղեցրած հիշողությունը Chrome-ում՝ չօգտագործվող տվյալները մաքրելուց հետո։ Փորձարկման ընթացքում փոխվել է նաև համակարգչի ծանրաբեռնվածությունը։ Չափումը չի ներառում տեսաքարտի ամբողջ հիշողությունը։</small>
+</section>
+<section>
+<div class="bar"><h2>Նույն դիրքից՝ երկու տարբերակով</h2>
+<select id="field" aria-label="Քաղաք"><option value="yerevan">Երևան</option><option value="melbourne">Մելբուռն</option></select>
+<div id="seat" class="group" role="group" aria-label="Դիրք"><button>Փիրուզագույն</button><button>Սաթագույն</button></div></div>
+<div class="grid">
+<figure><figcaption>Մինչև</figcaption><a><img id="oldField" alt=""></a></figure>
+<figure><figcaption>Հիմա</figcaption><a><img id="newField" alt=""></a></figure>
+</div>
+<p>Բոլոր 48 այցելությունների ժամանակ ստուգել ենք տեսաքարտին ուղարկվող գագաթների դիրքերը, գույներն ու մակերևույթների ուղղությունները։ Տվյալները համընկել են բոլոր քարտեզներում։</p>
+</section>
+</main>
+<footer><a href="README.md">Փորձերի գրանցումները</a><a href="http://127.0.0.1:5081/">Խաղալ տեղական տարբերակը</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+const names=["MP7","Berry Finch","Lantern Walk","B-Side","Apricot Label","Pocket Wheel","Sill Cat","Snow Mitten","Night Tram","Greenhouse Peas","Late Checkout"], laps=[[["cape-town",58.7,1,243.6,0.5],["cinder-library",72.2,2,104.1,0.1],["cloudbell-conservatory",89.7,3,175.3,0.6],["depot",97.9,4,67.4,0.4],["gyumri",117.1,5,146.6,0.2],["harbor",128.6,6,88.2,0.0],["kestrel-cableway",141.8,7,111.2,0.1],["kiln-arcade",153.6,8,82.8,0.1],["lisbon",174.7,9,377.3,0.1],["marrakesh",174.7,9,150.5,0.0],["melbourne",192.1,10,185.7,0.4],["montreal",205.7,11,129.1,0.1],["observatory",213.0,12,87.9,0.0],["opal-viaduct",227.1,13,100.6,0.1],["rain-gardens",235.5,14,82.8,0.1],["reedline-conservatory",248.2,15,91.9,0.1],["rio-de-janeiro",285.8,16,350.2,0.6],["saffron-tideworks",278.5,16,132.1,0.1],["salt-archive",287.4,17,114.0,0.0],["seoul",305.0,18,166.5,0.1],["stockholm",318.9,19,129.7,0.0],["tideglass-works",324.7,20,56.5,0.2],["tokyo",362.1,21,365.3,6.1],["yerevan",378.2,21,388.8,3.3],["cape-town",354.5,21,117.7,0.1],["cinder-library",354.4,22,62.7,0.2],["cloudbell-conservatory",355.2,23,118.4,0.3],["depot",354.3,24,35.0,0.1],["gyumri",354.5,25,83.3,0.1],["harbor",354.3,26,46.8,0.2],["kestrel-cableway",354.4,27,68.4,0.1],["kiln-arcade",354.4,28,47.6,0.3],["lisbon",368.3,29,117.2,0.1],["marrakesh",354.7,29,87.7,0.1],["melbourne",354.4,30,84.9,0.1],["montreal",354.5,31,57.5,0.1],["observatory",354.2,32,41.5,0.1],["opal-viaduct",354.5,33,35.4,0.0],["rain-gardens",354.6,34,38.0,0.0],["reedline-conservatory",354.7,35,45.1,0.1],["rio-de-janeiro",377.1,36,195.8,0.2],["saffron-tideworks",355.5,36,83.3,0.1],["salt-archive",354.7,37,41.0,0.1],["seoul",355.3,38,75.9,0.2],["stockholm",354.8,39,64.2,0.1],["tideglass-works",354.7,40,27.5,0.1],["tokyo",378.8,41,208.5,11.9],["yerevan",378.7,41,221.2,5.1]],[["cape-town",50.0,1,411.5,0.8],["cinder-library",63.6,2,145.4,0.1],["cloudbell-conservatory",61.7,1,323.9,1.0],["depot",60.2,1,129.8,0.6],["gyumri",73.1,1,279.3,0.4],["harbor",73.5,1,164.6,0.2],["kestrel-cableway",80.3,1,185.4,0.1],["kiln-arcade",84.3,1,124.6,0.2],["lisbon",99.1,1,321.3,0.3],["marrakesh",99.1,1,186.1,0.3],["melbourne",108.6,1,243.7,0.6],["montreal",112.0,1,185.8,0.4],["observatory",111.2,1,120.1,0.1],["opal-viaduct",120.3,1,116.4,0.2],["rain-gardens",120.2,1,109.7,0.1],["reedline-conservatory",128.3,1,147.4,0.3],["rio-de-janeiro",158.9,1,501.8,0.6],["saffron-tideworks",151.6,1,182.4,0.2],["salt-archive",152.3,1,146.9,0.1],["seoul",164.0,1,177.9,0.3],["stockholm",167.9,1,169.9,0.3],["tideglass-works",166.0,1,76.6,0.0],["tokyo",200.1,1,486.3,5.4],["yerevan",216.3,1,581.7,5.0],["cape-town",203.0,1,149.0,0.3],["cinder-library",201.3,1,114.4,0.1],["cloudbell-conservatory",202.8,1,142.3,0.4],["depot",198.4,1,69.8,0.2],["gyumri",203.5,1,168.6,0.6],["harbor",198.6,1,89.1,0.3],["kestrel-cableway",200.3,1,103.5,0.2],["kiln-arcade",198.6,1,95.4,0.2],["lisbon",206.3,1,176.6,0.3],["marrakesh",200.6,1,141.2,0.3],["melbourne",202.6,1,118.7,0.2],["montreal",200.6,1,110.7,0.3],["observatory",197.2,1,46.8,0.3],["opal-viaduct",201.0,1,79.6,0.2],["rain-gardens",197.1,1,47.5,0.2],["reedline-conservatory",199.6,1,81.4,0.1],["rio-de-janeiro",215.0,1,247.2,0.5],["saffron-tideworks",201.7,1,135.0,0.3],["salt-archive",198.5,1,53.4,0.2],["seoul",203.2,1,144.8,0.5],["stockholm",200.4,1,107.4,0.2],["tideglass-works",196.0,1,50.8,0.0],["tokyo",216.8,1,273.0,21.5],["yerevan",216.7,1,316.7,3.2]]];
+let side=1, team=0, finish=0, scene=0;
+const teamName=()=>team?'amber':'cyan';
+function show(id,src,alt){
+ const img=el(id);
+ img.src=src+'.webp';img.alt=alt;
+ if(img.parentElement.tagName==='A')img.parentElement.href=img.src;
+}
+function compare(){
+ const src=side?teamName():'profile-'+finish;
+ const label=side?'MP7 · '+el('team').children[team].textContent:names[finish];
+ el('compare').classList.toggle('hand',!!side);
+ el('finishes').style.display=side?'none':'flex';
+ show('prior','line/prior/art/'+src,'Մինչև · '+label);
+ show('current','line/current/art/'+src,'Հիմա · '+label);
+ el('oldLink').href=el('prior').src;
+ el('newLink').href=el('current').src;
+ el('detail').textContent=side?'Թիմն ընտրելիս կփոխվի ձեռնոցի գույնը։ Ցուցադրված է հիմնական մոդելը։':'Կողային տեսք · '+label+'։ ';
+}
+
+function play(){
+ const tag=['held','knife','interrupt','reload','fire-3'][scene];
+ for(const t of ['cyan','amber'])show(t+'Play','line/current/mp7/'+t+'-'+tag,el('scene').children[scene].textContent+' · '+t);
+ el('status').textContent=[
+  'MP7-ի պահունակում կա 18 փամփուշտ։',
+  'Խաղացողը հեռախոսը շրջում է ու անցնում դանակի։ Փորձն անցկացվել է Chrome-ում՝ հպման նմանակմամբ։',
+  'Առաջին վերալիցքավորումն ընդհատելուց հետո պահունակում մնաց 17 փամփուշտ։',
+  'Վերալիցքավորման պահին պահունակն ու ձախ ձեռքը շարժվում են զենքից առանձին։',
+  'Վերջին կրակոցից հետո պահունակում մնաց 16 փամփուշտ, պահեստում՝ 35։'
+ ][scene];
+}
+const special={depot:'Prism Yard',observatory:'Alpine Observatory','rio-de-janeiro':'Rio de Janeiro'};
+for(const [key] of laps[0].slice(0,24)){
+ const name=special[key]||key.split('-').map(s=>s[0].toUpperCase()+s.slice(1)).join(' ');
+ el('sector').add(new Option(name,key));
+}
+const px=i=>16+i*768/47;
+const max=Math.max(...laps.flat().map(x=>x[1]));
+for(const [i,line] of ['past','now'].entries()){
+ el(line).setAttribute('points',laps[i].map((v,j)=>px(j)+','+(199-v[1]*182/max)).join(' '));
+}
+function chart(i){
+ el('walk').value=i;el('sector').selectedIndex=i%24;
+ el('cursor').setAttribute('x1',px(i));el('cursor').setAttribute('x2',px(i));
+ [...el('lap').children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===Math.floor(i/24))));
+ const [a,b]=laps.map(l=>l[i]);
+ el('walkText').textContent=(i+1)+' / 48 · '+el('sector').selectedOptions[0].text;
+ el('chart').replaceChildren();
+ [a,b].forEach((r,k)=>{
+  const line=document.createElement('div'),bar=document.createElement('span');
+  line.className='timing';bar.className='track';
+  const fill=document.createElement('i'),v=document.createElement('strong');
+  fill.style.width=100*r[1]/max+'%';bar.append(fill);v.textContent=r[1].toFixed(1)+' MiB';
+  line.append(k?'Հիմա':'Մինչև',bar,v);el('chart').append(line);
+ });
+ const delta=a[1]-b[1];
+ el('numbers').textContent=delta===0?'Հիշողության ծախսը նույնն էր։':Math.abs(delta).toFixed(1)+' MiB '+(delta>0?'պակաս':'ավելի')+' հիշողություն։';
+ el('times').textContent='Քարտեզի պատրաստումը՝ նախկինում '+a[3]+' մվ, հիմա '+b[3]+' մվ։ Նորմալների բուֆերի փոխանցումը՝ '+a[4]+' և '+b[4]+' մվ։';
+}
+let seat=0;
+function field(){
+ const city=el('field').value,team=seat?'amber':'cyan';
+ for(const [i,id] of ['oldField','newField'].entries()){
+  show(id,'line/'+(i?'current':'prior')+'/heap/'+city+'-'+team,el('field').selectedOptions[0].text+' · '+el('seat').children[seat].textContent);
+ }
+}
+el('divider').oninput=()=>el('compare').style.setProperty('--pos',el('divider').value+'%');
+for(const name of names){
+ const b=document.createElement('button');b.textContent=name==='MP7'?'Հիմնական':name;
+ el('finishes').append(b);
+}
+function group(id,select,initial=0){
+ const buttons=Array.from(el(id).querySelectorAll('button'));
+ buttons.forEach((button,i)=>button.onclick=()=>{
+  buttons.forEach((other,j)=>other.setAttribute('aria-pressed',String(j===i)));
+  select(i);
+ });
+ buttons[initial].click();
+}
+
+group('team',i=>{team=i;compare()});
+group('view',i=>{side=i;compare()},1);
+group('finishes',i=>{finish=i;compare()});
+group('scene',i=>{scene=i;play()});
+group('seat',i=>{seat=i;field()});
+el('sector').selectedIndex=23;
+group('lap',i=>chart(i*24+el('sector').selectedIndex),1);
+el('sector').onchange=()=>chart(24*Math.floor(+el('walk').value/24)+el('sector').selectedIndex);
+el('field').onchange=field;
+el('walk').oninput=()=>chart(+el('walk').value);
+</script>
+</html>

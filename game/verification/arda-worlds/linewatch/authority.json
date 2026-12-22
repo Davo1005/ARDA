@@ -1,0 +1,77 @@
+{
+  "server": "c11f68a723067057ce9afd81e226002d256d2e35c2e33f1fc4fc930d201bd981",
+  "stores": 3,
+  "bindings": 23,
+  "stages": [
+    {
+      "label": "joined",
+      "sweep": false,
+      "active": 13,
+      "held": 10,
+      "revoked": 0
+    },
+    {
+      "label": "valid",
+      "sweep": true,
+      "active": 13,
+      "held": 10,
+      "revoked": 0
+    },
+    {
+      "label": "command",
+      "sweep": false,
+      "active": 12,
+      "held": 10,
+      "revoked": 1
+    },
+    {
+      "label": "heldCommand",
+      "sweep": true,
+      "active": 12,
+      "held": 9,
+      "revoked": 2
+    },
+    {
+      "label": "logout",
+      "sweep": false,
+      "active": 11,
+      "held": 8,
+      "revoked": 4
+    },
+    {
+      "label": "removedExpiredAndRevoked",
+      "sweep": true,
+      "active": 8,
+      "held": 6,
+      "revoked": 9
+    },
+    {
+      "label": "isolatedFailure",
+      "sweep": true,
+      "active": 5,
+      "held": 4,
+      "revoked": 14
+    },
+    {
+      "label": "otherStoreExpired",
+      "sweep": true,
+      "active": 4,
+      "held": 3,
+      "revoked": 16
+    },
+    {
+      "label": "repeat",
+      "sweep": true,
+      "active": 4,
+      "held": 3,
+      "revoked": 16
+    }
+  ],
+  "staleCommandDenied": true,
+  "heldCommandDenied": true,
+  "explicitLogoutBindings": 2,
+  "validCommands": 4,
+  "failedCallbacks": 3,
+  "failedStoreBindings": 2,
+  "retryWithinSweep": true
+}
