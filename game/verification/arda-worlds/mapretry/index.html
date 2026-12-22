@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Քարտեզի բեռնման սխալ</title>
+<style>
+:root{color-scheme:dark;--accent:#7ee5dc;--paper:#edf3f3;--hint:#abbdc6;--line:#34434b}
+*{box-sizing:border-box}
+body{margin:0;background:#10171b;color:var(--paper);font:16px/1.55 "Segoe UI",sans-serif}
+main{width:min(1020px,92%);margin:auto;padding:20px 0 40px}
+header,footer,.bar,.buttons{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,footer,.bar{justify-content:space-between}
+header,footer{font-size:14px;color:var(--hint);padding:12px 0}
+header{border-bottom:1px solid var(--line)}
+header b{font:900 italic 26px Arial;letter-spacing:.11em;color:var(--accent)}
+h1{font-size:clamp(24px,4vw,38px);line-height:1.2;margin:24px 0 10px}
+p{margin:0;max-width:74ch;color:var(--hint)}
+a{color:var(--accent);text-underline-offset:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin:22px 0}
+.stats div{background:#1a252c;padding:14px 20px;font-size:14px}
+.stats b{display:block;font:600 23px/1.45 Consolas,monospace;color:var(--accent)}
+.bar{margin:15px 0}
+button{border:1px solid var(--line);color:inherit;background:transparent;padding:10px 14px;font:inherit;font-size:14px;cursor:pointer;border-radius:5px}
+button[aria-pressed=true]{background:var(--accent);color:#10171b;border-color:transparent;font-weight:bold}
+button:hover{border-color:var(--accent)}
+:is(a,button):focus-visible{outline:3px solid #fff;outline-offset:3px}
+figure{margin:0}
+img{display:block;width:100%;background:#0e1214;border-radius:6px;object-fit:contain}
+figcaption{padding:10px 0;color:var(--hint);font-size:15px}
+#steps{margin:8px 0 26px}
+footer{border-top:1px solid var(--line)}
+[hidden]{display:none}
+@media(max-width:680px){
+  .stats{grid-template-columns:1fr}
+  .stats div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;font-size:13px}
+  .stats b{font-size:18px;white-space:nowrap;order:2}
+  .buttons{gap:6px}
+  button{padding:10px;font-size:13px}
+  .bar{gap:12px}
+}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.compare article{min-width:0;background:#1a252c;border:1px solid var(--line);border-radius:8px;padding:15px}
+.compare img{width:auto;max-width:100%;margin:13px 0;border-radius:0}
+.compare p{font-size:14px}
+#frame{aspect-ratio:740/317}
+@media(max-width:630px){.compare{grid-template-columns:1fr}.compare article{padding:12px}}
+</style>
+<main>
+<header><b>ARDA</b><span>22.12.2026 &nbsp; / &nbsp; Երկու թիմով փորձարկում</span></header>
+<h1>Երբ քարտեզը չի բեռնվում</h1>
+<p>Եթե սերվերն արդեն պահել է տեղդ, սեղմիր <strong>Enter</strong>։ Խաղը նորից կփորձի բացել նույն սենյակը։ Երկու թիմով էլ ստուգեցինք, թե որ կոճակն է աշխատում բեռնման երկու հաջորդական սխալից հետո։</p>
+<div class="compare">
+<article>
+<a href="keys-start/summary.json">Մինչև ուղղումը · 728fa6a</a>
+<img id="old" src="keys-start/cyan.png" alt="Play">
+<p>Բոլոր 4 փորձերում Enter-ը նոր մուտք էր սկսում։ Պահված տեղը վերականգնելու համար ստիպված էինք կոճակն ընտրել մկնիկով։</p>
+</article>
+<article>
+<a href="keys-end/summary.json">Ուղղումից հետո · fefb406</a>
+<img id="now" src="keys-end/cyan.png" alt="Return to game">
+<p>Բոլոր 4 փորձերում Enter-ը կրկնեց վերադարձը։ Երկու խաղացողներն էլ շարունակեցին նույն ռաունդը՝ պահելով մնացած 11 փամփուշտը։</p>
+</article>
+</div>
+<div class="bar">
+<div class="buttons" id="story" role="group" aria-label="Փորձարկում">
+<button type="button">Երևան</button><button type="button">Depot</button>
+</div>
+<div class="buttons" id="team" role="group" aria-label="Թիմ">
+<button type="button">Երկնագույն</button><button type="button">Սաթագույն</button>
+</div>
+</div>
+<div class="bar">
+<strong id="world"></strong>
+<div class="buttons" id="version" role="group" aria-label="Տարբերակ">
+<button type="button">Մինչև ուղղումը</button><button type="button">Ուղղումից հետո</button>
+</div>
+</div>
+<figure>
+<img id="frame" src="fetch-end/cyan-after.webp" alt="Երևան">
+<figcaption id="caption" aria-live="polite"></figcaption>
+</figure>
+<div class="buttons" id="steps" role="group" aria-label="Կադր">
+<button type="button"></button><button type="button"></button><button type="button"></button>
+</div>
+<footer>
+<a id="evidence" href="fetch-end/summary.json">Փորձի արդյունքները</a>
+<a href="README.md">Բոլոր ստուգումները</a>
+</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const state={story:0,team:0,version:1,steps:1};
+const retry=[
+ ['before','Վերադարձ','Խաղացողը վերադարձել է Երևան։ Պահպանվել են թիմը, ռաունդը և M4A4-ի Cable Crossing տեսքը։'],
+ ['after','Կրակոց','Խաղացողը շարժվեց աջ և մեկ անգամ կրակեց։ Երկու կողմն էլ գրանցեցին մեկ կրակոց։ Փամփուշտների թիվը 12-ից դարձավ 11։']
+];
+const reload=[
+ ['pending','Սպասում','Մյուս խաղացողի տեսադաշտը, երբ առաջին խաղացողի էջը դեռ սպասում էր քարտեզին։'],
+ ['restored','Վերադարձ','Էջը թարմացնելուց հետո խաղացողը վերադարձավ նույն տեղը։ Նախորդ կրակոցը չկրկնվեց։'],
+ ['fired','Կրակոց','Կրակոցը գրանցվեց միայն նոր հրամանից հետո։ Դուրս գալուց հետո տեղն ազատվեց։']
+];
+function draw(){
+ const {story,team,version,steps}=state;
+ const frames=story?reload:retry;
+ const [tag,label,details]=frames[steps];
+ const color=team?'amber':'cyan';
+ document.documentElement.style.setProperty('--accent',team?'#ffc379':'#7ee5dc');
+ el('world').textContent=story?'Էջի թարմացում բեռնման պահին':team?'Քարտեզի տարբերակները չեն համընկնում':'Քարտեզը հասանելի չէ · HTTP 503';
+ for(const [id,value] of Object.entries(state)){
+   Array.from(el(id).children).forEach((b,i)=>{
+     b.setAttribute('aria-pressed',String(i===value));
+     if(id==='steps'){
+       b.hidden=i>=frames.length;
+       b.textContent=frames[i]?.[1]||'';
+     }
+   });
+ }
+ const path=(story?'hidden':'fetch')+(version?'-end/':'-start/');
+ el('old').src='keys-start/'+color+'.png';
+ el('now').src='keys-end/'+color+'.png';
+ el('frame').src=path+color+'-'+tag+'.webp';
+ el('frame').alt=el('world').textContent+' · '+label;
+ el('caption').textContent=details;
+ el('evidence').href=path+'summary.json';
+}
+for(const id of Object.keys(state)){
+ Array.from(el(id).children).forEach((b,i)=>b.addEventListener('click',()=>{
+   if(id==='story'&&state.story!==i)state.steps=+i;
+   state[id]=i;
+   draw();
+ }));
+}
+draw();
+</script>
+</html>

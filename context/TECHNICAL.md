@@ -29,7 +29,11 @@ To inspect a saved residential variant in an isolated game copy, run `python too
 
 ### Local player · 22 December 2026
 
-[Switchyard](../game/verification/arda-worlds/switchyard/README.md) is the current verified pair at `728fa6ade146`. Use `--checkpoint switchyard` and `python -I -B game/qa/switchyard_check.py --port 5081`. Both archives are in `../ARDA-Verified-728fa6a/` on the build machine. Both loopback ports 5080 and 5081 serve `.local-check/switchyard/live`. Keep existing profiles. Follow START-HERE on another computer.
+[Map retry](../game/verification/arda-worlds/mapretry/README.md) is the current verified pair at `fefb406afd9c`. Use `--checkpoint mapretry` and `python -I -B game/qa/mapretry_check.py --port 5081`. The build machine keeps both archives in `../ARDA-Verified-fefb406/`. Both loopback ports 5080 and 5081 serve `.local-check/mapretry/live`. Keep existing profiles. Follow START-HERE on another computer.
+
+[Compare the focused buttons and the two arenas](../game/verification/arda-worlds/mapretry/index.html). When loading the arena fails after welcome, the browser already has a reservation for the player. Focus the visible Return to game action after disconnect so Enter includes the latest proof. Preserve the ordinary Join fallback when the player has no reservation. The original 30 second window applies after each disconnect.
+
+[Switchyard](../game/verification/arda-worlds/switchyard/README.md) was the previous verified pair at `728fa6ade146`.
 
 [See the new room and the late map response](../game/verification/arda-worlds/switchyard/index.html). An open socket can have a server seat before the client processes its welcome. On Leave or the 10 second timeout, send the explicit normal close and clear only an attempted return or a joined seat. Before upgrade, a timeout preserves a prior reservation. Verify that an old room cannot reclaim focus or replay a shot. Real disconnects retain the existing hold policy.
 
