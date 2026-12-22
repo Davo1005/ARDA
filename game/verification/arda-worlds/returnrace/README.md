@@ -33,6 +33,12 @@ The [native fixture](../../../qa/ReturnRaceChecks/README.md) controlled both clo
 * Separate loopback WebSocket runs put two 8v8 rooms in Yerevan and Tokyo on each of the [player](twoplayer.json) and [internal](twoserver.json) builds at the same time. Each build passed 32 returns, four replacements and four admissions after expiry. [Real-time expiry](expiry.json) also passed in Harbor.
 * Three tests of message order covered 4,992 deliveries across [run 1](orders-1.json), [run 2](orders-2.json) and [run 3](orders-3.json). The corner tests covered 64 rooms in four runs with [explicit exits](leave1.json), [held seats](hold1.json), [held seats again](hold2.json) and [explicit exits again](leave2.json). The longest measured gap between matched server updates was 68 ms on this machine. [Authority](authority.json) and [outbox](outbox.json) checks passed again.
 
+## Two browser tabs
+
+[Chrome results](tabs.json) in Harbor on the updated game show a wording issue. The [refusal message](tab-message.png) points to “Join room” while the [button](tab-button.png) says “Play”. The losing tab cleared its own return and left the winner in control.
+
+To repeat, disconnect a player in a two-player match. Open a second tab from the disconnected one so that it inherits the same session storage. Start Return in both tabs. Pause both identity responses, release the first and wait for the opponent to see two active seats. Release the other response. Check the losing tab and close it. Sprint and fire from the winner, disconnect, then return again. Swap the order on the other team. Both orders passed. The full-room WSS test above covers concurrent requests reaching the server.
+
 ## Release checks
 
 * [All 24 maps](worlds.json) matched the previous results on both teams. None of 384 starting seats were exposed. We checked 2,368 fixed bot visits, 384 pursuits, 3,072 deck races, 150 cover cases and 2,211,840 moving sight samples. The six previously recorded pursuit contacts remain. [7,680 movement starts and 80 corners](movement.json) matched the prior fixtures.
