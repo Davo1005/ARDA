@@ -172,7 +172,12 @@ def play(url, sink, out):
         actor.keyboard.press('Space')
         peer.wait_for_function('audit.other.pulseSequence===1 && audit.other.longAmmo.loaded===11')
         actor.keyboard.up('c')
+        # The peer can receive the shot while the shooter's HUD still shows a
+        # full magazine. The game accepts R only once that local action is ready.
+        actor.wait_for_function('''audit.me.pulseSequence===1 && audit.me.longAmmo.loaded===11 &&
+            document.querySelector('#reload-device[aria-disabled="false"]:not([hidden])')!==null''')
         actor.keyboard.press('r')
+        assert actor.evaluate("audit.sent.filter(type=>type==='reload').length") == 1
         peer.wait_for_function('audit.other.longAmmo.reloading')
         during=photo(actor,'reload')
         peer.wait_for_function('!audit.other.longAmmo.reloading && audit.other.longAmmo.loaded===12')

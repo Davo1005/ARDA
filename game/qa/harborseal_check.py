@@ -74,18 +74,18 @@ def package_pair(refs):
     print('Verified repeat builds, 24 maps, both teams and ten Ranked profiles.')
 
 
-def multiplayer(server):
-    samples=read('rooms')
-    assert samples['checkpoint']=='harborseal'
+def multiplayer(server, *, checkpoint='harborseal', reader=read):
+    samples=reader('rooms')
+    assert samples['checkpoint']==checkpoint
     totals=rooms.verify(samples)
     assert totals['shots']==1332 and totals['partialReloads']==34
-    result=read('handoff')
-    assert result['commit']==REV and result['sha256']==server['sha256']
+    result=reader('handoff')
+    assert result['commit']==server['commit'] and result['sha256']==server['sha256']
     handoff.verify(result)
     for direct,returned in zip(samples['rows'],result['trials'],strict=True):
         assert direct['weapon']==returned['weapon'] and direct['timeline'][-1][5:8]==returned['timeline'][-1][5:8]
-    wss=read('wss')
-    assert wss['commit']==REV and wss['archiveSha256']==server['sha256']
+    wss=reader('wss')
+    assert wss['commit']==server['commit'] and wss['archiveSha256']==server['sha256']
     assert wss['loopbackOnly'] and wss['installationUnchanged'] and wss['returnLogins']==2
     assert wss['servedAssets']==server['servedAssets'] and wss['missingFilms']==20
     assert [m['world'] for m in wss['matches']]==['gyumri','yerevan']

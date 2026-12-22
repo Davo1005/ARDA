@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Վերադարձ նույն թիմ</title>
+<style>
+:root{color-scheme:dark;--mint:#75ead4;--amber:#ffd07b;--muted:#a9c0c5;--line:#31454b}
+*{box-sizing:border-box}
+body{margin:0;color:#f0f5f6;background:#0d1619;font:16px/1.55 "Segoe UI",sans-serif}
+main{margin:auto;padding:24px 0 42px;width:min(1240px,92%)}
+header,footer,nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,footer{justify-content:space-between}
+header{padding-bottom:16px;border-bottom:1px solid var(--line)}
+header,footer,figcaption{color:var(--muted);font-size:14px}
+header strong{color:var(--mint);font:900 italic 26px Arial;letter-spacing:3px}
+h1{margin:24px 0 6px;font-size:clamp(23px,4vw,35px);line-height:1.22}
+p{margin:0;color:var(--muted);max-width:81ch}
+nav{margin:20px 0 12px}
+button{border:1px solid #456169;color:inherit;background:transparent;padding:10px 13px;border-radius:6px;font:inherit;font-size:14px;cursor:pointer;min-height:44px}
+button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#0d1619;font-weight:600}
+button:hover{border-color:var(--mint)}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+a{color:var(--mint);text-underline-offset:4px}
+article{border-radius:10px;background:#17262a;padding:20px;margin:16px 0}
+[hidden]{display:none}
+main{min-width:0}
+h2{font-size:21px;line-height:1.25;margin:0 0 8px}
+nav{margin:12px 0 16px}
+button{flex:1 0 auto}
+figure{margin:0}
+img{display:block;max-width:100%;width:100%;height:auto;border-radius:5px}
+figcaption{padding-top:6px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+small{color:var(--mint);font-weight:600;font-size:14px}
+footer{padding-top:10px;border-top:1px solid var(--line)}
+@media(max-width:660px){.pair{grid-template-columns:1fr}article{padding:13px}button{padding:10px}}
+#controls{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:14px;align-items:end}
+nav{margin:0;flex-wrap:nowrap}
+select{width:100%;min-height:44px;font:inherit;font-size:15px;border-radius:6px;border:1px solid #456169;padding:9px;background:#101a1f;color:#f0f5f6}
+label,small{display:block;font-size:14px;color:var(--muted);margin:0 0 6px}
+button{padding:10px;white-space:nowrap}
+#shots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;margin:15px 0}
+#outcome{color:var(--mint);font-size:17px;margin:20px 0 5px}
+#details{margin:12px 0 0;font-size:15px}
+#amber[aria-pressed=true]{background:var(--amber);border-color:var(--amber)}
+footer{margin-top:24px}
+@media(max-width:960px){#controls{grid-template-columns:1fr 1fr}#pick{grid-column:1/-1}}
+@media(max-width:735px){#shots{grid-auto-flow:row;grid-template-columns:1fr}}
+@media(max-width:645px){#controls{grid-template-columns:1fr}button{padding-inline:5px;font-size:13px}}
+</style>
+<main>
+<header><strong>ARDA</strong><span>22 դեկտեմբեր 2026 · Տեղական փորձարկում</span></header>
+<h1>Կրակի կոճակն այլևս ինքնուրույն չի վերադարձնում խաղ</h1>
+<p>Երբ կապն ընդհատվում էր կրակելիս, սեղմած պահած Space-ը գործարկում էր «Վերադառնալ խաղ» կոճակը։ Երկու թիմով հինգ ռեժիմ փորձեցինք։ Նախկինում խնդիրը կրկնվեց բոլոր 10 փորձերում։ Ուղղումից հետո՝ ոչ մեկում։</p>
+<article>
+<div id="controls">
+<div id="pick"><label for="scenario">Փորձարկում</label>
+<select id="scenario">
+<optgroup label="Շարժում և կրակ · M4A4">
+<option value="casual">Casual · Տոկիո</option>
+<option value="ranked">Ranked 5v5 · Տոկիո</option>
+<option value="zone-control">Zone Control · Opal Viaduct</option>
+<option value="relay-run">Relay Run · Opal Viaduct</option>
+<option value="gun-game">Gun Game · Տոկիո</option>
+</optgroup>
+<optgroup label="Նշանոց · AWP · Breakwater">
+<option value="blur">Ներդիրի փոփոխություն</option>
+<option value="tab">Tab ստեղն</option>
+<option value="return">Կապի ընդհատում</option>
+</optgroup>
+<optgroup label="Հպում · 640 × 320">
+<option value="19">M4A4 · Prism Yard</option>
+<option value="27">AWP · Prism Yard</option>
+</optgroup>
+</select></div>
+<div><small>Թիմ</small><nav id="team" aria-label="Թիմ">
+<button id="cyan" aria-pressed="true">Փիրուզագույն</button>
+<button id="amber" aria-pressed="false">Սաթագույն</button>
+</nav></div>
+<div><small>Փաթեթ</small><nav id="stage" aria-label="Փաթեթ">
+<button id="old" aria-pressed="false">Նախորդ</button>
+<button id="new" aria-pressed="true">Ուղղված</button>
+</nav></div>
+</div>
+<h2 id="outcome" aria-live="polite"></h2>
+<div id="shots"></div>
+<p id="details"></p>
+</article>
+<footer><a href="README.md">Ստուգման արդյունքները</a><a href="player.json">Փաթեթը</a><a href="rooms.json">17 զենքերը</a><a href="worlds.json">24 քարտեզները</a></footer>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+const active=group=>byId(group).querySelector('[aria-pressed=true]').id;
+function render(){
+  const id=byId('scenario').value,team=active('team'),version=active('stage');
+  const touch=['19','27'].includes(id),scope=['blur','tab','return'].includes(id);
+  const folder=touch?'touch':scope?'scope':'modes/'+id;
+  const file=touch||scope?team+'-'+id:id+'-'+team;
+  const phases=touch?['held','returned','fresh']:scope?['before','after','fresh']:['before','after'];
+  const labels=touch||scope?['Մինչև ընդհատումը','Վերադառնալուց հետո','Նոր սեղմումից հետո']:['Մինչև առաջին կրակոցը · 12 փամփուշտ','Վերադարձից և նոր կրակոցից հետո · 10 փամփուշտ'];
+  byId('outcome').textContent=touch?'Հին հպումները չեն շարժում խաղացողին':scope?'Նշանոցը բացվում է նոր հրամանով · 3× → 1× → 3×':
+    version==='old'?'Սեղմած պահած Space-ը վերադարձրեց խաղացողին։':'Խաղացողը վերադարձավ միայն Space-ը նորից սեղմելուց հետո։';
+  byId('details').textContent=touch?'Այս փորձը կատարվել է Chrome-ի հպումների նմանակմամբ։ Ֆիզիկական հեռախոսով ստուգումը դեռ առջևում է։':
+    scope?'Երկու տարբերակներում էլ հին սեղմումը կրակոց չառաջացրեց։ Նորից նշան բռնելուց հետո խաղացողը կրակեց մեկ անգամ։':
+    'Երկու տարբերակներում էլ խաղացողը վերադարձավ նույն թիմ՝ պահպանելով M4A4 Cable Crossing-ը և ձայնի ընտրությունը։ Առաջին կրակոցը կատարվել է մինչև ընդհատումը, երկրորդը՝ վերադառնալուց հետո։';
+  byId('shots').replaceChildren(...phases.map((phase,i)=>{
+    const frame=document.createElement('figure'),img=new Image(),label=document.createElement('figcaption');
+    img.src=version+'/'+folder+'/'+file+'-'+phase+'.webp';
+    img.alt=byId('scenario').selectedOptions[0].label+' · '+labels[i];
+    label.textContent=labels[i];
+    frame.append(img,label);
+    return frame;
+  }));
+}
+for(const button of document.querySelectorAll('nav button'))button.onclick=()=>{
+  for(const item of button.parentElement.children)item.setAttribute('aria-pressed',String(button===item));
+  render();
+};
+byId('scenario').onchange=render;
+render();
+</script>
+</html>
