@@ -91,7 +91,8 @@ def stage_data(stage):
                 views=views(stage, (prior.read if stage == 'prior' else read)('player')))
 
 
-def builds(refs, *, read=read, root=ROOT, revision=REV, checkpoint='seatclock', previous=prior):
+def builds(refs, *, read=read, root=ROOT, revision=REV, checkpoint='seatclock', previous=prior,
+           changed_modules=()):
     player = refs['player']
     assert player['checkpoint'] == checkpoint and player['commit'] == revision
     beacon_rebuild.verify(read('reproduced'), refs)
@@ -102,9 +103,11 @@ def builds(refs, *, read=read, root=ROOT, revision=REV, checkpoint='seatclock', 
         changed = ['PrismYard.Server.dll', 'PrismYard.Server.staticwebassets.endpoints.json', 'SHA256SUMS']
         if key == 'player':
             changed.append('README.txt')
+        web_files = ['wwwroot/' + module + suffix for module in changed_modules for suffix in ('', '.br', '.gz')]
+        changed.extend(web_files)
         assert comparison[key] == dict(before=previous.read(key)['sha256'], after=data['sha256'],
                                        changed=sorted(changed),
-                                       identicalWebFiles=data['servedAssets'] + 2 * data['compressedPairs'])
+                                       identicalWebFiles=data['servedAssets'] + 2 * data['compressedPairs'] - len(web_files))
         assert outputs[key] == dict(commit=revision, archive=data['sha256'], inventory=data['inventorySha256'],
                                     server=data['serverSha256'], files=data['files'],
                                     output=sha256((root/'native.json').read_text('utf8').encode()).hexdigest())

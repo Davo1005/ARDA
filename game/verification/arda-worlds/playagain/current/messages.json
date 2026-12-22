@@ -1,0 +1,90 @@
+{
+  "reference": false,
+  "controller": "132182be2d861e6b4beb041c599ad0dc852efbbf1a424a99d516c1c80793ea2d",
+  "client": "39eb084729927f0618039f349d8400b826b5354ad8df12e3601108ea047cb694",
+  "html": "10247fd1ca1c0bdc635616568e3638dcb13f2c89212b4cfbc94fb80ac340fe8a",
+  "labels": [
+    "Check access and join",
+    "Create room",
+    "Play"
+  ],
+  "retry": "Return to game",
+  "fallback": [
+    "Play",
+    "Play"
+  ],
+  "rows": [
+    {
+      "name": "expired",
+      "offer": true,
+      "text": "Your reserved seat has expired. Select Play to request an open seat."
+    },
+    {
+      "name": "conflict",
+      "offer": true,
+      "text": "The requested seat is unavailable. Select Play to check for an open seat."
+    },
+    {
+      "name": "proof",
+      "offer": true,
+      "text": "The server could not verify this return. Select Play to join with your current account."
+    },
+    {
+      "name": "competing",
+      "offer": true,
+      "text": "This return is no longer available. If you’re already playing in another tab, continue there. Otherwise, select Play to request an open seat."
+    },
+    {
+      "name": "full",
+      "offer": false,
+      "text": "Your previous team has no open seat. Choose another room or join again later."
+    },
+    {
+      "name": "verified",
+      "offer": false,
+      "text": "This room requires a verified account. Sign in before joining again."
+    },
+    {
+      "name": "occupied",
+      "offer": false,
+      "text": "This player already has a seat in this room."
+    },
+    {
+      "name": "denied",
+      "offer": false,
+      "text": "The server denied this return. Check your account before joining again."
+    },
+    {
+      "name": "identity",
+      "offer": false,
+      "text": "The server denied this return. Check your account before joining again."
+    },
+    {
+      "name": "policy",
+      "offer": false,
+      "text": "The server declined this return. Check your room access before joining again."
+    },
+    {
+      "name": "ban",
+      "offer": false,
+      "text": "You cannot return while your account is banned."
+    }
+  ],
+  "controls": [
+    "single-flight",
+    "retry",
+    "cancel",
+    "late-failure",
+    "welcome",
+    "hand",
+    "network",
+    "storage-blocked",
+    "connected-denial",
+    "leave",
+    "ban-priority",
+    "invalid-storage",
+    "clear-on-leave",
+    "disconnect-before-open",
+    "disconnect-before-rejection"
+  ]
+}

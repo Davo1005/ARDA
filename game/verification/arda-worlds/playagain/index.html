@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Վերադարձ խաղին</title>
+<style>
+:root{color-scheme:dark;--ice:#97ece4;--sun:#ffc183;--dim:#b4c6c8;--line:#2d4248}
+*{box-sizing:border-box}body{background:#0d171b;color:#edf4f5;font:16px/1.55 system-ui,sans-serif;margin:0}
+header,main,footer{margin:auto;width:min(1060px,92%)}header,footer,.row,.keys,nav,figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{padding:20px 0;border-bottom:1px solid var(--line)}header b{letter-spacing:.24em;font-size:21px}
+a{color:var(--ice);text-underline-offset:5px}nav{gap:20px;font-size:.93rem}
+main{padding:32px 0 16px}h1,h2,p{margin:0}h1{font-size:clamp(1.72rem,4.1vw,2.92rem);line-height:1.24;margin:9px 0 12px;letter-spacing:-.024em}
+p,small,footer{color:var(--dim)}p{max-width:88ch;margin:10px 0 20px}small{font-size:.86rem}
+section{margin-top:32px}h2{font-size:clamp(1.12rem,2.5vw,1.45rem);line-height:1.35}
+button{font:inherit;font-size:.96rem;padding:9px 13px;border-radius:7px;background:#1b2a30;color:inherit;cursor:pointer;border:1px solid var(--line)}
+button[aria-pressed=true]{background:#173532;color:var(--ice);border-color:#68bdb1}
+button:hover,:focus-visible{outline:2px solid var(--sun);outline-offset:3px}.keys{justify-content:flex-start;gap:7px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}figure{margin:0;min-width:0}
+.panel{padding:16px;background:#142227;border-radius:10px;border:1px solid var(--line);text-align:center}
+figcaption{padding-bottom:14px}figcaption b{color:var(--sun)}figure+figure figcaption b{color:var(--ice)}
+.panel img{width:min(100%,389px);vertical-align:top;border-radius:4px}.game img{width:100%;display:block;border-radius:8px}
+.summary{display:flex;gap:9px 26px;flex-wrap:wrap;align-items:center;padding:16px 0;border-block:1px solid var(--line)}
+.summary strong{color:var(--ice);font-size:1.12rem}.summary small{flex:1 1 28rem}
+footer{padding:20px 0 36px;border-top:1px solid var(--line);font-size:.93rem}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:14px}.panel{padding:11px}main{padding-top:20px}nav{gap:12px}button{font-size:.9rem;padding:9px 10px}section{margin-top:24px}}
+</style>
+<header><b>ARDA</b><nav><a href="../returnrace/index.html">Շարժումը վերադարձից հետո</a><a href="../chamberline/index.html">Զինանոց</a></nav></header>
+<main>
+<small style="color:var(--sun)">ՆԱՎԱՀԱՆԳԻՍՏ &nbsp; / &nbsp; 22.12.2026</small>
+<h1>Երբ խաղը բաց է երկու պատուհանում</h1>
+<p>Եթե մյուս պատուհանում արդեն խաղում ես, շարունակիր այնտեղ։ Երբ տեղն ազատվի, կարող ես նաև այս պատուհանից սեղմել <b>Play</b> ու նորից միանալ։ Հիմա խաղն ինքն է բացում անհրաժեշտ բաժինը և ընտրում կոճակը։</p>
+<div class="summary"><strong>0/6 → 6/6</strong><small>Երկու թիմերի բոլոր վեց փորձերում Play կոճակը հայտնվեց էկրանին և այն հնարավոր էր անմիջապես սեղմել Enter ստեղնով։ Նախկինում պետք էր ձեռքով բացել Game բաժինը։</small></div>
+<section>
+<div class="row"><h2>Ո՞ր բաժինն էր բաց մինչ վերադարձը</h2>
+<div class="keys" id="side" role="group" aria-label="Թիմ"><button>Կապույտ թիմ</button><button>Նարնջագույն թիմ</button></div></div>
+<p>Ընտրիր բաժինը՝ նույն իրավիճակը թարմացումից առաջ ու հետո տեսնելու համար։ Անունը և սենյակի տվյալները ծածկված են նկարներում։</p>
+<div class="keys" id="panel" role="group" aria-label="Սկզբնական բաժին"><button>Կարգավորումներ</button><button>Ընկերներ</button><button>Զինանոց</button></div>
+<div class="grid">
+<figure class="panel"><figcaption><b>Մինչև ուղղումը</b><small>32edc75</small></figcaption><a><img id="prior" alt=""></a></figure>
+<figure class="panel"><figcaption><b>Ուղղումից հետո</b><small>bd8c021</small></figcaption><a><img id="current" alt=""></a></figure>
+</div>
+<p id="caption" aria-live="polite"></p>
+</section>
+<section>
+<h2>Ո՞վ շարունակեց խաղը</h2>
+<p>Մյուս պատուհանը չկարողացավ զբաղեցնել արդեն օգտագործվող տեղը։ Տեղը պահպանած խաղացողը կարողացավ նորից անջատվել ու վերադառնալ՝ պահպանելով մնացած փամփուշտները։ Խաղից դուրս գալուց հետո մյուս պատուհանն ազատ տեղում սկսեց նոր խաղ։</p>
+<div class="grid">
+<figure class="game"><figcaption><b>Վերադարձած խաղացողը</b><small>10 / 12</small></figcaption><a><img id="winner" alt=""></a></figure>
+<figure class="game"><figcaption><b>Նոր մուտքից հետո</b><small>11 / 12</small></figcaption><a><img id="fresh" alt=""></a></figure>
+</div>
+<p>Երկու կադրերն էլ թարմացված խաղից են։ Սեղմիր նկարի վրա՝ այն ամբողջ չափով բացելու համար։</p>
+</section>
+</main>
+<footer><span>Տեղական փորձարկում · Chrome</span><nav><a href="prior/panels.json">Առաջ</a><a href="current/panels.json">Հիմա</a><a href="README.md">Ստուգման տվյալներ</a></nav></footer>
+<script>
+const id = name => document.getElementById(name);
+let side=0,panel=0;
+function show(target,path,alt){
+  const image=id(target);
+  image.parentElement.href=image.src=path;
+  image.alt=alt;
+}
+function refresh(){
+  const prefix=['cyan','amber'][side]+'-', active=['settings','friends','loadout'][panel];
+  const label=id('panel').children[panel].textContent;
+  const team=id('side').children[side].textContent;
+  for(const stage of ['prior','current']){
+    show(stage,stage+'/panels/'+prefix+active+'.png',team+' · '+(stage==='prior'?label:'Play'));
+  }
+  show('winner','current/'+prefix+'winner.webp',team+' · Վերադարձած խաղացողի կրակոցը');
+  show('fresh','current/'+prefix+'fresh.webp',team+' · Առաջին կրակոցը նոր մուտքից հետո');
+  id('caption').textContent=team+' · «'+label+'» բաժնից վերադառնալիս ազատված տեղը զբաղեցրինք '+(side?'Enter ստեղնով։':'Play կոճակը սեղմելով։');
+}
+function init(group,change){
+  for(const [index,button] of Array.from(id(group).children).entries()){
+    button.setAttribute('aria-pressed',index===0);
+    button.onclick=()=>{
+      for(const option of id(group).children)option.setAttribute('aria-pressed',option===button);
+      change(index);
+      refresh();
+    };
+  }
+}
+init('side',value=>side=value);
+init('panel',value=>panel=value);
+refresh();
+</script>
+</html>
