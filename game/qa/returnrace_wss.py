@@ -180,7 +180,7 @@ def verify(data, receipt):
     if not __debug__:
         raise RuntimeError('Enable assertions')
     checkpoint = data['checkpoint']
-    assert checkpoint in ('seatclock', 'returnrace', 'playagain')
+    assert checkpoint in ('seatclock', 'returnrace', 'playagain', 'stillaim')
     reference = checkpoint == 'seatclock'
     assert data['commit'] == receipt['commit'] and data['archive'] == receipt['sha256']
     assert data['server'] == receipt['serverSha256'] and receipt['internalOnly']
@@ -211,7 +211,7 @@ if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('archive_folder', type=Path)
     parser.add_argument('output', type=Path)
-    parser.add_argument('--checkpoint', choices=('seatclock', 'returnrace', 'playagain'), default='returnrace')
+    parser.add_argument('--checkpoint', choices=('seatclock', 'returnrace', 'playagain', 'stillaim'), default='returnrace')
     args = parser.parse_args()
     if not __debug__ or args.output.exists():
         parser.error('Enable assertions and supply a new output file')

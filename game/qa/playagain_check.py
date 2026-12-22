@@ -26,7 +26,7 @@ def read(name):
     return json.loads((ROOT / (name + '.json')).read_bytes())
 
 
-def controller(stage, pins, reference):
+def controller(stage, pins, reference, *, read=read):
     record = read(stage + '/messages')
     assert record['reference'] is reference
     assert record['html'] == pins['index.html']
@@ -49,8 +49,8 @@ def controller(stage, pins, reference):
     return record['rows']
 
 
-def browser(stage, receipt, pins, reference):
-    rows = controller(stage, pins, reference)
+def browser(stage, receipt, pins, reference, *, read=read, root=ROOT):
+    rows = controller(stage, pins, reference, read=read)
     report = read(stage + '/summary')
     assert report['reference'] is reference and report['client'] == pins['game-reconnect.js']
     assert report['archiveSha256'] == receipt['sha256'] and report['commit'] == receipt['commit']
@@ -58,8 +58,8 @@ def browser(stage, receipt, pins, reference):
     for name in ('inventorySha256', 'serverSha256'):
         assert report[name] == receipt[name]
     assert all(r['message'] == rows[3]['text'] for r in report['rows'])
-    print(stage, 'duplicate tabs', tabs.verify(report, ROOT / stage))
-    focused = panels.verify(read(stage + '/panels'), receipt, reference, ROOT / stage / 'panels')
+    print(stage, 'duplicate tabs', tabs.verify(report, root / stage))
+    focused = panels.verify(read(stage + '/panels'), receipt, reference, root / stage / 'panels')
     assert focused == (0 if reference else 6)
     print(stage, 'Play visible and focused in', focused, 'of six secondary panel cases')
     return rows
@@ -78,38 +78,44 @@ def check(port=None):
     current = browser('current', player, pins, False)
     assert previous[4:] == current[4:]
     print('Narrow touch retries', playagain_retry.verify(read('retry'), player))
-    shared.builds({'player': player, 'internal-server': internal}, read=read, root=ROOT,
-                  checkpoint='playagain', revision=REV, previous=prior, changed_modules=MODULES)
+    gameplay(player, internal, read=read, root=ROOT, previous=prior, revision=REV, modules=MODULES)
+    print('Verified six Play recoveries, both admission orders, 16 full rooms and two stationary returns.')
+
+
+def gameplay(player, internal, *, read, root, previous, revision, modules):
+    checkpoint = root.name
+    shared.builds({'player': player, 'internal-server': internal}, read=read, root=root,
+                  checkpoint=checkpoint, revision=revision, previous=previous, changed_modules=modules)
     shared.authority(read('authority'), player)
-    assert read('outbox') == dict(prior.read('outbox'), server=player['serverSha256'],
+    assert read('outbox') == dict(previous.read('outbox'), server=player['serverSha256'],
                                   inventory=player['inventorySha256'])
     print('Session sweep', order.session_profile(read('profile'), player))
-    shared.browser(player, read=read, root=ROOT)
+    shared.browser(player, read=read, root=root)
     shared.simultaneous(read=read)
     expiry = read('expiry')
-    assert expiry['commit'] == REV and expiry['archiveSha256'] == player['sha256']
+    assert expiry['commit'] == revision and expiry['archiveSha256'] == player['sha256']
     assert expiry['worldRevision'] == player['worlds']['harbor'] and expiry['serverSha256'] == player['serverSha256']
-    print('Real-time seat expiry', respite_expiry.verify(expiry, ROOT))
+    print('Real-time seat expiry', respite_expiry.verify(expiry, root))
     for n in range(1, 4):
-        order.ordered(f'orders-{n}', internal, checkpoint='playagain', reader=read)
+        order.ordered(f'orders-{n}', internal, checkpoint=checkpoint, reader=read)
     for run in shared.RUNS:
-        order.corners(run, internal, checkpoint='playagain', reader=read)
+        order.corners(run, internal, checkpoint=checkpoint, reader=read)
     native = read('current/native')
     prior.native(native, player, False)
-    assert native == dict(prior.read('current/native'), server=player['serverSha256'])
+    assert native == dict(previous.read('current/native'), server=player['serverSha256'])
     replay = read('current/wss')
-    assert replay['checkpoint'] == 'playagain'
+    assert replay['checkpoint'] == checkpoint
     results = wire.verify(replay, internal)
     assert 0 < results['plainWinners'] < results['rooms']
     print('Private WSS', results)
     frames = read('camera/summary')
-    assert frames['commit'] == REV and frames['archiveSha256'] == player['sha256']
+    assert frames['commit'] == revision and frames['archiveSha256'] == player['sha256']
     assert frames['revision'] == player['worlds']['harbor']
     for name in ('inventorySha256', 'serverSha256'):
         assert frames[name] == player[name]
-    measured = camera.verify(frames, ROOT / 'camera')
+    measured = camera.verify(frames, root / 'camera')
     assert not measured['baseline'] and all(r['distanceMm'] == 0 for r in measured['drift'])
-    print('Verified six Play recoveries, both admission orders, 16 full rooms and two stationary returns.')
+
 
 
 if __name__ == '__main__':
