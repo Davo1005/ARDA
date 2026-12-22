@@ -102,16 +102,20 @@ internal sealed class Player(string name, string team, string model = PlayerMode
         {
             throw new ArgumentOutOfRangeException(nameof(seconds), "Moving a player requires a nonnegative interval.");
         }
-        // One long sprint sweep can clear a corner on X before Z reaches its face.
-        // Split only obstacle courses at sprint speed. Normal walking, bot routes
-        // and the airborne split retain their existing integration.
-        const double maxSprintStep = 1d / 60;
-        var splitSprint = Sprinting && world.Blocks.Count > 0;
+        // Releasing sprint or crouching changes the target speed immediately.
+        // Residual velocity and even a slower crouched slide can still carry
+        // one axis past a corner before the other axis reaches its face.
+        const double maxGroundStep = 1d / 60;
+        const double walkingLimit = MovementPhysics.WalkSpeed + 1e-8;
+        var (vx, vz) = movement.WalkVelocity;
+        var movingCrouched = Crouching && (forward != 0 || strafe != 0 || vx != 0 || vz != 0);
+        var splitGroundStep = world.Blocks.Count > 0 &&
+            (Sprinting || movingCrouched || vx * vx + vz * vz > walkingLimit * walkingLimit);
         IsMoving = false;
         do
         {
             var step = Grounded
-                ? (splitSprint ? Math.Min(seconds, maxSprintStep) : seconds)
+                ? (splitGroundStep ? Math.Min(seconds, maxGroundStep) : seconds)
                 : movement.StepDuration(seconds, world.GroundHeight(X, Z));
             var push = Loadout.AdvanceFeedback(step);
             var next = movement.Advance(this, world, forward, strafe, step, push);
