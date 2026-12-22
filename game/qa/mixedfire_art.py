@@ -11,6 +11,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from roundtrip_series import digest
 
 MODEL='assets/arda/devices/bases/ak-47.js'
+GALIL_CAPTURE=dict(slot=30,weapon='galil-ar',collection='finishes',name='Galil AR',reload_ms=1350)
 FAMAS_CAPTURE=dict(slot=29,weapon='famas',collection='finishes',name='FAMAS',reload_ms=1270)
 AUG_CAPTURE=dict(slot=22,weapon='aug',collection='finishes',name='AUG',reload_ms=1320)
 AWP_CAPTURE=dict(slot=27,weapon='awp',collection='awpFinishes',name='AWP',reload_ms=1780)
@@ -93,7 +94,7 @@ def capture(game,receipt,out,*,slot=33,weapon='ak-47',collection='ak47Finishes',
             for team in (('cyan','amber') if report['looks'][0]['magazine'] else ()):
                 for scale in (512,720):
                     params=dict(team=team,scale=scale,models=[
-                        dict(slot=slot,weapon=weapon,capacity={22:14,27:5,29:15}.get(slot,12),reloadMs=reload_ms)])
+                        dict(slot=slot,weapon=weapon,capacity={22:14,27:5,29:15,30:16}.get(slot,12),reloadMs=reload_ms)])
                     batch=page.evaluate(filament_grain.PROBE,params)
                     layers.extend(batch['records'])
                     for name,raw in batch['pictures'].items():
@@ -173,6 +174,7 @@ if __name__=='__main__':
     guns.add_argument('--awp',action='store_true')
     guns.add_argument('--aug',action='store_true')
     guns.add_argument('--famas',action='store_true')
+    guns.add_argument('--galil',action='store_true')
     args=parser.parse_args()
     if not __debug__ or args.out.exists() or args.out.resolve().is_relative_to(args.game.resolve()):
         parser.error('Enable assertions and choose an unused folder outside the extraction.')
@@ -182,6 +184,10 @@ if __name__=='__main__':
     if args.awp:
         prior=receipt['commit']=='a52b0945287a5b5097368ffa0b180135204a23a9'
         checks=dict(slot=27,weapon='awp',magazine=0 if prior else 24)
+    elif args.galil:
+        prior=receipt['commit']=='ea4a13c7266b9e54e49469f329186aecb48e0800'
+        options=GALIL_CAPTURE
+        checks=dict(slot=30,weapon='galil-ar',magazine=124 if prior else 174)
     elif args.famas:
         prior=receipt['commit']=='a31ef522edcc3dce70f9e5b118ad591fdccd3930'
         options=FAMAS_CAPTURE

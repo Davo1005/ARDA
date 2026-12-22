@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from roundtrip_series import digest
 
 PRIOR = '49f80679db2501881589623b16d8251e50a8dd50'
-PROBE = """async includeFamas => {
+PROBE = """async ([includeFamas,includeGalil]) => {
   const base='/assets/arda/devices/';
   const {getEconomyProp}=await import('/assets/economy/skins.js');
   const {heldFirearm,supportForGrip}=await import(base+'held-firearm.js');
@@ -61,6 +61,7 @@ PROBE = """async includeFamas => {
   const rows=[];
   const guns=[[27,'awp','awpFinishes'],[22,'aug','finishes']];
   if(includeFamas)guns.push([29,'famas','finishes']);
+  if(includeGalil)guns.push([30,'galil-ar','finishes']);
   for(const [slot,key,group] of guns){
     const finishes=(await import(base+'finishes/'+key+'/index.js'))[group];
     for(const finish of [null,...finishes])for(const team of ['cyan','amber'])for(const scale of [512,720]){
@@ -86,7 +87,7 @@ PROBE = """async includeFamas => {
 }"""
 
 
-def verify(record, receipt, awp, aug, famas=None):
+def verify(record, receipt, awp, aug, famas=None, galil=None):
     if not __debug__:
         raise RuntimeError('Enable assertions')
     assert record['commit'] == receipt['commit'] and record['archive'] == receipt['sha256']
@@ -96,6 +97,8 @@ def verify(record, receipt, awp, aug, famas=None):
     guns = [(27, awp), (22, aug)]
     if famas:
         guns.append((29, famas))
+    if galil:
+        guns.append((30, galil))
     cases = [(slot, look['id'], team, scale) for slot, art in guns
              for look, team, scale in product(art['looks'], ('cyan', 'amber'), (512, 720))]
     assert len(cases) == 44 * len(guns)
@@ -116,7 +119,7 @@ def verify(record, receipt, awp, aug, famas=None):
     return dict(jobs=len(record['posts']), layersMatched=matched)
 
 
-def capture(game, receipt, include_famas=False):
+def capture(game, receipt, include_famas=False, include_galil=False):
     from playwright.sync_api import sync_playwright
     from verify_web_package import environment, hashes, local_game
     inventory = game / 'SHA256SUMS'
@@ -129,7 +132,7 @@ def capture(game, receipt, include_famas=False):
         with local_game(temp, game, environment(temp)) as service, pw.chromium.launch(channel='chrome') as browser:
             page = browser.new_page()
             page.goto(f'http://127.0.0.1:{service.port}/health')
-            data = page.evaluate(PROBE, include_famas)
+            data = page.evaluate(PROBE, [include_famas, include_galil])
             data.update(commit=receipt['commit'], archive=receipt['sha256'], chrome=browser.version)
     assert hashes(game) == expected
     return data
@@ -140,11 +143,13 @@ if __name__ == '__main__':
     for arg in ('game','receipt','awp','aug','out'):
         parser.add_argument(arg, type=Path)
     parser.add_argument('--famas', type=Path)
+    parser.add_argument('--galil', type=Path)
     args = parser.parse_args()
     if not __debug__ or args.out.exists() or args.out.resolve().is_relative_to(args.game.resolve()):
         parser.error('Enable assertions and use a new file outside the game.')
     manifest, awp, aug = (json.loads(f.read_bytes()) for f in (args.receipt, args.awp, args.aug))
     famas = json.loads(args.famas.read_bytes()) if args.famas else None
-    result = capture(args.game.resolve(), manifest, bool(famas))
-    print(verify(result, manifest, awp, aug, famas))
+    galil = json.loads(args.galil.read_bytes()) if args.galil else None
+    result = capture(args.game.resolve(), manifest, bool(famas), bool(galil))
+    print(verify(result, manifest, awp, aug, famas, galil))
     args.out.write_bytes((json.dumps(result, indent=2)+'\n').encode())

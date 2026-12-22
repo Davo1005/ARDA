@@ -26,11 +26,11 @@ def read(name):
     return json.loads((ROOT / (name + '.json')).read_bytes())
 
 
-def opening(stage, receipt, pins):
+def opening(stage, receipt, pins, *, read=read, root=ROOT):
     path = 'opening/' + stage + '/'
     famas = read(path + 'art/summary')
     assert famas['model'] == pins[MODULES[0]]
-    print(stage, 'FAMAS', art.verify(famas, ROOT / path / 'art', receipt, slot=29,
+    print(stage, 'FAMAS', art.verify(famas, root / path / 'art', receipt, slot=29,
                                      weapon='famas', magazine=0 if stage == 'prior' else 74))
     for name, test in [('famas', firstdraw_famas), ('swap', firstdraw_swap),
                        ('mouse', firstdraw_mouse), ('touch', firstdraw_touch)]:
@@ -40,7 +40,7 @@ def opening(stage, receipt, pins):
         assert data['archiveSha256'] == receipt['sha256']
         for field in ('commit', 'inventorySha256', 'serverSha256'):
             assert data[field] == receipt[field]
-        print(stage, name, test.verify(data, ROOT / folder))
+        print(stage, name, test.verify(data, root / folder))
     return famas
 
 
