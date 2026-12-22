@@ -392,6 +392,11 @@ def verify(data, folder, reference=False):
             'da0b791b8ff9fb59d0ac1786c4149cc35909b31436d81b75d53d1c70b16c0dc4',
             '6c873a7080b87a119f035bb8e46979dd2cd8b48b711ab9f9478fba388d889f7a',
         ),
+        'a31ef522edcc3dce70f9e5b118ad591fdccd3930': (
+            'd24e91bb00ea0dda6b55cc1d3e0bafedf40d3addb09017413b38048bef0fcdde',
+            '70a5ff17882eec5352fd5fe80f598fe677e5ee3a63075ca1f56e9270cfeb74ed',
+            '76dd1b32a97e1aef973c01b8903c41514d963228c4304f49fd00fc07d6e9ca0c',
+        ),
     }
     assert data['commit'] in packages
     assert (data['archiveSha256'], data['inventorySha256'], data['serverSha256']) == packages[data['commit']]

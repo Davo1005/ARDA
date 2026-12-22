@@ -11,6 +11,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from roundtrip_series import digest
 
 MODEL='assets/arda/devices/bases/ak-47.js'
+AUG_CAPTURE=dict(slot=22,weapon='aug',collection='finishes',name='AUG',reload_ms=1320)
 AWP_CAPTURE=dict(slot=27,weapon='awp',collection='awpFinishes',name='AWP',reload_ms=1780)
 M4_CHECK=dict(slot=19,weapon='m4a4',magazine=76)
 M4_CAPTURE=dict(slot=19,weapon='m4a4',collection='m4a4Finishes',name='M4A4',reload_ms=1200)
@@ -91,7 +92,7 @@ def capture(game,receipt,out,*,slot=33,weapon='ak-47',collection='ak47Finishes',
             for team in (('cyan','amber') if report['looks'][0]['magazine'] else ()):
                 for scale in (512,720):
                     params=dict(team=team,scale=scale,models=[
-                        dict(slot=slot,weapon=weapon,capacity=5 if slot==27 else 12,reloadMs=reload_ms)])
+                        dict(slot=slot,weapon=weapon,capacity={22:14,27:5}.get(slot,12),reloadMs=reload_ms)])
                     batch=page.evaluate(filament_grain.PROBE,params)
                     layers.extend(batch['records'])
                     for name,raw in batch['pictures'].items():
@@ -169,6 +170,7 @@ if __name__=='__main__':
     guns=parser.add_mutually_exclusive_group()
     guns.add_argument('--m4a4',action='store_true')
     guns.add_argument('--awp',action='store_true')
+    guns.add_argument('--aug',action='store_true')
     args=parser.parse_args()
     if not __debug__ or args.out.exists() or args.out.resolve().is_relative_to(args.game.resolve()):
         parser.error('Enable assertions and choose an unused folder outside the extraction.')
@@ -178,6 +180,10 @@ if __name__=='__main__':
     if args.awp:
         prior=receipt['commit']=='a52b0945287a5b5097368ffa0b180135204a23a9'
         checks=dict(slot=27,weapon='awp',magazine=0 if prior else 24)
+    elif args.aug:
+        prior=receipt['commit']=='49f80679db2501881589623b16d8251e50a8dd50'
+        options=AUG_CAPTURE
+        checks=dict(slot=22,weapon='aug',magazine=0 if prior else 174)
     data=capture(args.game.resolve(),receipt,args.out,**options)
     (args.out/'summary.json').write_bytes((json.dumps(data,separators=(',',':'))+'\n').encode())
     print(verify(data,args.out,receipt,**checks))

@@ -24,14 +24,14 @@ def read(name):
     return json.loads((ROOT / (name + '.json')).read_bytes())
 
 
-def scope(stage, receipt, internal, pins):
+def scope(stage, receipt, internal, pins, *, read=read, root=ROOT):
     reference = stage == 'prior'
     path = 'scope/' + stage + '/'
     product = read(path + 'art/summary')
     assert product['model'] == pins[MODULES[0]]
-    print(stage, 'AWP', art.verify(product, ROOT / path / 'art', receipt, slot=27,
+    print(stage, 'AWP', art.verify(product, root / path / 'art', receipt, slot=27,
                                    weapon='awp', magazine=0 if reference else 24))
-    print(stage, 'layout', glassrun_sizes.verify(read(path + 'sizes/summary'), ROOT / path / 'sizes',
+    print(stage, 'layout', glassrun_sizes.verify(read(path + 'sizes/summary'), root / path / 'sizes',
                                                  receipt, reference))
     for name, test in [('mouse', glassrun_mouse), ('touch', glassrun_touch)]:
         folder = path + name
@@ -42,7 +42,7 @@ def scope(stage, receipt, internal, pins):
         assert record['archiveSha256'] == receipt['sha256']
         assert record['reference'] is reference
         opts = {'reference': reference} if name == 'touch' else {}
-        print(stage, name, test.verify(record, ROOT / folder, **opts))
+        print(stage, name, test.verify(record, root / folder, **opts))
     brake = read(path + 'brake')
     assert brake['count'] == 6 and brake['checkpoint'] == receipt['checkpoint']
     print(stage, 'cover', glassrun_brake.verify(brake, internal))

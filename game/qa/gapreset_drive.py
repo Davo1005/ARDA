@@ -175,6 +175,12 @@ def trial(browser,url,side,mode,out):
         finger.event('Move',1,round(x-r*.90),y)
     else:
         actor.keyboard.down('d')
+    # Chrome can queue a pointermove until the next frame. Count the hold
+    # from delivery of the trusted event, as the offline verifier does.
+    actor.wait_for_function("""touch=>drive.log.events.some(([at,kind,key,repeat])=>
+        at>drive.log.end && (touch ? kind==='pointermove' && key==='touch-stick'
+                                  : kind==='keydown' && key==='KeyD' && repeat))""",
+        arg=touch,polling=10,timeout=3500)
     actor.wait_for_timeout(350)
     assert stop==position(actor,'me')==position(peer,'peer')
     release()
@@ -276,7 +282,8 @@ def verify(data,folder):
                                                     ('keydown',False),('keyup',False)]
         stale=2 if touch else 1
         assert a['end']<events[stale][0]<events[stale+1][0]<fresh[0][0]
-        assert events[stale+1][0]-events[stale][0]>=340
+        held_ms=events[stale+1][0]-events[stale][0]
+        assert held_ms>=340, (team,mode,'stale input held for',held_ms,'ms')
         x,y,z=(r[k] for k in ('origin','stop','final'))
         assert math.dist(x,y)>.1 and math.dist(y,z)>.1 and (y[0]-x[0])*(z[0]-y[0])>0
         assert set(r['images'])=={f'{team}-{mode}-{key}.webp' for key in ('moving','stopped','fresh')}
