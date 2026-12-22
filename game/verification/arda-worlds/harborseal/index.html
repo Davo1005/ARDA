@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Տեղական խաղի ստուգումը</title>
+<style>
+:root{color-scheme:dark;--mint:#75ead4;--amber:#ffd07b;--muted:#a9c0c5;--line:#31454b}
+*{box-sizing:border-box}
+body{margin:0;color:#f0f5f6;background:#0d1619;font:16px/1.55 "Segoe UI",sans-serif}
+main{margin:auto;padding:24px 0 42px;width:min(1150px,92%)}
+header,footer,nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,footer{justify-content:space-between}
+header{padding-bottom:16px;border-bottom:1px solid var(--line)}
+header,footer,figcaption{color:var(--muted);font-size:14px}
+header strong{color:var(--mint);font:900 italic 26px Arial;letter-spacing:3px}
+h1{margin:24px 0 6px;font-size:clamp(23px,4vw,35px);line-height:1.22}
+p{margin:0;color:var(--muted);max-width:81ch}
+nav{margin:20px 0 12px}
+button{border:1px solid #456169;color:inherit;background:transparent;padding:10px 13px;border-radius:6px;font:inherit;font-size:14px;cursor:pointer;min-height:44px}
+button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#0d1619;font-weight:600}
+button:hover{border-color:var(--mint)}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+a{color:var(--mint);text-underline-offset:4px}
+article{border-radius:10px;background:#17262a;padding:20px;margin:16px 0}
+[hidden]{display:none}
+main{min-width:0}
+h2{font-size:21px;line-height:1.25;margin:0 0 8px}
+nav{margin:12px 0 16px}
+button{flex:1 0 auto}
+figure{margin:0}
+img{display:block;max-width:100%;width:100%;height:auto;border-radius:5px}
+figcaption{padding-top:6px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+small{color:var(--mint);font-weight:600;font-size:14px}
+footer{padding-top:10px;border-top:1px solid var(--line)}
+@media(max-width:660px){.pair{grid-template-columns:1fr}article{padding:13px}button{padding:10px}}
+table{border-collapse:collapse;width:100%;font-size:15px;text-align:left;table-layout:fixed}
+th,td{padding:12px 7px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+td:last-child{color:var(--mint)}
+caption{text-align:left;padding-bottom:8px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;line-height:1.3}
+.stats b{display:block;color:var(--mint);font-size:30px;letter-spacing:.5px}
+small{display:block;padding:10px 0}
+@media(max-width:580px){table{font-size:13px}th,td{padding:10px 3px}.stats{grid-template-columns:1fr}.stats b{font-size:24px;display:inline-block;width:86px}}
+</style>
+<main>
+<header><strong>ARDA</strong><span>22 դեկտեմբեր 2026 · Տեղական ZIP</span></header>
+<h1>Խաղը բացվում է նշված հասցեով</h1>
+<p>Գործարկիչը ժառանգում էր այլ սերվերի կարգավորումները։ Դրա հետևանքով խաղը բացվում էր պատահական պորտում, իսկ հաստատման նամակը չէր հասնում։</p>
+<article>
+<h2>Windows · Գործարկում և մուտք</h2>
+<table>
+<caption>Համեմատեցինք երկու տարբերակները նույն փորձնական կարգավորումներով։</caption>
+<thead><tr><th>Ստուգում</th><th>Մինչև ուղղումը</th><th>Ուղղումից հետո</th></tr></thead>
+<tbody>
+<tr><th>ZIP</th><td>Այլ պորտ</td><td>127.0.0.1:5083</td></tr>
+<tr><th>Python</th><td>Այլ պորտ</td><td>Ընտրված պորտը</td></tr>
+<tr><th>Տեղական փոստ</th><td>Նամակ չկա</td><td>Հաշիվը հաստատվեց</td></tr>
+</tbody></table>
+<small>Վերագործարկումից ու նախորդ տարբերակին վերադառնալուց հետո հին և նոր հաշիվներով մուտքը հաջողվեց։</small>
+</article>
+<article>
+<h2>Երևան · Վերադարձ նույն սենյակ</h2>
+<p>Երկու խաղացողներն էլ պահեցին ձայնի իրենց ընտրությունները։ Ձախ կադրում երևում է դիրքը կապն ընդհատելուց առաջ, աջում՝ վերադառնալուց, շարժվելուց ու մեկ կրակոցից հետո։</p>
+<nav aria-label="Խաղի տարբերակը">
+<button aria-controls="upgrade" aria-pressed="true">Նոր փաթեթ</button>
+<button aria-controls="baseline" aria-pressed="false">Նախորդ փաթեթ</button>
+</nav>
+<section id="upgrade">
+<p>a60262055980 · Մեկնարկ փորձնական սերվերի կարգավորումներով</p>
+<small>Փիրուզագույն · 40% · Շրջապատի ձայնը միացված է, քայլերը լուռ են</small>
+<div class="pair">
+<figure><img src="upgrade/cyan-before.webp" alt="Խաղացողի դիրքը Երևանի կայարանում"><figcaption>Մինչև անջատումը · 12 փամփուշտ</figcaption></figure>
+<figure><img src="upgrade/cyan-after.webp" alt="Նույն խաղացողի տեսադաշտը մեկ կրակոցից հետո"><figcaption>Վերադարձից հետո · 11 փամփուշտ</figcaption></figure></div>
+<small style="color:var(--amber)">Սաթագույն · 70% · Քայլերի ձայնը միացված է, շրջապատը լուռ է</small>
+<div class="pair">
+<figure><img src="upgrade/amber-before.webp" alt="Խաղացողի դիրքը Երևանի կայարանում"><figcaption>Մինչև անջատումը · 12 փամփուշտ</figcaption></figure>
+<figure><img src="upgrade/amber-after.webp" alt="Նույն խաղացողի տեսադաշտը մեկ կրակոցից հետո"><figcaption>Վերադարձից հետո · 11 փամփուշտ</figcaption></figure></div>
+</section>
+<section id="baseline" hidden>
+<p>fefb406afd9c · Մեկնարկ առանց կողմնակի կարգավորումների</p>
+<small>Փիրուզագույն · 40% · Շրջապատի ձայնը միացված է, քայլերը լուռ են</small>
+<div class="pair">
+<figure><img src="baseline/cyan-before.webp" alt="Խաղացողի դիրքը Երևանի կայարանում"><figcaption>Մինչև անջատումը · 12 փամփուշտ</figcaption></figure>
+<figure><img src="baseline/cyan-after.webp" alt="Նույն խաղացողի տեսադաշտը մեկ կրակոցից հետո"><figcaption>Վերադարձից հետո · 11 փամփուշտ</figcaption></figure></div>
+<small style="color:var(--amber)">Սաթագույն · 70% · Քայլերի ձայնը միացված է, շրջապատը լուռ է</small>
+<div class="pair">
+<figure><img src="baseline/amber-before.webp" alt="Խաղացողի դիրքը Երևանի կայարանում"><figcaption>Մինչև անջատումը · 12 փամփուշտ</figcaption></figure>
+<figure><img src="baseline/amber-after.webp" alt="Նույն խաղացողի տեսադաշտը մեկ կրակոցից հետո"><figcaption>Վերադարձից հետո · 11 փամփուշտ</figcaption></figure></div>
+</section>
+</article>
+<article class="stats">
+<div><b>24</b>քարտեզ երկու թիմով</div>
+<div><b>1 332</b>կրակոց 17 զենքով</div>
+<div><b>68</b>վերադարձ սենյակ</div>
+</article>
+<footer><a href="README.md">Ստուգման քայլերը</a><a href="launches.json">Մուտքի արդյունքները</a><a href="rooms.json">Զենքերի փորձարկումները</a><a href="worlds.json">Քարտեզները</a></footer>
+</main>
+<script>
+for (const bar of document.querySelectorAll('nav')) {
+  const buttons = [...bar.querySelectorAll('button')];
+  for (const button of buttons) button.onclick = () => {
+    for (const item of buttons) {
+      item.setAttribute('aria-pressed', String(item === button));
+      document.getElementById(item.getAttribute('aria-controls')).hidden = item !== button;
+    }
+  };
+}
+</script>
+</html>

@@ -1,0 +1,537 @@
+{
+  "zip": {
+    "before": {
+      "expectedPort": false,
+      "letter": false,
+      "stores": [
+        "economy.sqlite3",
+        "ranked.sqlite3",
+        "moderation.sqlite3"
+      ],
+      "worlds": {
+        "depot": "ad3a45e9f20b6009027ae29d170af78ce1c79f7640579e78ce3a1f2de8a5de2d",
+        "observatory": "0ef85c69424a1b94bafa0fb081ef4d32079a39a04e780502a05ff00310317e0f",
+        "harbor": "74ab789e31e07561cedbad95ee3c706a825658c1aa4612986f4ccc27e28f9646",
+        "kiln-arcade": "d06a3de28370a19a4f63fa61e7e6de4d94aa084e0e2440ef0f20a1ce2ee8acc4",
+        "rain-gardens": "d0c218372f7f8dac067be87b3a1e7f1cd0f809154b598775cb9b6e62cb0c0923",
+        "salt-archive": "46c989f240793903d1c4951ddb50bf7f87384640a3b6caa2a8a614a430e84791",
+        "tideglass-works": "75e53812720cb3bd1e2b66e35514a0df9301f94606311ff896f5d2ef8cf2a4a7",
+        "reedline-conservatory": "c4caa3cf414fa931275d21a3ae55e8f9aa1983bc66b2b70b101c8ee36a65fedf",
+        "opal-viaduct": "93f9c96802a5bce4734c80ed271afbf4a95de092e28bc88f13d1148241b290c9",
+        "cinder-library": "5751a14b7b18a007e0f9a672a111ed914cdc268bd1a4a544c191e4f6657d1279",
+        "saffron-tideworks": "1578c7ed9aff46ff94ebfd674b089f6fa681c69da8ba846159828c14171e93df",
+        "cloudbell-conservatory": "158a305e58ab9db6c5ccb73274624f34af2454fc274483259faae34fcc6ad569",
+        "kestrel-cableway": "82cf963cc6f645ea7462882bd5235c4f662e0ab0f9cb5e0d0fe9c8b454a0a59c",
+        "yerevan": "c7efea68dacd09d8c73881b4660a554d1f728cf465c0d50bb99cfefcc29d2bfe",
+        "gyumri": "08ffbfdbd77650ade5aa1edc009512f460230ebbeb055f3b46398f9d1243c211",
+        "tokyo": "2fa3e8fd5b336513975b89b6b7595e658a239adf5be6ad010d2541851c95ad4f",
+        "rio-de-janeiro": "1770f523f0a926e11ebbbb84841efa6fb73ab251c921287f2bf9214b722474fa",
+        "lisbon": "4ba6cfe67a6309d6ae6bf37d524b47e61897353ca2440ddfea21b5f62977632b",
+        "cape-town": "345304103320dacb2cf4b6d89401e318e6af3fb1fa1d66a24f9ef0fa3d7cead8",
+        "stockholm": "30a718c12a53f81cac66de5a46a91d46099f9cb6763d147def4c44f8e60d7f7c",
+        "montreal": "1e48f5e6b62361c44c172e8dcc772029934b4d9b06769215418cc82c81d52e47",
+        "seoul": "a04eb701edca285cb01042837a2a72384ba2fff397986b6393898602fe5e7687",
+        "melbourne": "8206af55ece003eae11c3a36e2872926ccef4e532dc5e274800f4d52d986119b",
+        "marrakesh": "98247670f0a4ff32d28398be4f6c78e5959b22b1030f52f9292c9834f65c3e02"
+      }
+    },
+    "launches": [
+      {
+        "stage": "baseline",
+        "expectedPort": true,
+        "stores": [
+          "economy.sqlite3",
+          "ranked.sqlite3",
+          "moderation.sqlite3"
+        ],
+        "original": true,
+        "second": false
+      },
+      {
+        "stage": "upgrade",
+        "expectedPort": true,
+        "stores": [
+          "economy.sqlite3",
+          "ranked.sqlite3",
+          "moderation.sqlite3"
+        ],
+        "original": true,
+        "second": true
+      },
+      {
+        "stage": "restart",
+        "expectedPort": true,
+        "stores": [
+          "economy.sqlite3",
+          "ranked.sqlite3",
+          "moderation.sqlite3"
+        ],
+        "original": true,
+        "second": true
+      },
+      {
+        "stage": "rollback",
+        "expectedPort": true,
+        "stores": [
+          "economy.sqlite3",
+          "ranked.sqlite3",
+          "moderation.sqlite3"
+        ],
+        "original": true,
+        "second": true
+      }
+    ],
+    "baseline": {
+      "world": "yerevan",
+      "revision": "c7efea68dacd09d8c73881b4660a554d1f728cf465c0d50bb99cfefcc29d2bfe",
+      "chrome": "159.0.8154.110",
+      "defaults": [
+        65,
+        false,
+        false,
+        false
+      ],
+      "rows": [
+        {
+          "team": "cyan",
+          "initial": [
+            [
+              40,
+              false,
+              true,
+              false
+            ],
+            40,
+            3
+          ],
+          "saved": [
+            40,
+            false,
+            true,
+            false
+          ],
+          "restored": [
+            [
+              40,
+              false,
+              true,
+              false
+            ],
+            40,
+            3
+          ],
+          "returned": true,
+          "held": true,
+          "steps": false,
+          "before": [
+            [
+              "cyan",
+              19,
+              0,
+              12,
+              24
+            ],
+            [
+              "amber",
+              19,
+              0,
+              12,
+              24
+            ]
+          ],
+          "after": [
+            [
+              "cyan",
+              19,
+              1,
+              11,
+              24
+            ],
+            [
+              "amber",
+              19,
+              0,
+              12,
+              24
+            ]
+          ],
+          "cues": [
+            [
+              [
+                "pulse",
+                true,
+                0.4
+              ]
+            ],
+            [
+              [
+                "pulse",
+                false,
+                0.7
+              ]
+            ]
+          ],
+          "images": {
+            "cyan-before.webp": "504f0beea221be2468053e3fe748f97842f1d0e0cc42510c2e60a7ce1d8398ac",
+            "cyan-after.webp": "dd85fca6d7e32db381b2a9bec8311c1f6804ab7cc9084ece2c7821311b536513"
+          }
+        },
+        {
+          "team": "amber",
+          "initial": [
+            [
+              70,
+              false,
+              false,
+              true
+            ],
+            70,
+            0
+          ],
+          "saved": [
+            70,
+            false,
+            false,
+            true
+          ],
+          "restored": [
+            [
+              70,
+              false,
+              false,
+              true
+            ],
+            70,
+            0
+          ],
+          "returned": true,
+          "held": true,
+          "steps": true,
+          "before": [
+            [
+              "cyan",
+              19,
+              1,
+              11,
+              24
+            ],
+            [
+              "amber",
+              19,
+              0,
+              12,
+              24
+            ]
+          ],
+          "after": [
+            [
+              "cyan",
+              19,
+              1,
+              11,
+              24
+            ],
+            [
+              "amber",
+              19,
+              1,
+              11,
+              24
+            ]
+          ],
+          "cues": [
+            [
+              [
+                "pulse",
+                false,
+                0.4
+              ]
+            ],
+            [
+              [
+                "pulse",
+                true,
+                0.7
+              ]
+            ]
+          ],
+          "images": {
+            "amber-before.webp": "ded10b03fd0e09d2db62b71734b31ff1a7373d47f0571eb67e8ec86ca259050b",
+            "amber-after.webp": "6c601565aa33519b74eab1c550b2a84a66058c00fa1b0452d4b1f0997da0c52d"
+          }
+        }
+      ]
+    },
+    "upgrade": {
+      "world": "yerevan",
+      "revision": "c7efea68dacd09d8c73881b4660a554d1f728cf465c0d50bb99cfefcc29d2bfe",
+      "chrome": "159.0.8154.110",
+      "defaults": [
+        65,
+        false,
+        false,
+        false
+      ],
+      "rows": [
+        {
+          "team": "cyan",
+          "initial": [
+            [
+              40,
+              false,
+              true,
+              false
+            ],
+            40,
+            3
+          ],
+          "saved": [
+            40,
+            false,
+            true,
+            false
+          ],
+          "restored": [
+            [
+              40,
+              false,
+              true,
+              false
+            ],
+            40,
+            3
+          ],
+          "returned": true,
+          "held": true,
+          "steps": false,
+          "before": [
+            [
+              "cyan",
+              19,
+              0,
+              12,
+              24
+            ],
+            [
+              "amber",
+              19,
+              0,
+              12,
+              24
+            ]
+          ],
+          "after": [
+            [
+              "cyan",
+              19,
+              1,
+              11,
+              24
+            ],
+            [
+              "amber",
+              19,
+              0,
+              12,
+              24
+            ]
+          ],
+          "cues": [
+            [
+              [
+                "pulse",
+                true,
+                0.4
+              ]
+            ],
+            [
+              [
+                "pulse",
+                false,
+                0.7
+              ]
+            ]
+          ],
+          "images": {
+            "cyan-before.webp": "90bad99a13984fba1658838cf2a720235e3b474f3556a431a2cf7c015f583b4e",
+            "cyan-after.webp": "e486379bb5866616720a17d96c518349d5f9560a164b5fde179fbc237c43130f"
+          }
+        },
+        {
+          "team": "amber",
+          "initial": [
+            [
+              70,
+              false,
+              false,
+              true
+            ],
+            70,
+            0
+          ],
+          "saved": [
+            70,
+            false,
+            false,
+            true
+          ],
+          "restored": [
+            [
+              70,
+              false,
+              false,
+              true
+            ],
+            70,
+            0
+          ],
+          "returned": true,
+          "held": true,
+          "steps": true,
+          "before": [
+            [
+              "cyan",
+              19,
+              1,
+              11,
+              24
+            ],
+            [
+              "amber",
+              19,
+              0,
+              12,
+              24
+            ]
+          ],
+          "after": [
+            [
+              "cyan",
+              19,
+              1,
+              11,
+              24
+            ],
+            [
+              "amber",
+              19,
+              1,
+              11,
+              24
+            ]
+          ],
+          "cues": [
+            [
+              [
+                "pulse",
+                false,
+                0.4
+              ]
+            ],
+            [
+              [
+                "pulse",
+                true,
+                0.7
+              ]
+            ]
+          ],
+          "images": {
+            "amber-before.webp": "ded10b03fd0e09d2db62b71734b31ff1a7373d47f0571eb67e8ec86ca259050b",
+            "amber-after.webp": "45758393948875ed899d05351ee3a613225237b167d89b9adc75ec49d2ae4751"
+          }
+        }
+      ]
+    }
+  },
+  "source": {
+    "before": {
+      "expectedPort": false,
+      "letter": false,
+      "stores": [
+        "economy.sqlite3",
+        "economy.ranked.sqlite3",
+        "economy.sqlite3.moderation.sqlite3"
+      ],
+      "worlds": {
+        "depot": "ad3a45e9f20b6009027ae29d170af78ce1c79f7640579e78ce3a1f2de8a5de2d",
+        "observatory": "0ef85c69424a1b94bafa0fb081ef4d32079a39a04e780502a05ff00310317e0f",
+        "harbor": "74ab789e31e07561cedbad95ee3c706a825658c1aa4612986f4ccc27e28f9646",
+        "kiln-arcade": "d06a3de28370a19a4f63fa61e7e6de4d94aa084e0e2440ef0f20a1ce2ee8acc4",
+        "rain-gardens": "d0c218372f7f8dac067be87b3a1e7f1cd0f809154b598775cb9b6e62cb0c0923",
+        "salt-archive": "46c989f240793903d1c4951ddb50bf7f87384640a3b6caa2a8a614a430e84791",
+        "tideglass-works": "75e53812720cb3bd1e2b66e35514a0df9301f94606311ff896f5d2ef8cf2a4a7",
+        "reedline-conservatory": "c4caa3cf414fa931275d21a3ae55e8f9aa1983bc66b2b70b101c8ee36a65fedf",
+        "opal-viaduct": "93f9c96802a5bce4734c80ed271afbf4a95de092e28bc88f13d1148241b290c9",
+        "cinder-library": "5751a14b7b18a007e0f9a672a111ed914cdc268bd1a4a544c191e4f6657d1279",
+        "saffron-tideworks": "1578c7ed9aff46ff94ebfd674b089f6fa681c69da8ba846159828c14171e93df",
+        "cloudbell-conservatory": "158a305e58ab9db6c5ccb73274624f34af2454fc274483259faae34fcc6ad569",
+        "kestrel-cableway": "82cf963cc6f645ea7462882bd5235c4f662e0ab0f9cb5e0d0fe9c8b454a0a59c",
+        "yerevan": "c7efea68dacd09d8c73881b4660a554d1f728cf465c0d50bb99cfefcc29d2bfe",
+        "gyumri": "08ffbfdbd77650ade5aa1edc009512f460230ebbeb055f3b46398f9d1243c211",
+        "tokyo": "2fa3e8fd5b336513975b89b6b7595e658a239adf5be6ad010d2541851c95ad4f",
+        "rio-de-janeiro": "1770f523f0a926e11ebbbb84841efa6fb73ab251c921287f2bf9214b722474fa",
+        "lisbon": "4ba6cfe67a6309d6ae6bf37d524b47e61897353ca2440ddfea21b5f62977632b",
+        "cape-town": "345304103320dacb2cf4b6d89401e318e6af3fb1fa1d66a24f9ef0fa3d7cead8",
+        "stockholm": "30a718c12a53f81cac66de5a46a91d46099f9cb6763d147def4c44f8e60d7f7c",
+        "montreal": "1e48f5e6b62361c44c172e8dcc772029934b4d9b06769215418cc82c81d52e47",
+        "seoul": "a04eb701edca285cb01042837a2a72384ba2fff397986b6393898602fe5e7687",
+        "melbourne": "8206af55ece003eae11c3a36e2872926ccef4e532dc5e274800f4d52d986119b",
+        "marrakesh": "98247670f0a4ff32d28398be4f6c78e5959b22b1030f52f9292c9834f65c3e02"
+      }
+    },
+    "launches": [
+      {
+        "stage": "baseline",
+        "expectedPort": true,
+        "stores": [
+          "economy.sqlite3",
+          "economy.ranked.sqlite3",
+          "economy.sqlite3.moderation.sqlite3"
+        ],
+        "original": true,
+        "second": false
+      },
+      {
+        "stage": "upgrade",
+        "expectedPort": true,
+        "stores": [
+          "economy.sqlite3",
+          "economy.ranked.sqlite3",
+          "economy.sqlite3.moderation.sqlite3"
+        ],
+        "original": true,
+        "second": true
+      },
+      {
+        "stage": "restart",
+        "expectedPort": true,
+        "stores": [
+          "economy.sqlite3",
+          "economy.ranked.sqlite3",
+          "economy.sqlite3.moderation.sqlite3"
+        ],
+        "original": true,
+        "second": true
+      },
+      {
+        "stage": "rollback",
+        "expectedPort": true,
+        "stores": [
+          "economy.sqlite3",
+          "economy.ranked.sqlite3",
+          "economy.sqlite3.moderation.sqlite3"
+        ],
+        "original": true,
+        "second": true
+      }
+    ],
+    "customStores": true
+  },
+  "installationsUnchanged": true,
+  "scripts": {
+    "Start-ARDA.cmd": "dec1c12893e44dcdb77e45bf19b87b324af0593c9e65528bd88322cfefa79437",
+    "Start-ARDA.py": "93d602a840d5738996957851e5b27007ac6a24b4fa372555583f84923f8ce1ad"
+  },
+  "sourceLauncher": "22cbcd2b8a3d1aef8761255c93547fccda7504ab847286d04bbc1b08e72664bb"
+}
