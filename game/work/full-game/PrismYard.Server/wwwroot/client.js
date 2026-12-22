@@ -2240,6 +2240,10 @@ function leaveRoom(reason="",focusTarget=element("join")) {
   element("announcer").textContent="";
   setBusy(false);showError(reason);
   if(previousPlayer){loadPreviewFinishes();scheduleAccessLookup();}
+  // Return is available from every lobby panel. Reveal the next action
+  // before focusing it, even if the player opened Settings while waiting.
+  const panel=focusTarget.closest("[data-panel]");
+  if(panel?.hidden)panorama.select(panel.dataset.panel);
   focusTarget.focus();
 }
 
