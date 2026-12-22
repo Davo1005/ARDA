@@ -16,6 +16,36 @@ internal interface IPlayerIdentity
 internal sealed class VerifiedPlaySession(string profileId, string sessionId, Func<bool> isActive,
     Action<string?, string>? rememberAppearance = null)
 {
+    private readonly IdentityStore? source;
+
+    internal VerifiedPlaySession(string profileId, string sessionId, IdentityStore store)
+        : this(profileId, sessionId,
+            () => store.Read(ledger => ledger.Users.Any(user => user.ProfileId == profileId && Current(user, sessionId))),
+            (name, modelId) => store.RememberAppearance(profileId, sessionId, name, modelId))
+    {
+        source = store;
+    }
+
+    private static bool Current(PlayerAccount user, string sessionId) =>
+        user.Sessions.GetValueOrDefault(sessionId) > DateTimeOffset.UtcNow;
+
+    // One directory pass only. Never share a snapshot with commands, joins or later passes.
+    internal sealed class Sweep
+    {
+        private readonly Dictionary<IdentityStore, ILookup<string, PlayerAccount>> byStore = [];
+
+        internal bool Contains(IdentityStore store, string profile, string session)
+        {
+            if (!byStore.TryGetValue(store, out var users))
+            {
+                // Publish only a successful read. On failure the next binding retries.
+                users = store.Read(ledger => ledger.Users.ToLookup(user => user.ProfileId, StringComparer.Ordinal));
+                byStore.Add(store, users);
+            }
+            return users[profile].Any(user => Current(user, session));
+        }
+    }
+
     private readonly TaskCompletionSource revoked = new(TaskCreationOptions.RunContinuationsAsynchronously);
     internal string ProfileId { get; } = profileId;
     internal Task Revoked => revoked.Task;
@@ -23,10 +53,18 @@ internal sealed class VerifiedPlaySession(string profileId, string sessionId, Fu
     internal void Revoke() => revoked.TrySetResult();
     internal void RememberAppearance(string? name, string modelId) => rememberAppearance?.Invoke(name, modelId);
 
-    internal bool IsActive()
+    internal bool IsActive() => IsActive(null);
+
+    internal bool IsActive(Sweep? sweep)
     {
         if (revoked.Task.IsCompleted) return false;
-        try { if (isActive()) return !revoked.Task.IsCompleted; }
+        try
+        {
+            bool active = sweep != null && source != null
+                ? sweep.Contains(source, ProfileId, sessionId)
+                : isActive();
+            if (active) return !revoked.Task.IsCompleted;
+        }
         catch (IOException) { }
         catch (System.Text.Json.JsonException) { }
         Revoke();
@@ -45,9 +83,7 @@ internal sealed class PlayerIdentity(IdentityStore store) : IPlayerIdentity
     {
         if (principal.Identity?.IsAuthenticated != true || principal.FindFirstValue(ClaimTypes.NameIdentifier) is not { Length: > 0 } id
             || principal.FindFirstValue(ClaimTypes.Sid) is not { Length: > 0 } sid) return null;
-        return new VerifiedPlaySession(id, sid, () => store.Read(ledger => ledger.Users.Any(user => user.ProfileId == id
-            && user.Sessions.GetValueOrDefault(sid) > DateTimeOffset.UtcNow)),
-            (name, modelId) => store.RememberAppearance(id, sid, name, modelId));
+        return new VerifiedPlaySession(id, sid, store);
     }
 
     public static void AddPlayerIdentity(IServiceCollection services)

@@ -233,10 +233,11 @@ internal sealed class RoomDirectory(Func<EconomyState> readEconomyState, Func<st
     {
         KeyValuePair<Player, BoundSeat>[] snapshot;
         lock (gate) snapshot = boundSeats.ToArray();
+        var sweep = new VerifiedPlaySession.Sweep();
         foreach (var (player, binding) in snapshot)
         {
             var expiredHold = binding.HeldSince is long since && Stopwatch.GetElapsedTime(since) >= TimeSpan.FromSeconds(RoomReconnect.WindowSeconds);
-            if (!expiredHold && binding.Session.IsActive()) continue;
+            if (!expiredHold && binding.Session.IsActive(sweep)) continue;
             lock (gate)
             {
                 if (boundSeats.GetValueOrDefault(player) != binding) continue;
