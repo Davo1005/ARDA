@@ -1,7 +1,7 @@
 """Replay cover contacts in full, private ARDA rooms on a single loopback host."""
 from argparse import ArgumentParser
 import asyncio
-from contextlib import AsyncExitStack
+from contextlib import AsyncExitStack, asynccontextmanager
 import json
 from math import ceil, hypot
 from pathlib import Path
@@ -30,12 +30,8 @@ def cpu_ms(server):
     return round(1000 * (stamp.user + stamp.system), 3)
 
 
-async def room(w, url, tls, cookies, server, receipt, case, response, serial):
-    world, size, team, slot, weapon = case
-    revision = receipt['worlds'][world]
-    code = f'SPRINT-{serial}'
-    actor = 2 * slot + int(team == 'amber')
-    observer = actor ^ 1
+@asynccontextmanager
+async def connected(w, url, tls, cookies, world, size, code, observer, revision, *, leave=False):
     count = 2 * size
     async with AsyncExitStack() as stack:
         ids, sockets = [], []
@@ -54,9 +50,53 @@ async def room(w, url, tls, cookies, server, receipt, case, response, serial):
             ids.append(welcome['id'])
             sockets.append(peer)
         assert len(set(ids)) == count
+        yield ids, sockets
+        if leave:
+            # Match the browser's explicit exit. With an empty reason the
+            # server keeps a reconnect slot for a potential page reload.
+            for peer in reversed(sockets):
+                await peer.close(code=1000, reason='Left room.')
+                sent = peer.protocol.close_sent
+                assert sent.code == 1000 and sent.reason == 'Left room.'
 
+
+def common_payload(packets, future, actor):
+    """Select one distinct full state at this stamp, with one lookahead per seat."""
+    first, second = packets[actor][1:], future[actor][1:]
+    assert len(packets) == len(future)
+    assert all(a[1:3] == first[:2] and b[2] == first[1] and 0 <= b[1]-a[1] < 500
+               for a, b in zip(packets, future))
+    # Two identical consecutive actor frames are one candidate value.
+    # Keep the second copy queued if the first one was selected.
+    candidates = (first,) if second == first else (first, second)
+    shared = [v for v in candidates if v[0] == first[0] and all(
+        a[1:] == v or b[1:] == v for a, b in zip(packets, future))]
+    signatures = []
+
+    def label(packet):
+        state = packet[1:]
+        if state not in signatures:
+            signatures.append(state)
+        return [packet[1], signatures.index(state)]
+
+    pairs = [[label(a), label(b)] for a, b in zip(packets, future)]
+    if len(shared) != 1:
+        raise AssertionError(('Expected one common state at this millisecond', len(shared), pairs))
+    return shared[0], pairs
+
+
+async def room(w, url, tls, cookies, server, receipt, case, response, serial, *, leave=False):
+    world, size, team, slot, weapon = case
+    revision = receipt['worlds'][world]
+    code = f'SPRINT-{serial}'
+    actor = 2 * slot + int(team == 'amber')
+    observer = actor ^ 1
+    count = 2 * size
+    async with connected(w, url, tls, cookies, world, size, code, observer, revision, leave=leave) as (ids, sockets):
         lookahead = {}
-        coincident = []
+        coincident, pairs_by_stamp = [], []
+        last_stamp = [None] * count
+        origins = set()
 
         async def read(i):
             if i in lookahead:
@@ -71,7 +111,13 @@ async def room(w, url, tls, cookies, server, receipt, case, response, serial):
                     assert state['activeCount'] == count and not state['heldCount']
                     assert len(state['players']) == count and all(not p['isBot'] for p in state['players'])
                     players = {p['id']: p for p in state['players']}
-                    return seen, state['inputTimeMs'], state['roundId'], [players[k] for k in ids]
+                    roster = [players[k] for k in ids]
+                    origins.add((state['roundId'], tuple(p['spawnSequence'] for p in roster)))
+                    assert len(origins) == 1
+                    stamp = state['inputTimeMs']
+                    assert last_stamp[i] is None or 0 <= stamp - last_stamp[i] < 500
+                    last_stamp[i] = stamp
+                    return seen, stamp, state['roundId'], roster
                 assert state['phase'] == 'waiting'
 
         unmatched = [0] * count
@@ -98,19 +144,8 @@ async def room(w, url, tls, cookies, server, receipt, case, response, serial):
                 # was coalesced, all streams must still have an identical copy
                 # of the other. Save the lookahead on streams already aligned.
                 future = await asyncio.wait_for(asyncio.gather(*(read(i) for i in range(count))), 8)
-                candidates = (first, future[actor][1:])
-                shared = [v for v in candidates if v[0] == first[0] and all(
-                    a[1:] == v or b[1:] == v for a, b in zip(packets, future))]
-                if len(shared) != 1:
-                    signatures = []
-                    def label(packet):
-                        state = packet[1:]
-                        if state not in signatures:
-                            signatures.append(state)
-                        return [packet[1], signatures.index(state)]
-                    pairs = [(label(a), label(b)) for a, b in zip(packets, future)]
-                    raise AssertionError(('No unique common payload at the same millisecond', pairs))
-                first = shared[0]
+                first, pairs = common_payload(packets, future, actor)
+                pairs_by_stamp.append(pairs)
                 skipped = 0
                 for i, packet in enumerate(packets):
                     if packet[1:] == first:
@@ -189,18 +224,19 @@ async def room(w, url, tls, cookies, server, receipt, case, response, serial):
               'elapsed', duration, 'cpu', used, flush=True)
         return dict(course=list(case), response=response, spawn=start, revision=revision,
                     observer='plain', deflate=count-1, wallMs=duration, cpuMs=used,
-                    unmatched=unmatched, coincident=coincident, frames=frames, transition=transition, stop=stop, inputs=inputs)
+                    unmatched=unmatched, coincident=coincident, pairs=pairs_by_stamp,
+                    frames=frames, transition=transition, stop=stop, inputs=inputs)
 
 
-async def matrix(w, url, tls, cookies, server, receipt):
+async def matrix(w, url, tls, cookies, server, receipt, *, leave=False):
     rows = []
     for response in RESPONSES:
         for case in COURSES:
-            rows.append(await room(w, url, tls, cookies, server, receipt, case, response, len(rows)))
+            rows.append(await room(w, url, tls, cookies, server, receipt, case, response, len(rows), leave=leave))
     return rows
 
 
-def capture(source, checkpoint):
+def capture(source, checkpoint, *, scenario=matrix):
     import crossing_wss as w
     import psutil
     receipt = json.loads((ROOT/checkpoint/'internal-server.json').read_bytes())
@@ -221,7 +257,7 @@ def capture(source, checkpoint):
             users = [w.Account() for _ in range(16)]
             cookies = [u.enter(url, tls, sink, 'code' if i%2 else 'link') for i, u in enumerate(users)]
             assert len({u.profile for u in users}) == 16 and sink.messages.empty()
-            rows = asyncio.run(matrix(w, url, tls, cookies, server, receipt))
+            rows = asyncio.run(scenario(w, url, tls, cookies, server, receipt))
         assert initial == w.package.hashes(app)
     return dict(checkpoint=checkpoint, commit=receipt['commit'], archive=receipt['sha256'],
                 server=receipt['serverSha256'], loopbackOnly=True, wss=True, installationUnchanged=True,
@@ -327,10 +363,13 @@ if __name__ == '__main__':
     parser.add_argument('archive_folder', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('--checkpoint', choices=('runningfire', 'cornerrun'), default='cornerrun')
+    parser.add_argument('--leave', action='store_true', help='Send the explicit browser leave reason after each run')
     args = parser.parse_args()
     if not __debug__ or args.output.exists():
         parser.error('Enable assertions and supply a new output file')
-    report = capture(args.archive_folder.resolve(), args.checkpoint)
+    from functools import partial
+    report = capture(args.archive_folder.resolve(), args.checkpoint, scenario=partial(matrix, leave=args.leave))
+    report['explicitLeave'] = args.leave
     report['totals'] = totals(report['rows'])
     print(verify(report, json.loads((ROOT/args.checkpoint/'internal-server.json').read_bytes())))
     with args.output.open('x', encoding='utf8', newline='\n') as stream:

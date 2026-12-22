@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARDA · Մեկ միլիվայրկյանում</title>
+<style>
+:root{color-scheme:dark;--muted:#abbdbd;--line:#334245;--cyan:#8cebdc;--amber:#f6b877}
+*{box-sizing:border-box}body{margin:0;background:#11191b;color:#f0f4ef;font:16px/1.55 system-ui,sans-serif}
+main,header{width:min(1160px,92%);margin:auto}main{padding:34px 0 60px}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding:18px 0}
+strong{letter-spacing:.22em;font-size:20px}b,time,.data{font-variant-numeric:tabular-nums}
+nav{gap:18px}a{color:var(--cyan);text-underline-offset:4px}p{max-width:78ch;color:var(--muted)}
+h1,h2,h3,p{margin:0 0 14px}h1{font-size:clamp(1.65rem,4vw,2.9rem);line-height:1.23;letter-spacing:-.02em}
+h2{font-size:1.32rem;margin-top:32px}h3{font-size:1.13rem}small{color:var(--amber)}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:22px;align-items:start;margin:22px 0 0}
+figure{margin:0}img{display:block;width:100%;aspect-ratio:860/358;object-fit:contain;background:#0c1011}
+figcaption{color:var(--muted);font-size:.91rem;margin:10px 0}
+button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:6px;background:#192426;cursor:pointer;padding:10px}
+button:hover,button:focus-visible{border-color:var(--amber)}
+button[aria-pressed=true]{border-color:var(--cyan);background:#1d3636;color:var(--cyan)}
+#shots{display:grid;gap:7px}#shots button{text-align:left;padding:9px 13px}
+button span{display:block;color:var(--muted);font-size:.8rem}
+#ties{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+#ties button{flex:1 0 75px;font:600 15px/1.2 ui-monospace,monospace}
+.pair{display:grid;grid-template-columns:1fr 1fr;background:#1a2527;border:1px solid var(--line);border-radius:8px;margin:16px 0}
+article{padding:18px}article+article{border-left:1px solid var(--line)}article p{margin:5px 0 0}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:20px}
+@media(max-width:850px){.shots{grid-template-columns:1fr;gap:4px}#shots{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
+@media(max-width:560px){.pair{grid-template-columns:1fr}article+article{border-left:0;border-top:1px solid var(--line)}nav{font-size:.9rem}article{padding:14px}}
+</style>
+<header><strong>ARDA</strong><nav><a href="../chamberline/index.html">Զինանոց</a><a href="../cornerrun/index.html">Վազք</a><a href="README.md">Ստուգման տվյալներ</a></nav></header>
+<main>
+<small>ԵՐԵՎԱՆ · ԿԱՅԱՐԱՆ &nbsp; / &nbsp; 22.12.2026</small>
+<h1>Երկու գործողություն մեկ միլիվայրկյանում</h1>
+<p>Խաղացողն արագ փոխեց զենքը, կրակեց ու վերալիցքավորեց։ Chrome-ի երկու ներդիրներն էլ կիրառեցին 43 փոփոխություն նույն հերթականությամբ։ Ստորև Երևանի խաղից հինգ կադր է։</p>
+<div class="shots">
+<figure><a id="large" href="camera/paired.webp"><img id="shot" src="camera/paired.webp" alt="M4A4-ը Երևանի կայարանում" width="860" style="height:auto"></a>
+<figcaption id="caption" aria-live="polite"></figcaption></figure>
+<div id="shots" role="group" aria-label="Խաղի կադրեր"></div></div>
+<h2>Ի՞նչ ստացան երկու խաղացողները</h2>
+<p>Ընտրիր սերվերի ժամացույցի ցուցմունքը՝ միլիվայրկյաններով։ Ցանկում 11 դեպք է, երբ երկու հաջորդական հաղորդագրություն նույն ժամն ունեին։ Էկրանը կարող էր հասցնել ցույց տալ միայն վերջին վիճակը։</p>
+<div id="ties" role="group" aria-label="Նույն պահին գրանցված զույգեր"></div>
+<div class="pair" aria-live="polite"><article id="first"></article><article id="second"></article></div>
+<p>Առանձին փորձարկման ժամանակ 5-ը 5-ի և 8-ը 8-ի դեմ 24 տեղական խաղերում բոլոր մասնակիցները ճիշտ հերթով ստացան զենքը փոխելու, կրակելու և վերալիցքավորումը սկսելու բոլոր 384 գործողությունները։ Ընդհանուր առմամբ ստուգեցինք 4 992 առաքում։</p>
+<footer class="line"><small>Տեղական ստուգում · e85cd5d17d88</small><nav><a href="camera/summary.json">Կադրերի տվյալներ</a><a href="orders-1.json">Առաջին 8 խաղը</a><a href="orders-2.json">Հաջորդ 8 խաղը</a><a href="orders-3.json">Վերջին 8 խաղը</a></nav></footer>
+</main>
+<script>
+const views = [["before",1702,1],["knife",1952,16],["paired",2052,21],["loading",2496,47],["after",12449,613]];
+const pairs = [[[2052,35,3,0,null,null,false,null,null],[2052,19,4,0,12,24,false,0,0]],[[3387,19,6,2,11,23,false,1,1],[3387,19,6,2,11,23,true,2,1]],[[5872,19,10,4,11,21,false,3,3],[5872,19,10,4,11,21,true,4,3]],[[7103,35,11,4,null,null,false,null,null],[7103,19,12,4,12,20,false,4,4]],[[7116,19,12,5,11,20,false,4,4],[7116,19,12,5,11,20,true,5,4]],[[8356,35,13,5,null,null,false,null,null],[8356,19,14,5,12,19,false,5,5]],[[8382,19,14,6,11,19,false,5,5],[8382,19,14,6,11,19,true,6,5]],[[9609,35,15,6,null,null,false,null,null],[9609,19,16,6,12,18,false,6,6]],[[9633,19,16,7,11,18,false,6,6],[9633,19,16,7,11,18,true,7,6]],[[10856,35,17,7,null,null,false,null,null],[10856,19,18,7,12,17,false,7,7]],[[10870,19,18,8,11,17,false,7,7],[10870,19,18,8,11,17,true,8,7]]];
+const el = id => document.getElementById(id);
+function choices(id, labels, initial, show) {
+  const group = el(id);
+  labels.forEach(([title, meta], i) => {
+    const button = document.createElement('button');
+    button.textContent = title;
+    if (meta) {
+      const text = document.createElement('span');
+      text.textContent = meta;
+      button.append(text);
+    }
+    button.onclick = () => {
+      for (const other of group.children) other.setAttribute('aria-pressed', other === button);
+      show(i);
+    };
+    group.append(button);
+  });
+  group.children[initial].click();
+}
+const captions = [
+  ['Սկիզբ','M4A4-ը առաջին կրակոցից առաջ։'],
+  ['Դանակ','Խաղացողը սեղմել է K ստեղնը։'],
+  ['Վերադարձ M4A4-ին','Դանակն ու M4A4-ը գրանցվեցին 2 052 մվ-ին։ Էկրանին արդեն M4A4-ն է։'],
+  ['Վերալիցքավորում','Առաջին կրակոցից հետո խաղացողը սեղմել է R ստեղնը։'],
+  ['Վերջին կրակոց','Իններորդ կրակոցից հետո մնացել է 11 փամփուշտ, պահեստում՝ 16։']
+];
+choices('shots', views.map(([,ms,n], i) => [captions[i][0], 'Կադր '+n+' · '+ms+' մվ']), 2, i => {
+  el('shot').src = el('large').href = 'camera/'+views[i][0]+'.webp';
+  el('shot').alt = captions[i][0]+' · Երևանի կայարան';
+  el('caption').textContent = captions[i][1];
+});
+function display(id, title, row) {
+  const [ms, slot, changes, shots, loaded, reserve, reload] = row;
+  const action = slot === 35 ? 'Դանակ' : reload ? 'Վերալիցքավորման սկիզբ' : loaded === 11 ? 'Կրակոց' : 'M4A4';
+  const info = slot === 35 ? 'Փոխվել է զենքը' : 'Պահունակ՝ '+loaded+' · պաշար՝ '+reserve;
+  el(id).innerHTML = '<small>'+title+' · '+ms+' մվ</small><h3>'+action+'</h3><p>'+info+'</p><p>Զենքի փոփոխություն՝ '+changes+' · կրակոց՝ '+shots+'</p>';
+}
+choices('ties', pairs.map(([a]) => [a[0]]), 0, i => {
+  display('first', 'Առաջին', pairs[i][0]);
+  display('second', 'Երկրորդ', pairs[i][1]);
+});
+</script>
+</html>
