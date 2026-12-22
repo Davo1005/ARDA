@@ -158,7 +158,9 @@ export function createSceneLightLookup(scene) {
   if(lightLookups.has(scene))return lightLookups.get(scene);
   const [dx,dy,dz]=scene.lighting.direction;
   if(dy<=.001)return ()=>1;
-  const cellSize=4, cells=new Map(), meshes=new Map(scene.meshes.map(m=>[m.id,m]));
+  // One-metre cells keep dense streets from testing distant triangles.
+  // Numeric columns also avoid building a string for every light sample.
+  const cells=new Map(), meshes=new Map(scene.meshes.map(m=>[m.id,m]));
   const ambient=parseInt(scene.lighting.ambient.slice(1),16);
   const inShade=.35+.35*((ambient>>16)*.2126+((ambient>>8)&255)*.7152+(ambient&255)*.0722)/255;
   for(const instance of scene.instances){
@@ -176,19 +178,23 @@ export function createSceneLightLookup(scene) {
         const bx=b[0]-a[0],bz=b[1]-a[1],ex=d[0]-a[0],ez=d[1]-a[1],det=bx*ez-bz*ex;
         if(Math.abs(det)<1e-7)continue;
         const face={a,bx,bz,ex,ez,inv:1/det,by:b[2]-a[2],ey:d[2]-a[2]};
-        const minX=Math.floor(Math.min(a[0],b[0],d[0])/cellSize),maxX=Math.floor(Math.max(a[0],b[0],d[0])/cellSize);
-        const minZ=Math.floor(Math.min(a[1],b[1],d[1])/cellSize),maxZ=Math.floor(Math.max(a[1],b[1],d[1])/cellSize);
-        for(let x=minX;x<=maxX;x++)for(let z=minZ;z<=maxZ;z++){
-          const key=x+","+z;
-          if(!cells.has(key))cells.set(key,[]);
-          cells.get(key).push(face);
+        const minX=Math.floor(Math.min(a[0],b[0],d[0])),maxX=Math.floor(Math.max(a[0],b[0],d[0]));
+        const minZ=Math.floor(Math.min(a[1],b[1],d[1])),maxZ=Math.floor(Math.max(a[1],b[1],d[1]));
+        for(let x=minX;x<=maxX;x++){
+          let column=cells.get(x);
+          if(!column)cells.set(x,column=new Map());
+          for(let z=minZ;z<=maxZ;z++){
+            let faces=column.get(z);
+            if(!faces)column.set(z,faces=[]);
+            faces.push(face);
+          }
         }
       }
     }
   }
   const exposure=(x,z,height=1.33)=>{
     const u=x-height*dx/dy,v=z-height*dz/dy;
-    const faces=cells.get(Math.floor(u/cellSize)+","+Math.floor(v/cellSize));
+    const faces=cells.get(Math.floor(u))?.get(Math.floor(v));
     if(faces)for(const f of faces){
       const du=u-f.a[0],dv=v-f.a[1];
       const p=(du*f.ez-dv*f.ex)*f.inv,q=(f.bx*dv-f.bz*du)*f.inv;

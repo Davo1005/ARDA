@@ -110,8 +110,9 @@ export function worldTriangles(scene,world,shoots) {
       // Project along the dominant world-space normal. Adjacent coplanar faces share UVs.
       const horizontal=Math.abs(ny)>=Math.max(Math.abs(nx),Math.abs(nz));
       const side=Math.abs(nx)>Math.abs(nz);
-      // The tray mask records each face corner once. In a triangle fan the
-      // first and previous outer corners already have the same normal offset.
+      // Adjacent triangles in a fan share the centre and previous corner.
+      // Their light samples have identical offsets. Keep emitting every
+      // vertex so the tray mask and the draw ranges stay in mesh order.
       let firstVisibility, lastVisibility;
       for (let i=1; i<indices.length-1; i++) {
         for (let corner=0; corner<3; corner++) {
@@ -121,7 +122,7 @@ export function worldTriangles(scene,world,shoots) {
           const v=horizontal ? z : -y;
           if(finish && !finish.inferred){
             const px=x+normal[0]*.06,pz=z+normal[2]*.06,py=y+normal[1]*.06;
-            const visibility=shoots && i>1 && corner<2
+            const visibility=i>1 && corner<2
               ? (corner===0 ? firstVisibility : lastVisibility)
               : .58+.42*incident(px,pz,py);
             if(corner===0)firstVisibility=visibility;

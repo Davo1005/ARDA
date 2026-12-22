@@ -8,7 +8,7 @@ const art=exterior("ump-45",{
   polymerShade:"#1e2327", polymerHighlight:"#535c60", indicator:"#df6441",
   pad:"#34393d", padEdge:"#666f72", padInset:"#23282c", nickel:"#9ea7a8",
   blued:"#303941", oxide:"#47515a", darkSteel:"#24292d", steelLip:"#6e797f",
-  gripRubber:"#282d30", rubberLip:"#515558"
+  gripRubber:"#282d30", rubberLip:"#515558", lens:"#284859", light:"#ff6333", indexPaint:"#ebcaa4"
 });
 
 // Broad, slightly raked folding frame. The heavy cheek rest arcs into
@@ -75,6 +75,23 @@ for (let i=0;i<5;i++) {
   mark(art,2.16,"seam",[[z-.26,y+.33],[z+.34,y+.33],[z+.48,y-.33],[z-.13,y-.33]]);
 }
 shape(art,[[7.41,-14.61],[13.68,-14.19],[13.74,-15.69],[7.51,-16.13]],4.76,"inset","graphite");
+// The straight box magazine has a narrow raised spine and a stepped
+// baseplate. Keep the pressed ridges on the moving mesh.
+for(const z of [7.13,11.39]){
+  shape(art,[[z,.12],[z+.32,.12],[z+1.47,-13.81],[z+1.14,-13.84]],4.41,"polymerShade","blued");
+  stroke(art,2.224,"padEdge",.093,[[z+.09,-.69],[z+1.18,-13.46]]);
+}
+for(let i=0;i<5;i++){
+  const y=-2.77-2.37*i,z=9.58+.2*i;
+  mark(art,2.195,"darkSteel",[[z-.21,y+.22],[z+.29,y+.22],[z+.36,y-.23],[z-.14,y-.23]]);
+  stroke(art,2.205,"oxide",.12,[[z-.21,y+.27],[z+.26,y+.27]]);
+}
+shape(art,[[7.21,-14.58],[13.8,-14.12],[13.74,-14.73],[7.24,-15.13]],4.95,"graphite","metal");
+stroke(art,2.49,"steelLip",.11,[[7.37,-14.71],[13.39,-14.31]]);
+for(let i=0;i<6;i++){
+  const z=8.11+i*.91, y=-15.89+i*.065;
+  stroke(art,2.42,"padEdge",.19,[[z,y],[z+.13,y+.42]]);
+}
 for (const face of art.mesh.faces.slice(magazineStart)) face.magazine=true;
 shape(art,[[5.21,4.34],[13.18,4.19],[12.69,.18],[11.55,-.51],[5.71,-.72]],
   5.95,"polymer","inset");
@@ -199,5 +216,71 @@ for (const face of art.mesh.faces.slice(magazineEdges)) face.magazine=true;
 stroke(art,3.13,"padInset",.28,[[6.27,.59],[11.23,.81],[11.97,1.32]]);
 stroke(art,3.281,"steelLip",.091,[[1.13,10.72],[3.25,10.79],[6.49,10.69]]);
 stroke(art,3.452,"polymerShade",.24,[[6.07,4.27],[8.83,4.22]]);
+
+// Folded reflex hood with chamfered shoulders. Model both rims and
+// the interior separately so the smoked lens sits behind the near lip.
+bevel(art,[[-3.69,13.74,14.36,1.81,.21],[-3.03,13.46,15.66,2.68,.37],
+  [4.86,13.46,15.84,2.68,.34],[5.68,13.67,14.97,2.34,.32]],"darkSteel","oxide");
+bevel(art,[[-2.82,15.11,16.05,2.21,.26],[-2.26,15.08,16.43,2.48,.34],
+  [4.31,15.06,16.32,2.49,.3],[5.06,14.88,15.85,2.25,.21]],"polymer","metal");
+const outline=[[-2.87,15.67],[-2.87,19.7],[-2.7,20.52],[-2.19,21.23],[-1.48,21.54],
+  [1.48,21.54],[2.19,21.23],[2.7,20.52],[2.87,19.7],[2.87,15.67]];
+function rim(z,k){
+  return outline.map(([x,y])=>[x*k*.008,(18.53+(y-18.53)*k)*.008,(z+(y-18.53)*.105)*.008]);
+}
+const rings=[rim(.38,.79),rim(.06,.84),rim(.06,.935),rim(.29,1),rim(3.27,1),
+  rim(3.48,.937),rim(3.48,.79)];
+for(let j=0;j<rings.length;j++){
+  const a=rings[j],b=rings[(j+1)%rings.length];
+  for(let i=0;i<a.length;i++){
+    const n=(i+1)%a.length;
+    const finish=["seam","darkSteel",i<6?"steelLip":"oxide","graphite","metal","blued","recess"][j];
+    face(art.mesh,finish,[a[i],a[n],b[n],b[i]]);
+  }
+}
+face(art.mesh,"lens",rim(.93,.81));
+function windowDetail(mat,points){
+  face(art.mesh,mat,points.map(([x,y])=>[x*.008,y*.008,(.89+(y-18.53)*.105)*.008]));
+}
+windowDetail("glint",[[-1.91,19.75],[-1.74,20.1],[-.92,20.66],[-1.27,20.23]]);
+windowDetail("light",Array.from({length:10},(_,i)=>[.142*Math.cos(i*Math.PI/5),18.47+.142*Math.sin(i*Math.PI/5)]));
+for(const z of [-1.48,3.95]){
+  pin(art,2.743,z,14.56,.59);
+  stroke(art,2.89,"steelLip",.118,[[z-.21,14.91],[z+.17,14.94]]);
+}
+for(const side of [-1,1]){
+  shape(art,[[-2.72,15.47],[-2.22,16.67],[-.38,17.2],[.58,18.94],[.89,16.04],[.24,15.65]],
+    .51,"blued","metal",side*2.49);
+  shape(art,[[.32,16.81],[.66,19.48],[2.61,19.51],[2.85,16.78]],
+    .28,"darkSteel","blued",side*2.89);
+}
+pin(art,3.062,1.62,18.12,.85);
+stroke(art,2.74,"padEdge",.14,[[-2.84,15.26],[4.43,15.33]]);
+stroke(art,2.743,"indexPaint",.15,[[.6,14.66],[1.39,14.66]]);
+for(let i=0;i<5;i++){
+  const z=-2.47+i*.43;
+  stroke(art,2.79,"polymerHighlight",.16,[[z,15.88],[z+.23,16.44]]);
+}
+
+// Two nested cheeks around the fold joint and a recessed latch give the
+// stock a distinct silhouette over the sleeve in the first-person view.
+for(const side of [-1,1]){
+  const x=2.61*side;
+  for(const y of [5.16,8.32]){
+    shape(art,[[-14.61,y],[-13.84,y+2.34],[-11.53,y+2.38],[-11.12,y+1.73],
+      [-11.39,y+.36],[-12.22,y-.06]],.94,"polymerShade","oxide",x);
+    stroke(art,3.1,"metal",.16,[[-13.74,y+2.13],[-11.79,y+2.15]]);
+    stroke(art,3.11,"seam",.27,[[-13.82,y+.47],[-11.85,y+.54]]);
+  }
+}
+pin(art,3.13,-12.62,9.58,.75);
+mark(art,2.605,"seam",[[-23.65,9.09],[-23.07,9.96],[-19.68,9.98],[-19.18,9.16]]);
+stroke(art,2.62,"padEdge",.14,[[-23.36,9.01],[-19.34,9.08]]);
+stroke(art,2.622,"polymerHighlight",.12,[[-22.98,9.74],[-20.13,9.74]]);
+stroke(art,3.332,"metal",.17,[[.68,10.64],[9.91,10.61],[10.68,8.62]]);
+stroke(art,3.344,"nickel",.081,[[2.08,10.67],[6.99,10.65]]);
+for(const z of [24.97,27.24]){
+  sleeve(art,8.85,[[z,1.39,"steelLip"],[z+.16,1.39]],"oxide","seam",12);
+}
 
 export default art;
