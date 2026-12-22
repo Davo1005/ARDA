@@ -1,0 +1,196 @@
+{
+  "commit": "ea4a13c7266b9e54e49469f329186aecb48e0800",
+  "source": "Transcribed from the local test output. These attempts failed before their complete reports could be written. Directory names identify the local runs.",
+  "swap": {
+    "script": "game/qa/firstdraw_swap.py",
+    "check": "check_row",
+    "criterion": "Fourth minus first server inputTimeMs under 800 ms, all four slots rendered in sequence.",
+    "slots": [
+      27,
+      22,
+      33,
+      29
+    ],
+    "attempts": [
+      {
+        "directory": "swap-new",
+        "samples": [
+          [
+            "prepared",
+            "cyan",
+            [
+              10290,
+              10769,
+              11290,
+              11514
+            ],
+            1224
+          ],
+          [
+            "prepared",
+            "amber",
+            [
+              16858,
+              16989,
+              17074,
+              17168
+            ],
+            310
+          ],
+          [
+            "fallback",
+            "cyan",
+            [
+              8914,
+              9068,
+              9180,
+              9295
+            ],
+            381
+          ],
+          [
+            "fallback",
+            "amber",
+            [
+              14319,
+              14434,
+              14541,
+              14661
+            ],
+            342
+          ]
+        ],
+        "failed": [
+          0
+        ],
+        "wrongFrames": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "directory": "swap-new-retry1",
+        "samples": [
+          [
+            "prepared",
+            "cyan",
+            [
+              7384,
+              7480,
+              7572,
+              7687
+            ],
+            303
+          ],
+          [
+            "prepared",
+            "amber",
+            [
+              12923,
+              12991,
+              13081,
+              13192
+            ],
+            269
+          ],
+          [
+            "fallback",
+            "cyan",
+            [
+              8954,
+              9307,
+              9434,
+              9926
+            ],
+            972
+          ],
+          [
+            "fallback",
+            "amber",
+            [
+              15503,
+              15659,
+              15771,
+              15907
+            ],
+            404
+          ]
+        ],
+        "failed": [
+          2
+        ],
+        "wrongFrames": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "tabs": {
+    "script": "game/qa/mixedfire_tabs.py",
+    "check": "verify_render",
+    "criterion": "Trace age must be nonnegative, increasing, and strictly below 230 ms.",
+    "directory": "tabs-new",
+    "samples": [
+      {
+        "team": "cyan",
+        "muzzles": [
+          [
+            2,
+            2,
+            19,
+            true,
+            false,
+            3
+          ],
+          [
+            3,
+            3,
+            19,
+            true,
+            false,
+            0
+          ]
+        ],
+        "observedTraces": [
+          2,
+          3
+        ],
+        "pulseCues": 2,
+        "frames": 43
+      },
+      {
+        "team": "amber",
+        "muzzles": [
+          [
+            2,
+            2,
+            19,
+            true,
+            false,
+            2
+          ],
+          [
+            3,
+            3,
+            19,
+            true,
+            false,
+            -3
+          ]
+        ],
+        "observedTraces": [
+          2,
+          3
+        ],
+        "pulseCues": 2,
+        "frames": 40
+      }
+    ],
+    "note": "Amber observer showed -3 ms for presentation of the third pulse, measured as Math.floor(now-shot.born). The script failed its trace-age check. Cue and trace identities were correct. The failed run did not serialize the full traces."
+  }
+}

@@ -190,6 +190,10 @@ def trial(actor,peer,team,out):
     route,=routes
     response=route.fetch()
     assert response.status==200 and response.json()['verified']
+    # Pending status can move the disabled button while the identity
+    # response is held. Aim the second physical press at its settled box.
+    button.element_handle().wait_for_element_state('stable')
+    assert button.is_disabled()
     box=button.bounding_box()
     actor.mouse.click(box['x']+box['width']/2,box['y']+box['height']/2)
     actor.wait_for_timeout(820)

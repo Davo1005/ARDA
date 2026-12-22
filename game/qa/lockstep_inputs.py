@@ -25,7 +25,7 @@ BOOT = """async () => {
 
 # Use the real frame transforms. Look only at opaque boundary pixels that
 # reach the viewport, so intentional off-screen wrist crops still pass.
-EDGES = """async () => {
+EDGES = """async includeFamas => {
   const {HeldDeviceView}=await import('/loadout-view.js');
   const rows=[];
   const edges=new WeakMap();
@@ -39,7 +39,9 @@ EDGES = """async () => {
     edges.set(im,pts);
     return pts;
   }
-  for(const [slot,key,capacity,duration] of [[22,'aug',14,1320],[27,'awp',5,1780]])
+  const guns=[[22,'aug',14,1320],[27,'awp',5,1780]];
+  if(includeFamas)guns.push([29,'famas',15,1270]);
+  for(const [slot,key,capacity,duration] of guns)
   for(const team of ['cyan','amber'])
   for(const [w,h,scale] of [[640,360,512],[1280,720,720]])
   for(const stance of ['walk','sprint','crouch']){
@@ -113,20 +115,22 @@ def buttons(page):
     return results
 
 
-def verify(data, receipt):
+def verify(data, receipt, include_famas=False):
     if not __debug__:
         raise RuntimeError('Enable assertions')
     assert data['commit'] == receipt['commit'] and data['archive'] == receipt['sha256']
     assert data['actions'] == dict(disabled=[], interrupted=[], fresh=['reload'], keyboard=['reload','reload'],
                                    blockedFallback=[], independent=['scope'], freshFallback=['reload'])
+    slots = (22, 27, 29) if include_famas else (22, 27)
     assert data['edges'] == [
         dict(slot=slot, team=team, scale=scale, stance=stance, frames=65, split=57, clipped=0)
-        for slot in (22, 27) for team in ('cyan', 'amber') for scale in (512, 720)
+        for slot in slots for team in ('cyan', 'amber') for scale in (512, 720)
         for stance in ('walk', 'sprint', 'crouch')]
-    return dict(frames=65*24, splitFrames=57*24, clipped=0, controls=7)
+    count = len(data['edges'])
+    return dict(frames=65*count, splitFrames=57*count, clipped=0, controls=7)
 
 
-def capture(game, receipt):
+def capture(game, receipt, include_famas=False):
     from playwright.sync_api import sync_playwright
     import lockback_inputs
     from verify_web_package import environment, hashes, local_game
@@ -144,7 +148,7 @@ def capture(game, receipt):
             page.goto(f'http://127.0.0.1:{service.port}/health')
             actions = buttons(page)
             page.goto(f'http://127.0.0.1:{service.port}/health')
-            data = dict(actions=actions, edges=page.evaluate(EDGES), chrome=browser.version,
+            data = dict(actions=actions, edges=page.evaluate(EDGES, include_famas), chrome=browser.version,
                         commit=receipt['commit'], archive=receipt['sha256'])
     assert hashes(game) == expected
     return data
@@ -154,10 +158,11 @@ if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     for key in ('game','receipt','out'):
         parser.add_argument(key, type=Path)
+    parser.add_argument('--famas', action='store_true')
     args = parser.parse_args()
     if not __debug__ or args.out.exists() or args.out.resolve().is_relative_to(args.game.resolve()):
         parser.error('Enable assertions and choose a fresh output outside the game.')
     receipt = json.loads(args.receipt.read_bytes())
-    report = capture(args.game.resolve(), receipt)
-    print(verify(report, receipt))
+    report = capture(args.game.resolve(), receipt, args.famas)
+    print(verify(report, receipt, args.famas))
     args.out.write_bytes((json.dumps(report, indent=2)+'\n').encode())

@@ -183,7 +183,7 @@ def verify(data, receipt):
     """Recheck unmodified brake timing and the two separate timing controls offline."""
     if not __debug__:
         raise RuntimeError('Enable assertions')
-    assert receipt['internalOnly'] and data['checkpoint'] in ('marchline', 'glassrun', 'lockstep')
+    assert receipt['internalOnly'] and data['checkpoint'] in ('marchline', 'glassrun', 'lockstep', 'firstdraw')
     assert data['commit'] == receipt['commit'] and data['archive'] == receipt['sha256']
     assert data['server'] == receipt['serverSha256']
     assert data['loopbackOnly'] and data['wss'] and data['installationUnchanged']
@@ -209,7 +209,7 @@ if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('archive_folder', type=Path)
     parser.add_argument('output', type=Path)
-    parser.add_argument('--checkpoint', choices=('marchline', 'glassrun', 'lockstep'), required=True)
+    parser.add_argument('--checkpoint', choices=('marchline', 'glassrun', 'lockstep', 'firstdraw'), required=True)
     parser.add_argument('--count', type=int, default=6, help='number of three-room series')
     args = parser.parse_args()
     if not __debug__ or args.output.exists() or not 2 <= args.count <= 8:

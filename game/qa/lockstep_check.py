@@ -27,14 +27,14 @@ def read(name):
     return json.loads((ROOT / (name + '.json')).read_bytes())
 
 
-def reloading(stage, receipt, pins, awp):
+def reloading(stage, receipt, pins, awp, *, read=read, root=ROOT, famas=None):
     reference = stage == 'prior'
     path = 'reload/' + stage + '/'
     aug = read(path + 'art/summary')
     assert aug['model'] == pins[MODULES[0]]
-    print(stage, 'AUG', art.verify(aug, ROOT / path / 'art', receipt, slot=22,
+    print(stage, 'AUG', art.verify(aug, root / path / 'art', receipt, slot=22,
                                    weapon='aug', magazine=0 if reference else 174))
-    print(stage, 'queue', lockstep_worker.verify(read(path + 'worker'), receipt, awp, aug))
+    print(stage, 'queue', lockstep_worker.verify(read(path + 'worker'), receipt, awp, aug, famas))
     for name, test in [('aug', lockstep_aug), ('peer', lockstep_peer),
                        ('retry', lockstep_retry), ('touch', lockstep_touch)]:
         folder = path + name
@@ -44,7 +44,7 @@ def reloading(stage, receipt, pins, awp):
             assert record[field] == receipt[field]
         assert record['archiveSha256'] == receipt['sha256']
         opts = {'reference': reference} if name == 'touch' else {}
-        print(stage, name, test.verify(record, ROOT / folder, **opts))
+        print(stage, name, test.verify(record, root / folder, **opts))
     return aug
 
 

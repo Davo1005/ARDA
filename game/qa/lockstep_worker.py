@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from roundtrip_series import digest
 
 PRIOR = '49f80679db2501881589623b16d8251e50a8dd50'
-PROBE = """async () => {
+PROBE = """async includeFamas => {
   const base='/assets/arda/devices/';
   const {getEconomyProp}=await import('/assets/economy/skins.js');
   const {heldFirearm,supportForGrip}=await import(base+'held-firearm.js');
@@ -59,7 +59,9 @@ PROBE = """async () => {
   }
   const worker=new Native(base+'reload-worker.js',{type:'module'});
   const rows=[];
-  for(const [slot,key,group] of [[27,'awp','awpFinishes'],[22,'aug','finishes']]){
+  const guns=[[27,'awp','awpFinishes'],[22,'aug','finishes']];
+  if(includeFamas)guns.push([29,'famas','finishes']);
+  for(const [slot,key,group] of guns){
     const finishes=(await import(base+'finishes/'+key+'/index.js'))[group];
     for(const finish of [null,...finishes])for(const team of ['cyan','amber'])for(const scale of [512,720]){
       const tool=getEconomyProp(slot,finish?.id??null),skinId=tool.mesh.id;
@@ -84,16 +86,19 @@ PROBE = """async () => {
 }"""
 
 
-def verify(record, receipt, awp, aug):
+def verify(record, receipt, awp, aug, famas=None):
     if not __debug__:
         raise RuntimeError('Enable assertions')
     assert record['commit'] == receipt['commit'] and record['archive'] == receipt['sha256']
     prior = record['commit'] == PRIOR
     assert record['posts'] == ([27] if prior else [27, 33])
     assert record['replies'] == ([False] if prior else [True, True])
-    cases = [(slot, look['id'], team, scale) for slot, art in [(27, awp), (22, aug)]
+    guns = [(27, awp), (22, aug)]
+    if famas:
+        guns.append((29, famas))
+    cases = [(slot, look['id'], team, scale) for slot, art in guns
              for look, team, scale in product(art['looks'], ('cyan', 'amber'), (512, 720))]
-    assert len(cases) == 88
+    assert len(cases) == 44 * len(guns)
     matched = 0
     for row, case in zip(record['rows'], cases, strict=True):
         assert tuple(row[k] for k in ('slot','skinId','team','scale')) == case
@@ -111,7 +116,7 @@ def verify(record, receipt, awp, aug):
     return dict(jobs=len(record['posts']), layersMatched=matched)
 
 
-def capture(game, receipt):
+def capture(game, receipt, include_famas=False):
     from playwright.sync_api import sync_playwright
     from verify_web_package import environment, hashes, local_game
     inventory = game / 'SHA256SUMS'
@@ -124,7 +129,7 @@ def capture(game, receipt):
         with local_game(temp, game, environment(temp)) as service, pw.chromium.launch(channel='chrome') as browser:
             page = browser.new_page()
             page.goto(f'http://127.0.0.1:{service.port}/health')
-            data = page.evaluate(PROBE)
+            data = page.evaluate(PROBE, include_famas)
             data.update(commit=receipt['commit'], archive=receipt['sha256'], chrome=browser.version)
     assert hashes(game) == expected
     return data
@@ -134,10 +139,12 @@ if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     for arg in ('game','receipt','awp','aug','out'):
         parser.add_argument(arg, type=Path)
+    parser.add_argument('--famas', type=Path)
     args = parser.parse_args()
     if not __debug__ or args.out.exists() or args.out.resolve().is_relative_to(args.game.resolve()):
         parser.error('Enable assertions and use a new file outside the game.')
     manifest, awp, aug = (json.loads(f.read_bytes()) for f in (args.receipt, args.awp, args.aug))
-    result = capture(args.game.resolve(), manifest)
-    print(verify(result, manifest, awp, aug))
+    famas = json.loads(args.famas.read_bytes()) if args.famas else None
+    result = capture(args.game.resolve(), manifest, bool(famas))
+    print(verify(result, manifest, awp, aug, famas))
     args.out.write_bytes((json.dumps(result, indent=2)+'\n').encode())
