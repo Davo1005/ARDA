@@ -156,6 +156,11 @@ def check(port=None):
     assert release['worlds']==old['worlds']==read('player')['worlds']
     builds({k:read(k) for k in ('player','internal-server')})
     controls()
+    check_client(port, release)
+
+
+def check_client(port, release):
+    pins=release['changedFiles']
     http=build_opener(ProxyHandler({}))
     def get(name):
         with http.open(f'http://127.0.0.1:{port}/'+name,timeout=8) as result:

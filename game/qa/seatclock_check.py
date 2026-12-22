@@ -91,33 +91,33 @@ def stage_data(stage):
                 views=views(stage, (prior.read if stage == 'prior' else read)('player')))
 
 
-def builds(refs):
+def builds(refs, *, read=read, root=ROOT, revision=REV, checkpoint='seatclock', previous=prior):
     player = refs['player']
-    assert player['checkpoint'] == 'seatclock' and player['commit'] == REV
+    assert player['checkpoint'] == checkpoint and player['commit'] == revision
     beacon_rebuild.verify(read('reproduced'), refs)
-    anchor_rollback.verify(read('recovery'), ('cornerrun', 'seatclock'))
+    anchor_rollback.verify(read('recovery'), (previous.ROOT.name, checkpoint))
     comparison = read('comparison')
     outputs = read('pair')
     for key, data in refs.items():
         changed = ['PrismYard.Server.dll', 'PrismYard.Server.staticwebassets.endpoints.json', 'SHA256SUMS']
         if key == 'player':
             changed.append('README.txt')
-        assert comparison[key] == dict(before=prior.read(key)['sha256'], after=data['sha256'],
+        assert comparison[key] == dict(before=previous.read(key)['sha256'], after=data['sha256'],
                                        changed=sorted(changed),
                                        identicalWebFiles=data['servedAssets'] + 2 * data['compressedPairs'])
-        assert outputs[key] == dict(commit=REV, archive=data['sha256'], inventory=data['inventorySha256'],
+        assert outputs[key] == dict(commit=revision, archive=data['sha256'], inventory=data['inventorySha256'],
                                     server=data['serverSha256'], files=data['files'],
-                                    output=sha256((ROOT/'native.json').read_text('utf8').encode()).hexdigest())
+                                    output=sha256((root/'native.json').read_text('utf8').encode()).hexdigest())
     for name in ('native', 'lives'):
-        assert read(name) == dict(prior.read(name), serverSha256=player['serverSha256'])
-    assert suite.world_results(read('worlds'), player) == suite.world_results(prior.read('worlds'), prior.read('player'))
-    assert read('movement') == dict(server=player['serverSha256'], comparedWith=prior.REV,
+        assert read(name) == dict(previous.read(name), serverSha256=player['serverSha256'])
+    assert suite.world_results(read('worlds'), player) == suite.world_results(previous.read('worlds'), previous.read('player'))
+    assert read('movement') == dict(server=player['serverSha256'], comparedWith=previous.REV,
                                     trajectories=7680, corners=80, starts=prior.read('starts')['sha256'],
                                     contacts=digest(prior.read('current/bench')['contacts']))
-    multiplayer(refs['internal-server'], checkpoint='seatclock', reader=read)
+    multiplayer(refs['internal-server'], checkpoint=checkpoint, reader=read)
 
 
-def simultaneous():
+def simultaneous(*, read=read):
     for label, key in [('player', 'player'), ('server', 'internal-server')]:
         receipt = read(key)
         result = read('two' + label)
@@ -128,25 +128,25 @@ def simultaneous():
         print(label, 'two concurrent 8v8 rooms, 32 returns, four replacements and four fresh late seats')
 
 
-def browser(player):
+def browser(player, *, read=read, root=ROOT):
     client = read('release')['changedFiles']['client.js']
     for mode in focusreturn_modes.MODES:
-        folder = ROOT / 'modes' / mode
+        folder = root / 'modes' / mode
         data = read('modes/' + mode + '/summary')
         assert data['mode'] == mode
         assert focusreturn_modes.verify(data, folder, player, client, False) == 0
     sound = read('audio/summary')
-    assert sound['commit'] == REV and sound['archiveSha256'] == player['sha256']
+    assert sound['commit'] == player['commit'] and sound['archiveSha256'] == player['sha256']
     assert sound['sound'] == [65, False, False, False] and sound['reference'] is False
     verify_audio(sound)
     images = {key: value for r in sound['rows'] for key, value in r['images'].items()}
     assert set(images) == {'profile-0.png', 'profile-1.png', 'cyan-return.png', 'amber-return.png'}
     for name, stamp in images.items():
-        assert sha256((ROOT/'audio'/name).read_bytes()).hexdigest() == stamp
+        assert sha256((root/'audio'/name).read_bytes()).hexdigest() == stamp
     narrow = read('narrow/summary')
-    assert narrow['commit'] == REV and narrow['archiveSha256'] == player['sha256']
+    assert narrow['commit'] == player['commit'] and narrow['archiveSha256'] == player['sha256']
     assert narrow['worldRevision'] == player['worlds']['depot']
-    print('Five modes, saved sound and narrow return', respite_narrow.verify(narrow, ROOT/'narrow'))
+    print('Five modes, saved sound and narrow return', respite_narrow.verify(narrow, root/'narrow'))
 
 
 def check(port=None):
