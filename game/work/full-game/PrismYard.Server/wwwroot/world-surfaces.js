@@ -3,7 +3,7 @@ const finishes = {
 };
 const proceduralTiles = new Map();
 const atlases = new Map();
-const lightLookups = new WeakMap();
+let lightLookups = new WeakMap();
 const unit = (value,fallback) => Number.isFinite(value) ? Math.min(1,Math.max(0,value)) : fallback;
 const stockFinishes = new Map();
 const buildingFabric = [
@@ -202,6 +202,11 @@ export function createSceneLightLookup(scene) {
     }
     return 1;
   };
+  // ArenaView and its renderer ask for the same grid while setting up a
+  // scene. Keep that handoff cheap. Imported scenes can live for the whole
+  // session, so drop the previous entry even if its scene is still loaded.
+  // Active renderers hold their own exposure function.
+  lightLookups=new WeakMap();
   lightLookups.set(scene,exposure);
   return exposure;
 }

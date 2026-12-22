@@ -6,7 +6,7 @@ const art=exterior("mp7",{
   ...steel, skinPanel:"#78694f", skinTrim:"#a08d6b", skinFront:"#5d533f",
   polymer:"#60533e", rubber:"#202227", polymerSand:"#837253", edge:"#988560",
   polymerDark:"#433931", polymerHighlight:"#887656", polymerShade:"#342e29",
-  indicator:"#f47843", rim:"#b39a71", graphite:"#1f252b", inset:"#333941",
+  lens:"#26586d", indicator:"#f47843", rim:"#b39a71", graphite:"#1f252b", inset:"#333941",
   oxide:"#2e353b", satin:"#5c646c", blued:"#39424d", nickel:"#a2aaae",
   metal:"#49515b", carbon:"#1a1e21", paintIvory:"#e9e1c2", gripLip:"#505358"
 });
@@ -71,6 +71,7 @@ stroke(art,3.29,"worn",.19,[[-4.67,5.92],[-4.04,5.92]]);
 grip(art,[[-8.89,-2.3,2.96,2.22],[-8.38,-2.31,3.07,2.39,"edge"],
   [-7.82,-2.23,2.84,2.16,"polymerDark"],[-3.13,-1.41,2.62,2.12],
   [.61,-.91,2.49,2.16],[2.49,-1.21,2.82,2.33],[4.37,-2.39,4.21,2.46,"polymerSand"]]);
+const magazineStart=art.mesh.faces.length;
 shape(art,[[-4.93,-8.1],[-.1,-8.03],[-.89,-15.14],[-5.84,-15.18]],
   3.94,"inset","graphite");
 bevel(art,[[-6.09,-15.94,-14.45,2.29,.34],[-.42,-15.94,-14.45,2.29,.34]],"graphite","metal");
@@ -78,6 +79,19 @@ for (const z of [-4.51,-1.06]) {
   stroke(art,2,"seam",.34,[[z,-8.91],[z-.68,-14.38]]);
   stroke(art,2.03,"bevel",.12,[[z+.23,-8.91],[z-.45,-14.38]]);
 }
+// A thick shoe, recessed rails and the witness marks below all leave
+// with the magazine. The grip and both hands stay on their own layers.
+bevel(art,[[-6.18,-16.17,-15.41,2.31,.18],[-5.85,-16.32,-15.4,2.48,.18],
+  [-.38,-16.32,-15.4,2.48,.18],[-.11,-16.17,-15.41,2.31,.18]],"rubber","gripLip");
+for(const z of [-4.21,-1.49]){
+  stroke(art,2.042,"metal",.24,[[z,-8.9],[z-.66,-14.34]]);
+  stroke(art,2.052,"satin",.09,[[z+.09,-8.93],[z-.58,-14.33]]);
+}
+for(let n=0;n<6;n++){
+  const z=-5.74+n*.91;
+  stroke(art,2.491,"metal",.11,[[z,-16.13],[z+.18,-15.59]]);
+}
+for(const f of art.mesh.faces.slice(magazineStart))f.magazine=true;
 for (let i=0;i<7;i++) {
   const y=-7.14+i*1.03, z=-3.57+.16*i;
   stroke(art,2.2,"polymerDark",.21,[[z,y],[z+2.91,y+.19]]);
@@ -217,12 +231,15 @@ for(let i=0;i<6;i++){
   stroke(art,3.153,"inset",.32,[[z+.29,9.41],[z+.48,10.55]]);
 }
 stroke(art,3.128,"polymerHighlight",.13,[[10.53,5.31],[19.16,5.33]]);
+const magazineDetail=art.mesh.faces.length;
 stroke(art,2.326,"satin",.135,[[-5.7,-15.37],[-.94,-15.41]]);
 for(const y of [-10.14,-11.78,-13.42]){
   const z=-2.78+(y+10)*.12;
   mark(art,2.073,"graphite",[[z-.39,y-.33],[z+.37,y-.29],[z+.43,y+.29],[z-.33,y+.35]]);
   stroke(art,2.09,"bevel",.095,[[z-.37,y-.42],[z+.4,y-.38]]);
 }
+
+for(const f of art.mesh.faces.slice(magazineDetail))f.magazine=true;
 
 // The raised lip turns around the thumb pad. A paired set of exposed
 // steel return edges leads the eye towards the two sights.
@@ -247,5 +264,64 @@ for(let i=1;i<6;i++){
   stroke(art,3.989,"metal",.096,[[z+.17,5.81],[z+.17,7.68]]);
 }
 pin(art,2.277,-1.18,.61,.38);
+
+
+// A low tubular sight. The feet straddle the top rail and the two
+// diagonal braces leave a window between the base and the housing.
+bevel(art,[[-4.37,12.63,13.75,2.22,.29],[-3.91,12.59,13.94,2.43,.35],
+  [4.84,12.59,13.94,2.43,.35],[5.35,12.63,13.77,2.18,.29]],"graphite","oxide");
+for(const z of [-3.29,3.88]){
+  pin(art,2.47,z,13.29,.44);
+  const dir=Math.sign(z);
+  bevel(art,[[z-1,13.8,15.61,1.79,.29],[z+1,13.8,15.61,1.79,.29]],"oxide","metal");
+  stroke(art,1.822,"brushed",.09,[[z-.67*dir,13.97],[z+.36*dir,15.36]]);
+}
+bevel(art,[[-4.34,15.03,17.29,2.06,.43],[-3.93,14.84,17.51,2.32,.44],
+  [4.71,14.84,17.51,2.32,.44],[5.26,15.06,17.26,2.13,.39]],"metal","oxide");
+const axis=17.87;
+sleeve(art,axis,[[-5.2,2.99,"seam"],[-4.98,3.18,"metal"],[-4.77,3.19,"graphite"],
+  [-3.71,3.19,"satin"],[-3.51,2.95,"oxide"],[-2.53,2.95,"polymerDark"],
+  [-2.3,3.02,"polymer"],[3.47,3.02,"edge"],[3.73,3.12,"graphite"],
+  [5.28,3.12,"metal"],[5.59,2.86]],"graphite","seam",16);
+// The dark glass picks up a strip of blue sky. Small crescents keep
+// the inner rim legible when the hand is moving through shade.
+const ring=(i,r)=>[r*Math.cos(i*Math.PI/12),axis+r*Math.sin(i*Math.PI/12)];
+for(let i=0;i<24;i++){
+  rear(-5.216,i<11?"bevel":"oxide",[ring(i,2.86),ring(i+1,2.86),ring(i+1,2.58),ring(i,2.58)]);
+  rear(-5.237,i<8?"inset":"seam",[ring(i,2.57),ring(i+1,2.57),ring(i+1,2.3),ring(i,2.3)]);
+}
+disk(-5.252,0,axis,2.27,"glassDark",24);
+rear(-5.261,"lens",Array.from({length:13},(_,i)=>ring(i-1,2.25)));
+rear(-5.272,"lensLight",[ring(1,2.24),ring(2,2.24),ring(3,2.24),ring(4,2.24),
+  ring(5,2.24),ring(6,2.24),ring(7,2.24),ring(8,2.24),[-1.39,axis+1.06],[.58,axis+.77]]);
+rear(-5.284,"glint",[ring(3,2.16),ring(4,2.16),ring(5,2.16),ring(6,2.16),
+  ring(6,1.99),ring(5,2.02),ring(4,2.03)]);
+disk(-5.311,0,axis,.205,"indicator",10);
+disk(-5.323,0,axis,.098,"paintIvory",8);
+for(const [x,mat] of [[3.08,"oxide"],[3.36,"metal"],[3.56,"graphite"]]){
+  const r=x===3.56?1.26:1.42;
+  mark(art,x,mat,Array.from({length:16},(_,i)=>[.38+r*Math.cos(i*Math.PI/8),axis+r*Math.sin(i*Math.PI/8)]));
+}
+pin(art,3.573,.38,axis,.98);
+stroke(art,3.69,"indicator",.165,[[.54,18.7],[.68,19.42]]);
+bevel(art,[[-.84,20.42,21.48,1.08,.18],[-.49,20.42,21.7,1.46,.25],
+  [1.66,20.42,21.7,1.46,.25],[2,20.42,21.48,1.08,.18]],"graphite","metal");
+for(let i=0;i<6;i++){
+  const z=-.47+i*.387;
+  stroke(art,1.472,"satin",.107,[[z,20.93],[z+.08,21.44]]);
+}
+for(const side of [-1,1]){
+  const x=side*2.28;
+  for(const z of [-19.3,-17.29,-15.28])
+    top(art,9.783,"graphite",[[z,x-.43],[z+.77,x-.43],[z+.63,x+.43],[z-.09,x+.43]]);
+  shape(art,[[-21.69,7.46],[-20.76,7.05],[-19.49,7.16],[-19.06,9.78],[-19.58,10.25],
+    [-21.88,10.42]],1.13,"polymerDark","metal",x);
+}
+pin(art,2.88,-20.57,8.61,.78);
+for(let i=0;i<6;i++){
+  const y=2.42+1.24*i;
+  rear(-24.314,"gripLip",[[-1.45,y],[1.45,y],[1.44,y+.165],[-1.45,y+.165]]);
+  rear(-24.326,"seam",[[-1.44,y-.26],[1.45,y-.26],[1.45,y-.062],[-1.44,y-.062]]);
+}
 
 export default art;
