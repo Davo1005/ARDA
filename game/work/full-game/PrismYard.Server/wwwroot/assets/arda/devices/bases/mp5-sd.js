@@ -17,17 +17,35 @@ for(const x of [-2.54,2.54]) {
 paint(art,2.95,[[-24,10.51],[-12,10.39],[-12,10.64],[-23.82,10.89]],"metal");
 shape(art,[[-27,-1],[-24.38,-1.46],[-23,2.7],[-22.64,8.8],
   [-21.28,10.76],[-22.05,12.22],[-26,12.36],[-26.62,7.13]],5.13,"polymer","rubber");
-shape(art,[[-27.24,-1.04],[-26.32,-1.04],[-25.5,12.59],[-26.61,12.79]],
-  5.78,"rubber","inset");
+// The pad is visible almost head on. Roll the sides into the rubber,
+// leaving a raised shoulder and heel around the inset traction panel.
+function pad(x,y,lip=0){
+  return [x*.008,y*.008,(-27.24+(y+1.04)*.0455-lip)*.008];
+}
+const outline=[[-1.86,-1.36],[1.86,-1.36],[2.5,-1.03],[2.95,-.34],[2.95,11.72],
+  [2.57,12.46],[1.94,12.83],[-1.94,12.83],[-2.57,12.46],[-2.95,11.72],[-2.95,-.34],[-2.5,-1.03]];
+const rim=outline.map(([x,y])=>pad(x*.89,5.74+(y-5.74)*.96,.11));
+const wall=outline.map(([x,y])=>pad(x,y,-.2));
+const seat=outline.map(([x,y])=>pad(x*.94,5.74+(y-5.74)*.99,-1.27));
+face(art.mesh,"rubber",rim);
+face(art.mesh,"seam",[...seat].reverse());
+for(let i=0;i<rim.length;i++){
+  const j=(i+1)%rim.length;
+  face(art.mesh,"polymer",[rim[i],rim[j],wall[j],wall[i]]);
+  face(art.mesh,"graphite",[wall[i],wall[j],seat[j],seat[i]]);
+}
 paint(art,2.62,[[-25.93,1.39],[-24.65,1.47],[-23.65,7.42],[-25.56,6.32]],"seam");
 pin(art,-24.42,9.44,.89,2.98);
-// Soft rubber ribs wrap across the face towards the player.
-for(let i=0;i<13;i++){
-  const y=-.47+i*.98, z=-27.24+(y+1.04)*.0455;
-  shape(art,[[z-.09,y],[z+.17,y],[z+.19,y+.44],[z-.07,y+.37]],4.92,"polymer","graphite");
+stroke(art,2.68,"metal",.12,[[-25.49,1.31],[-24.59,1.39],[-23.57,7.38]]);
+for(let i=0;i<17;i++){
+  const y=-.53+i*.769,w=i===0||i===16?1.96:2.31;
+  for(const side of [-1,1]){
+    const a=.13*side, b=w*side;
+    const bevel=[pad(a,y+.13,.19),pad(b,y+.42,.19),pad(b,y+.55,.12),pad(a,y+.26,.12)];
+    face(art.mesh,i%5===0?"metal":"polymerLip",bevel);
+    face(art.mesh,"polymer",[pad(a,y-.13,.19),pad(b,y+.16,.19),bevel[1],bevel[0]]);
+  }
 }
-for(const x of [-2.53,2.53])
-  shape(art,[[-27.36,-.66],[-27.19,-.71],[-26.54,12.44],[-26.74,12.43]],.3,"polymer","metal",x);
 
 // Rolled upper and pressed side grooves on the lighter lower shell.
 shell(art,[[-12,6.14,13.05,2.62],[-10.42,5.48,13.62,2.85],[9.57,5.48,13.62,2.85],
@@ -53,15 +71,23 @@ guard(art,-.66,5.16,6.28);
 const magazineStart=art.mesh.faces.length;
 shape(art,[[4.63,6.58],[9.57,6.68],[9.92,2.54],[10.85,-3.55],[13.12,-8.43],
   [16.03,-12.35],[11.69,-15.05],[8.43,-10.19],[5.98,-4.18],[4.81,2.18]],3.77,"graphite","inset");
-for(const k of [0,1.91]){
-  const arc=[[5.95+k,1],[7.02+k,-3.99],[9.45+k,-9.24],[12.24+k,-13.09+1.18*k]];
+// Taper the pressed flutes with the curve of the magazine. All highlights
+// and the rolled lip travel with this layer through the whole reload.
+for(const k of [0,1.89]){
+  const arc=[[5.76+k,.84],[6.88+k,-3.95],[9.32+k,-9.08],[12.12+k,-13.11+1.18*k]];
   for(let i=1;i<arc.length;i++){
     const [a,b]=arc[i-1],[c,d]=arc[i];
-    paint(art,1.93,[[a,b],[a+.67,b],[c+.67,d],[c,d]],"inset");
-    paint(art,1.95,[[a+.67,b],[a+.88,b],[c+.88,d],[c+.67,d]],"bevel");
+    for(const [l,r,m] of [[0,.16,"steelLip"],[.16,.71,"oxide"],[.71,.9,"seam"]])
+      paint(art,1.94,[[a+l,b],[a+r,b],[c+r,d],[c+l,d]],m);
   }
 }
 shape(art,[[11.1,-14.55],[11.61,-15.55],[16.6,-12.36],[16,-11.39]],4.24,"rubber","metal");
+stroke(art,2.14,"metal",.2,[[11.41,-14.37],[15.87,-11.53]]);
+for(let i=0;i<4;i++){
+  const z=11.98+.9*i, y=-14.49+.575*i;
+  stroke(art,2.16,"flint",.19,[[z,y],[z+.16,y-.28]]);
+}
+stroke(art,1.98,"flint",.32,[[5.51,.57],[6.48,-4.1],[8.98,-9.29],[11.93,-13.58]]);
 for (const face of art.mesh.faces.slice(magazineStart)) face.magazine=true;
 shape(art,[[4.25,1.33],[10.47,.97],[10.21,6.23],[4.14,6.04]],4.63,"metal","oxide");
 paint(art,2.38,[[5.22,2.12],[9.5,1.89],[9.47,5.13],[5.1,5.13]],"graphite");
@@ -77,6 +103,10 @@ for(let i=0;i<13;i++){
 }
 cylinder(art,14.27,[[10.4,1.04],[11.28,1.35],[22.68,1.35],[24.66,1.11]],blued);
 shape(art,[[12.36,14.11],[12.95,15.56],[16,15.88],[15.9,14.36]],5.88,"graphite","oxide");
+// Break up the straight reflection across the suppressor with a dark
+// collar and a pair of narrow worn edges.
+cylinder(art,9.62,[[27.68,3.76],[28.02,3.94],[28.69,3.94],[28.98,3.74]],blued,"oxide",16);
+cylinder(art,9.62,[[40.34,3.79],[40.61,3.79]],"oxide","metal",16);
 const satinBlue=["oxide","flint","metal","bevel","metal","flint","oxide",
   "blue","graphite","seam","seam","seam","graphite","blue"];
 cylinder(art,9.62,[[24.88,3.32],[25.82,3.65],[27,3.65],[27.64,3.72],[41.8,3.72],
@@ -89,7 +119,27 @@ cylinder(art,9.62,[[43.1,1.56],[43.24,1.56]],"graphite","recess",12);
 // Shadowed rear drum and a separate hood above the handguard.
 shape(art,[[-10.78,13.48],[-10.26,15.32],[-9.45,15.54],[-7.33,15.54],
   [-6.52,15.21],[-5.2,13.4]],4.42,"oxide","flint");
-hoop(art,-8.38,16.73,1.86,.92,2.19);
+// A flared rotary sight. Keep the aperture hollow from either end and
+// cut a scalloped lower rim that catches the light as the arm moves.
+const dial=(y,r,i)=>{
+  const angle=i*Math.PI/18;
+  return [Math.sin(angle)*r*.008,y*.008,(-8.38+Math.cos(angle)*r)*.008];
+};
+for(let i=0;i<36;i++){
+  const r=i%2?1.99:2.17, t=i%2?2.17:1.99;
+  for(const [y0,y1,a,b,c,d,color] of [
+    [15.18,15.46,1.88,1.88,r,t,"oxide"],
+    [15.46,16.14,r,t,r,t,i%2?"flint":"graphite"],
+    [16.14,16.44,r,t,1.84,1.84,"metal"],
+    [16.44,16.51,1.84,1.84,1.35,1.35,"oxide"]])
+    face(art.mesh,color,[dial(y0,a,i),dial(y0,b,i+1),dial(y1,d,i+1),dial(y1,c,i)]);
+}
+hoop(art,-8.38,17.28,1.46,.66,2.92);
+for(const x of [-1.36,1.36]){
+  shape(art,[[-9.52,16.31],[-9.35,17.38],[-8.93,17.95],[-7.79,17.95],
+    [-7.4,17.39],[-7.15,16.31]],.32,"oxide","graphite",x);
+}
+pin(art,-8.36,17.19,.55,1.542);
 shape(art,[[23.66,12.64],[24.51,16.24],[25.83,16.24],[26.78,12.54]],3.35,"oxide","graphite");
 hoop(art,25.14,17.48,2.2,1.56,1.54);
 shape(art,[[24.79,15.89],[25.37,15.89],[25.18,17.57],[24.96,17.57]],.5,"metal","graphite");
@@ -103,10 +153,9 @@ function disk(z,x,y,r,mat){
   rear(z,mat,Array.from({length:10},(_,i)=>
     [x+r*Math.cos(i*Math.PI/5),y+r*Math.sin(i*Math.PI/5)]));
 }
-for(let i=0;i<13;i++){
-  const y=-.47+i*.98,z=-27.24+(y+1.04)*.0455;
-  rear(z-.105,i%4===2?"metal":"polymerLip",
-    [[-2.35,y+.22],[1.85,y+.24],[2.31,y+.34],[-2.37,y+.34]]);
+for(const y of [1.55,9.79]){
+  for(const [r,lip,mat] of [[.68,.22,"graphite"],[.54,.24,"seam"],[.34,.26,"metal"],[.2,.28,"recess"]])
+    face(art.mesh,mat,Array.from({length:10},(_,i)=>pad(r*Math.cos(i*Math.PI/5),y+r*Math.sin(i*Math.PI/5),lip)));
 }
 for(const side of [-1,1]){
   top(art,12.388,"graphite",[[-25.31,side*2.26],[-22.49,side*2.26],
@@ -146,12 +195,13 @@ for(const [z,r,mat] of [[-12.03,1.62,"steelLip"],[-12.05,1.47,"recess"],
 rear(-12.13,"blue",[[-.44,10.03],[-.42,9.86],[.44,10.17],[.45,10.33]]);
 for(const y of [7.57,7.98])
   rear(-12.05,"metal",[[-1.47,y],[1.47,y],[1.47,y+.18],[-1.47,y+.18]]);
-// Locally burnished rim, black inner wall and a clear central opening.
+// Thin annular lip with a pale index line at the base.
 for(let i=0;i<12;i++){
-  const arc=(r,n)=>[r*Math.cos(n*Math.PI/6),16.73+r*Math.sin(n*Math.PI/6)];
-  rear(-9.506,i<6?"steelLip":"blue",[arc(1.86,i),arc(1.86,i+1),arc(1.61,i+1),arc(1.61,i)]);
-  rear(-9.521,i<6?"recess":"brushed",[arc(1.14,i),arc(1.14,i+1),arc(.92,i+1),arc(.92,i)]);
+  const arc=(r,n)=>[r*Math.cos(n*Math.PI/6),17.28+r*Math.sin(n*Math.PI/6)];
+  rear(-9.847,i<6?"steelLip":"blue",[arc(1.46,i),arc(1.46,i+1),arc(1.31,i+1),arc(1.31,i)]);
+  rear(-9.85,i<6?"recess":"brushed",[arc(.79,i),arc(.79,i+1),arc(.66,i+1),arc(.66,i)]);
 }
+rear(-10.6,"stamp",[[-.105,15.56],[.105,15.56],[.105,16.21],[-.105,16.21]]);
 for(const x of [-1.56,1.56]){
   cylinder(art,14.29,[[-10.87,.58],[-10.29,.58]],"oxide","steelLip",8,x);
   disk(-10.91,x,14.29,.34,"seam");
@@ -221,4 +271,9 @@ stroke(art,2.277,"flint",.19,[[-7.01,-10.54],[-4.32,-3.48],[-3.57,-.42]]);
 stroke(art,2.285,"polymerShade",.36,[[-4.97,-10.43],[-2.21,-3.19],[-1.76,-.51]]);
 pin(art,-2.98,.47,.47,2.441);
 
+// Raised folded edge under the port and broken reflections on the guide.
+stroke(art,3.015,"flint",.35,[[-2.66,10.72],[6.44,10.75],[7.22,11.39]]);
+stroke(art,3.033,"steelLip",.09,[[-1.79,10.82],[5.68,10.83]]);
+for(const [z,len] of [[-20.42,1.96],[-17.95,.73],[-16.59,2.87]])
+  stroke(art,2.984,"metal",.11,[[z,9.62],[z+len,9.66]]);
 export default art;

@@ -331,17 +331,29 @@ export class HeldDeviceView {
       // change and the worker fills the rest of this loadout.
       const key=handKey(scale,team,slot,skin);
       if (retainHand(key)) continue;
-      if (skipActive && slot===player.activeSlot) continue;
+      if (skipActive && slot===player.activeSlot) {
+        // A matching lobby/return render can be one message away. Keep it
+        // first, but never start an extra job in front of the first draw.
+        if (this.#preparation?.queue[0]?.key===key) queue.unshift({slot,team,scale,skin});
+        continue;
+      }
       queue.push({slot,team,scale,skin});
     }
     this.#prepare(queue);
   }
 
   #prepare(queue) {
+    for (const item of queue) item.key=handKey(item.scale,item.team,item.slot,item.skin);
+    const pending=this.#preparation?.queue;
+    if (queue.length && pending?.[0]?.key===queue[0].key) {
+      // Keep the worker's live queue and the identity of its pending reply.
+      // Only the new team, resolution and mode can decide which hands follow.
+      pending.splice(1,pending.length-1,...queue.slice(1));
+      return;
+    }
     this.#preparation?.worker.terminate();
     this.#preparation=null;
     if (!queue.length || typeof Worker==="undefined") return;
-    for (const item of queue) item.key=handKey(item.scale,item.team,item.slot,item.skin);
     if (queue.every(item=>handSprites.has(item.key))) return;
     let worker;
     const stop=()=>{
