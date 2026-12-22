@@ -2524,8 +2524,10 @@ async function loadRoomArena(connection,welcome) {
     if(pendingState){const first=pendingState;pendingState=null;displayState(first)}
   }catch{
     if(socket===connection){
-      reconnect.disconnected();
-      leaveRoom("Could not load "+worldName+". Try returning to the room or reload the page.");
+      // Welcome already reserved this seat. Enter must retry with its return proof.
+      const canReturn=reconnect.disconnected()&&!returnButton.hidden;
+      const hint=canReturn?"Select Return to game to try again.":"Reload the page to try again.";
+      leaveRoom("Could not load "+worldName+". "+hint,canReturn?returnButton:element("join"));
     }
   }finally{
     if(roomLayoutRequest===request)roomLayoutRequest=null;
