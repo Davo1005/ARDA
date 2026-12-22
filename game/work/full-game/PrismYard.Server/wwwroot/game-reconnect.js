@@ -25,13 +25,15 @@ function rejection(failure) {
     return "Your previous team has no open seat. Choose another room or join again later.";
   }
   if (/expir|reservation (?:ended|not found)/.test(reason) || status === 410) {
-    return "Your reserved seat has expired. Use Join room to request an open seat.";
+    return "Your reserved seat has expired. Select Play to request an open seat.";
   }
-  if (/proof|invalid (?:resume|return|token)/.test(reason)) return "The server could not verify this return. Use Join room with your current account.";
-  if (/return is no longer available/.test(reason)) return "This return is no longer available. Use Join room to request an open seat.";
+  if (/proof|invalid (?:resume|return|token)/.test(reason)) return "The server could not verify this return. Select Play to join with your current account.";
+  if (/return is no longer available/.test(reason)) {
+    return "This return is no longer available. If you’re already playing in another tab, continue there. Otherwise, select Play to request an open seat.";
+  }
   if (/already.*(?:active|connected|in use|seat)/.test(reason)) return "This player already has a seat in this room.";
   if (status === 403 || status === 401) return "The server denied this return. Check your account before joining again.";
-  if (status === 409) return "The requested seat is unavailable. Use Join room to check for an open seat.";
+  if (status === 409) return "The requested seat is unavailable. Select Play to check for an open seat.";
   if (failure?.code === 1008) return "The server declined this return. Check your room access before joining again.";
   return null;
 }

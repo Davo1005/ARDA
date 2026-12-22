@@ -2742,7 +2742,7 @@ async function openRoom(selection,signal){
     const [profile,access]=await Promise.all([ensurePlayerProfile(),lookupAccess()]);
     if(attempt!==joinVersion||signal?.aborted)return;
     if(awaitingInvite && access?.exists!==true){
-      leaveRoom(access?.exists===false?"This invite has no active room. Select Create room to start one.":"Room access could not be confirmed. Select Join room to try again.");
+      leaveRoom(access?.exists===false?"This invite has no active room. Select Create room to start one.":"Room access could not be confirmed. Select Play to try again.");
       return;
     }
     if(!selection.resumeProof && access?.exists && access.roomConfig){
@@ -2796,7 +2796,7 @@ async function openRoom(selection,signal){
       const rejectedOccupancy=full && admissionRequest?.room===selection.room ? admissionRequest.occupied : null;
       const code=identity?.room??roomField.value;
       let reason=code?"Could not join "+code+". Check the connection and try again.":"Could not find a match. Check the connection and try again.";
-      if(snapshot)reason="Connection lost. When the server is available, select Join room to rejoin "+code+".";
+      if(snapshot)reason="Connection lost. When the server is available, select Play to request a seat in "+code+".";
       else if(full)reason="Room "+code+" is full. Enter another room code or try again when a player leaves.";
       else if(event.code===1008&&/verified/i.test(event.reason))reason="This room requires a verified account. Sign in through Account and try again.";
       failConnection(event,reason,full?roomField:element("join"));
