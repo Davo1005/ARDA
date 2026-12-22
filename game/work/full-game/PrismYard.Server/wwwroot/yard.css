@@ -100,6 +100,11 @@ kbd:last-of-type{margin-right:4px}
 .player-tag span{color:#c8c7cb}
 .pulse-status{right:16px}
 .match-strip{justify-content:space-between;gap:12px;padding:13px 0;color:#c0bfc9;font-size:11px}
+/* Keep the original hint's wrapping while the connection warning is visible.
+   Moving the action buttons to a different row also resizes the arena. */
+#control-hint[data-controls]{display:grid;align-items:center}
+#control-hint[data-controls]::before{content:attr(data-controls);visibility:hidden;grid-area:1/1}
+#control-hint[data-controls]>span{grid-area:1/1}
 .match-strip:has(#room-share:not([hidden])) #control-hint{display:none}
 #room-share{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-width:0}
 #manual-room-link{flex-basis:100%;margin:0}

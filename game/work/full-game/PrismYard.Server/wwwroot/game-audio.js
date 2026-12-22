@@ -124,7 +124,7 @@ export class GameAudio {
 
     play(cue, emitter, listener, rate = 1) {
         const buffer = this.cues?.[cue] ?? this.expansionCues?.[cue] ?? this.longEmitterCues?.[cue];
-        if (!buffer || this.context?.state !== 'running' || this.muted || this.volume <= 0 || globalThis.document?.hidden) return;
+        if (this.silentSnapshot || !buffer || this.context?.state !== 'running' || this.muted || this.volume <= 0 || globalThis.document?.hidden) return;
         const dx = emitter.x - listener.x, dz = emitter.z - listener.z;
         const distance = Math.hypot(dx, (emitter.y ?? 0) - (listener.y ?? 0), dz);
         const source = this.context.createBufferSource();
@@ -197,7 +197,7 @@ export class GameAudio {
         }
     }
 
-    update(state, selfId, acceptedDeviceImpacts = []) {
+    update(state, selfId, acceptedDeviceImpacts = [], silent = false) {
         const listener = state?.players?.find(p => p.id === selfId);
         const finalSnapshot = state?.phase === 'finished' && this.players.size > 0;
         if ((!finalSnapshot && state?.phase !== 'playing') || !listener) {
@@ -205,6 +205,9 @@ export class GameAudio {
             return;
         }
         if (this.selfId !== selfId || this.round !== state.series?.round) this.reset();
+        // Both this update and the following firearm pass advance their counters.
+        // Only voice playback is skipped for an old snapshot.
+        this.silentSnapshot = silent;
         this.selfId = selfId;
         this.round = state.series?.round;
         if (state.phase === 'playing') this.updateTeamPings(state, listener);
@@ -270,6 +273,7 @@ export class GameAudio {
     reset() {
         this.stopVoices();
         this.players.clear();
+        this.silentSnapshot = false;
         this.seenTeamPings.clear();
         this.selfId = null;
         this.round = null;

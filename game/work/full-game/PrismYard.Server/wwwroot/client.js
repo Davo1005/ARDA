@@ -1327,7 +1327,7 @@ cancelReturn.addEventListener("click",()=>{
 arena.heldDevice.prepareEntry(reconnect.handHint);
 let yaw=0,lastFrame=0,lastInput="",lastSent=0,lastPulse=-Infinity,frameId=0;
 const refreshMovementMs=160, pauseInputMs=500;
-let lastStateAt=0, awaitingState=false;
+let lastStateAt=0, awaitingState=false, quietBefore=-Infinity;
 let connectionTimer,feedbackTimer,roundStartTimer;
 let roomLayoutRequest;
 let socialReturnChannel;
@@ -1994,10 +1994,16 @@ function resumeControls() {
   canvas.focus({preventScroll:true});
 }
 function updateControlHint() {
+  const label=element("control-hint");
   if(awaitingState){
-    element("control-hint").textContent="Connection delayed. Press controls again when updates resume.";
+    if(label.hasAttribute("data-controls"))return;
+    label.dataset.controls=label.textContent;
+    const warning=document.createElement("span");
+    warning.textContent="Connection delayed. Press controls again when updates resume.";
+    label.replaceChildren(warning);
     return;
   }
+  label.removeAttribute("data-controls");
   if(snapshot?.phase==="finished"){
     element("control-hint").textContent=restartAction(snapshot).hint;
     return;
@@ -2229,7 +2235,8 @@ function leaveRoom(reason="",focusTarget=element("join")) {
   cancelAnimationFrame(frameId);frameId=0;
   arena.heldDevice.prepareLoadout(null);
   identity=null;snapshot=null;lastFrame=0;lastInput="";lastPulse=-Infinity;
-  lastStateAt=0;awaitingState=false;
+  lastStateAt=0;awaitingState=false;quietBefore=-Infinity;
+  element("control-hint").removeAttribute("data-controls");
   lastRoomService="";
   updateAdminLinks();
   remotePlayers.clear();
@@ -2433,7 +2440,8 @@ function applyState(state) {
   snapshot=state;
   if(player.longAmmo?.reloading || !player.longAmmo?.loaded)trigger.release();
   if(resumed || changed || player.longAmmo?.automatic!==previousPlayer?.longAmmo?.automatic)updateControlHint();
-  audio.update(state,player.id,acceptedDeviceImpacts);
+  if(old?.roundId!==state.roundId || !Number.isFinite(state.inputTimeMs) || state.inputTimeMs>=quietBefore)quietBefore=-Infinity;
+  audio.update(state,player.id,acceptedDeviceImpacts,state.inputTimeMs<quietBefore);
   arena.longEmitterFeedback.update(state,player.id,audio,now);
   updateLoadout(player,state.phase,state.players,Boolean(state.gunGame));
   updateReloadControl(player,state.phase);
@@ -2941,7 +2949,18 @@ window.addEventListener("blur",()=>{
   replayKeysDown.clear();
   releaseControls();
 });
-document.addEventListener("visibilitychange",()=>{if(document.hidden)releaseControls()});
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){
+    releaseControls();
+    return;
+  }
+  // A stalled socket may deliver the hidden tab's backlog after sound is back.
+  // Estimate the cutoff in room time, leaving the normal input window audible.
+  if(snapshot?.phase==="playing" && Number.isFinite(snapshot.inputTimeMs)){
+    const elapsed=performance.now()-lastStateAt;
+    if(elapsed>pauseInputMs)quietBefore=snapshot.inputTimeMs+elapsed-pauseInputMs;
+  }
+});
 canvas.addEventListener("blur",()=>releaseControls(false));
 element("match").addEventListener("focusin",event=>{
   if(snapshot?.phase==="playing"&&element("loadout").contains(event.target)){
