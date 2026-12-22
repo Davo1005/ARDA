@@ -9,6 +9,7 @@ internal sealed class Player(string name, string team, string model = PlayerMode
     private double forward;
     private double strafe;
     private long? movementSampleMs;
+    private TimeSpan heldAt;
     private bool playerControlled;
     internal const int OutboxCapacity = 32;
     private PlayerOutbox messages = new(OutboxCapacity);
@@ -59,6 +60,24 @@ internal sealed class Player(string name, string team, string model = PlayerMode
     public void EnqueueTickState(byte[] message) => messages.Enqueue(message, periodic: true);
     public void Complete() => messages.Complete();
     internal void ReopenOutbox() => messages = new(OutboxCapacity);
+
+    internal void SuspendMovement(TimeSpan now)
+    {
+        heldAt = now;
+        SetMovementInput(0, 0, Yaw, crouch: false, sprint: false);
+        // A held seat is absent from physics ticks. Drop horizontal momentum
+        // without teleporting a jumper or changing the landing or contact counts.
+        movement.StopWalking();
+        IsMoving = false;
+    }
+
+    internal void ResumeAfterHold(TimeSpan now)
+    {
+        // Feedback ages during the absence, but there is no player to push.
+        Loadout.AdvanceFeedback((now - heldAt).TotalSeconds);
+        // The same life can return. Accept input from its new snapshots only.
+        SpawnInputFloorMs = (long)now.TotalMilliseconds;
+    }
 
     public void Respawn(WorldDefinition world) => RespawnAt(world, 0);
 

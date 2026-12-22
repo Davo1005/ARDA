@@ -22,9 +22,11 @@ internal sealed class MovementPhysics
     public int LandingSequence { get; private set; }
     public int WallContactSequence { get; private set; }
 
+    internal void StopWalking() => velocityX = velocityZ = 0;
+
     public void ResetOnSpawn(WorldDefinition world, double x, double z)
     {
-        velocityX = velocityZ = 0;
+        StopWalking();
         verticalSpeed = 0;
         Y = world.GroundHeight(x, z);
         Grounded = true;

@@ -32,7 +32,7 @@ internal sealed partial class GameRoom
             player.Loadout.ActiveMagazine?.CancelReload();
             players.Remove(player);
             moderationCloses.Remove(player);
-            player.SetInput(0, 0, player.Yaw);
+            player.SuspendMovement(clock.Elapsed);
             player.Complete();
             BroadcastState();
             return true;
@@ -67,6 +67,7 @@ internal sealed partial class GameRoom
                 player.Respawn(world);
                 if (GameMode == GunGameMode) player.Loadout.Equip(GunGameSlots[0]);
             }
+            player.ResumeAfterHold(clock.Elapsed);
             BroadcastState();
             return player;
         }
