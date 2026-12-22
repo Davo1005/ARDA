@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Վերալիցքավորման ընդհատում</title>
+<style>
+:root{color-scheme:dark;--mint:#75ead4;--amber:#ffd07b;--muted:#a9c0c5;--line:#31454b}
+*{box-sizing:border-box}
+body{margin:0;color:#f0f5f6;background:#0d1619;font:16px/1.55 "Segoe UI",sans-serif}
+main{margin:auto;padding:24px 0 42px;width:min(1180px,92%)}
+header,footer,nav,.pair,.buttons{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,nav,footer{justify-content:space-between}
+header{padding-bottom:16px;border-bottom:1px solid var(--line)}
+header,footer,figcaption{color:var(--muted);font-size:14px}
+header strong{color:var(--mint);font:900 italic 26px Arial;letter-spacing:3px}
+h1{margin:24px 0 6px;font-size:clamp(23px,4vw,35px);line-height:1.22}
+p{margin:0;color:var(--muted);max-width:81ch}
+nav{margin:20px 0 12px}
+button{border:1px solid #456169;color:inherit;background:transparent;padding:10px 13px;border-radius:6px;font:inherit;font-size:14px;cursor:pointer;min-height:44px}
+button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#0d1619;font-weight:600}
+button:hover{border-color:var(--mint)}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+a{color:var(--mint);text-underline-offset:4px}
+article{border-radius:10px;background:#17262a;padding:20px;margin:16px 0}
+#timing{display:flex;gap:9px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+#stop{background:var(--mint);display:block;height:100%;border-right:3px solid white}
+#bar{height:10px;border-radius:3px;background:#38535b;overflow:hidden;margin:13px 0 15px}
+#deadline{font-size:14px;color:var(--muted)}
+#result{color:var(--mint);padding-top:6px;font-weight:600}
+#badge{font:600 20px/1.35 'Segoe UI',sans-serif;color:var(--mint)}
+#mode{display:grid;grid-template-columns:repeat(3,1fr)}
+@media(max-width:745px){#mode{grid-template-columns:1fr}}
+
+#explain{flex:2 1 410px;color:#e7f2f2}
+#mode{margin-top:14px}
+.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+figure{margin:0}
+img{width:100%;height:clamp(160px,20vw,296px);background:#090f10;object-fit:contain;display:block;border-radius:6px}
+figcaption{padding:8px 0}
+figcaption b{color:var(--mint);padding-right:6px}
+footer{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+@media(max-width:745px){
+ .pair{grid-template-columns:1fr}img{height:auto;max-height:380px}
+ article{padding:14px;gap:12px}
+ button{padding:9px;font-size:13px}
+ .buttons{gap:6px}
+ nav{align-items:flex-start;gap:12px}
+}
+</style>
+<main>
+<header><strong>ARDA</strong><span>22.12.2026 &nbsp; / &nbsp; fefb406afd9c</span></header>
+<h1>Ինչ եղավ ընդհատված վերալիցքավորման հետ</h1>
+<p>Երկու թիմում էլ ընդհատեցինք վերալիցքավորումը։ Ստուգեցինք՝ հին ժամկետը լրանալիս փամփուշտների քանակը փոխվո՞ւմ է և ավարտի ազդանշան հնչո՞ւմ է։</p>
+<nav aria-label="Թիմի ընտրություն">
+ <div id="team" class="buttons" role="group" aria-label="Թիմ">
+  <button data-key="cyan">Երկնագույն</button><button data-key="amber">Սաթագույն</button>
+ </div>
+ <strong>Depot · Casual</strong>
+</nav>
+<div id="mode" class="buttons" role="group" aria-label="Փորձ">
+ <button data-key="defeat">M4A4 · վերադարձ խաղ</button>
+ <button data-key="19">M4A4 · նոր ռաունդ</button>
+ <button data-key="27">AWP · նոր ռաունդ</button>
+</div>
+<section aria-live="polite" aria-atomic="true">
+ <article>
+  <div id="timing"><strong id="badge"></strong><span id="deadline"></span></div>
+  <div id="bar" aria-hidden="true"><span id="stop"></span></div>
+  <p id="explain"></p>
+  <p id="result"></p>
+ </article>
+ <div class="pair">
+  <figure><a><img alt=""></a><figcaption><b>01</b><span></span></figcaption></figure>
+  <figure><a><img alt=""></a><figcaption><b>02</b><span></span></figcaption></figure>
+  <figure><a><img alt=""></a><figcaption><b>03</b><span></span></figcaption></figure>
+ </div>
+</section>
+<footer><span>Երկու խաղացող · 6 փորձ · 18 կադր</span><a href="README.md">Ստուգումների տվյալներ</a><a href="../newlife/index.html">Վերադարձ խաղ</a></footer>
+</main>
+<script id="samples" type="application/json">[{"team":"cyan","mode":"defeat","slot":19,"cut":500,"duration":1200,"expired":[11,24],"end":[12,23],"paths":["defeat/cyan-during.webp","defeat/cyan-reset.webp","defeat/cyan-fresh.webp"]},{"team":"amber","mode":"defeat","slot":19,"cut":512,"duration":1200,"expired":[11,24],"end":[12,23],"paths":["defeat/amber-during.webp","defeat/amber-reset.webp","defeat/amber-fresh.webp"]},{"team":"amber","mode":"27","slot":27,"cut":207,"duration":1780,"expired":[5,10],"end":[5,9],"paths":["round/amber-27-during.webp","round/amber-27-reset.webp","round/amber-27-fresh.webp"]},{"team":"amber","mode":"19","slot":19,"cut":212,"duration":1200,"expired":[12,24],"end":[12,23],"paths":["round/amber-19-during.webp","round/amber-19-reset.webp","round/amber-19-fresh.webp"]},{"team":"cyan","mode":"27","slot":27,"cut":213,"duration":1780,"expired":[5,10],"end":[5,9],"paths":["round/cyan-27-during.webp","round/cyan-27-reset.webp","round/cyan-27-fresh.webp"]},{"team":"cyan","mode":"19","slot":19,"cut":206,"duration":1200,"expired":[12,24],"end":[12,23],"paths":["round/cyan-19-during.webp","round/cyan-19-reset.webp","round/cyan-19-fresh.webp"]}]</script>
+<script>
+const get=id=>document.getElementById(id);
+const rows=JSON.parse(get('samples').textContent);
+const choice={team:'cyan',mode:'defeat'};
+function update(){
+ const {team,mode}=choice;
+ const row=rows.find(r=>r.team===team&&r.mode===mode);
+ for(const id of Object.keys(choice)){
+   for(const b of get(id).children)b.setAttribute('aria-pressed',b.dataset.key===choice[id]);
+ }
+ document.documentElement.style.setProperty('--mint',team==='cyan'?'#75ead4':'#ffd07b');
+ const defeat=mode==='defeat', weapon=mode==='27'?'AWP':'M4A4';
+ get('badge').textContent='Ընդհատվեց '+row.cut+' մվ անց';
+ get('deadline').textContent='Ամբողջ տևողությունը՝ '+row.duration+' մվ';
+ get('stop').style.width=row.cut/row.duration*100+'%';
+ const note=defeat?'Վերադառնալուց հետո խաղացողը մեկ անգամ կրակեց։':'Խաղացողը նոր ռաունդում կրկին վերցրեց նույն զենքը։';
+ get('explain').textContent=note+' Հին ժամկետը լրանալիս փամփուշտների քանակը մնաց նույնը՝ '+row.expired.join(' / ')+'։ Ավարտի ազդանշան չհնչեց։';
+ get('result').textContent='Նոր վերալիցքավորումից հետո՝ '+row.end.join(' / ')+'։ Յուրաքանչյուր խաղացող ստացավ մեկ ազդանշան։';
+ const captions=[weapon+' · վերալիցքավորում','Մեկնակետ · M4A4',defeat?'Նոր վերալիցքավորման պահին':weapon+' · վերալիցքավորված'];
+ document.querySelectorAll('figure').forEach((figure,i)=>{
+   const img=figure.querySelector('img');
+   img.alt=captions[i];
+   img.src=figure.querySelector('a').href=row.paths[i];
+   figure.querySelector('span').textContent=img.alt;
+ });
+}
+for(const id of Object.keys(choice)){
+ for(const b of get(id).children)b.onclick=()=>{choice[id]=b.dataset.key;update()};
+}
+update();
+</script>
+</html>

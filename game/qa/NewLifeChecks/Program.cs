@@ -203,6 +203,8 @@ foreach (var slot in Enumerable.Range(18, 17))
 File.WriteAllText(args[1], JsonSerializer.Serialize(new { serverSha256 = digest, boundary, actions, results, firearms }) + "\n");
 Console.WriteLine($"Verified {results.Count} team and transition cases and {firearms.Count} firearm profiles on both teams.");
 
+if (args.Length == 3) ReloadTransitions.Check(worlds, digest, args[2]);
+
 static void Require(bool ok, string reason)
 {
     if (!ok) throw new InvalidDataException(reason);

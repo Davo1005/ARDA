@@ -32,7 +32,19 @@ def draft_files(name, entry, integrated):
             raise ValueError(f"{name}: the game copy of {relative} has changed. Reconcile it before applying this draft.")
         if checksum(source) != hashes["draft"]:
             raise ValueError(f"{name}: draft file is missing or has changed: {relative}")
-        yield path, source if hashes["draft"] is not None else None
+        if "preview" in hashes:
+            # A few saved scenes predate materials or fixtures used by today's
+            # shared geometry. Keep the historical scene intact beside an adapter.
+            adapter = source.with_name("preview-scene.js")
+            saved = path.with_name("saved-house.js")
+            if (path.name != "scene.js" or not source.is_file()
+                    or checksum(adapter) != hashes["preview"] or not adapter.is_file()
+                    or (ROOT / PROJECT / saved).exists() or saved.as_posix() in entry["files"]):
+                raise ValueError(f"{name}: invalid scene preview or conflicting saved scene")
+            yield saved, source
+            yield path, adapter
+        else:
+            yield path, source if hashes["draft"] is not None else None
 
 
 def prepare_preview(name, entry, integrated, directory):
@@ -43,6 +55,7 @@ def prepare_preview(name, entry, integrated, directory):
     paths = {Path(os.fsdecode(filename)) for filename in tracked.split(b"\0") if filename}
     # Include all selected houses when previewing one variant in a fresh working tree.
     paths.update(PROJECT / relative for files in integrated.values() for relative in files)
+    paths.update(changes)
     for path in sorted(paths):
         source = changes.get(path, ROOT / path)
         if source is None:  # The saved edition predates this asset.
