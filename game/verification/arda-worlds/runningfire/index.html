@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARDA · Վազք և կրակ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10181c;color:#f6f3e9;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1440px;margin:auto;padding:clamp(16px,4vw,56px)}header,nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+header{justify-content:space-between;padding-bottom:16px;border-bottom:1px solid #34464d}a,b{color:#8de2d2}a{text-underline-offset:5px}
+h1{font-size:clamp(26px,4vw,48px);margin:.55em 0 .3em}h2{font-size:1.24rem;margin:2em 0 0}
+p,small{color:#c1cdd0}nav{margin:18px 0}select{font:inherit;background:#203238;color:inherit;border:1px solid #5c747c;border-radius:6px;padding:9px;max-width:100%}
+section{display:grid;grid-template-columns:1fr 1fr;gap:1rem}figure{margin:0;min-width:0}img{display:block;width:100%;height:auto;border-radius:6px}figcaption{padding:0 0 .45rem;font-weight:600}
+figure:first-of-type figcaption,em{color:#ffc78d}figure+figure figcaption{color:#8de2d2}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:left}td,th{border-bottom:1px solid #34464d;padding:8px 2px}th{font-size:14px}em{font-style:normal}
+@media(max-width:760px){section{grid-template-columns:1fr}body{font-size:14px}select{flex:auto}th{font-size:12px}}
+</style>
+<main>
+<header><b>ARDA &nbsp; / &nbsp; 22.12.2026</b><a href="../chamberline/index.html">Բոլոր 17 զենքերը ↗</a></header>
+<h1>Վազք և կրակ</h1>
+<nav>
+<select id="city" aria-label="Քաղաք"><option value="yerevan">Երևան</option><option value="cape-town">Քեյփ Թաուն</option></select>
+<select id="team" aria-label="Թիմ"><option value="cyan">Cyan</option><option value="amber">Amber</option></select>
+<select id="view" aria-label="Պահ">
+<option value="ready">M4A4 · մեկնարկ</option><option value="reload">M4A4 · վերալիցքավորում</option>
+<option value="knife">Դանակով վազք</option><option value="zoom">AWP · 3× նշանոց</option>
+<option value="moving">AWP · շարժում</option><option value="released">AWP · նշանոցից դուրս</option>
+</select>
+</nav>
+<section>
+<figure><figcaption>Մինչև · c38933a</figcaption><img id="old" alt="" src="old/yerevan/cyan-ready.webp"></figure>
+<figure><figcaption>Հետո · 2cc82db</figcaption><img id="new" alt="" src="new/yerevan/cyan-ready.webp"></figure>
+</section>
+<p>Սրանք խաղի երկու առանձին փորձերից վերցված կադրեր են։ Զենքերի մոդելները նույնն են։ Ստորև երևում է, թե վազելիս ինչպես է փոխվել անկյունին բախվելու հաշվարկը։</p>
+<h2>Անկյան մոտ առաջին վայրկյանը</h2>
+<p>Երևանի Amber թիմի առաջին դիրքից դանակով վազելիս նախկինում 10 Հց հաճախությամբ խաղացողն անցնում էր անկյան կողքով՝ առանց դիպչելու։ Հիմա բոլոր 10 փորձերում խաղը գրանցում է հպումը։</p>
+<table><thead><tr><th>Հաշվարկի հաճախություն</th><th>Մինչև</th><th>Հետո</th></tr></thead>
+<tbody><tr><td>10 Հց</td><td><em>8.524 մ · առանց հպման</em></td><td>7.177 մ</td></tr>
+<tr><td>20 Հց</td><td>7.309 մ</td><td>7.177 մ</td></tr>
+<tr><td>30 Հց</td><td>7.177 մ</td><td>7.177 մ</td></tr>
+<tr><td>45 Հց</td><td>7.265 մ</td><td>7.133 մ</td></tr>
+<tr><td>60 Հց</td><td>7.177 մ</td><td>7.177 մ</td></tr>
+<tr><td>90 Հց</td><td>7.177 մ</td><td>7.177 մ</td></tr>
+<tr><td>120 Հց</td><td>7.177 մ</td><td>7.177 մ</td></tr>
+<tr><td>144 Հց</td><td>7.166 մ</td><td>7.166 մ</td></tr>
+<tr><td>240 Հց</td><td>7.144 մ</td><td>7.144 մ</td></tr>
+<tr><td>Փոփոխական</td><td>7.333 մ</td><td>7.201 մ</td></tr></tbody></table>
+<p>Թվերը ցույց են տալիս ուղիղ հեռավորությունը մեկնարկից մեկ վայրկյան անց։ Հաճախությունը վերաբերում է սերվերի փորձարկմանը։ Ելակետը քարտեզի սկզբնական դիրքն է։</p>
+<a href="README.md">Փորձարկման տվյալներ</a>
+</main>
+<script>
+const field=id=>document.getElementById(id);
+const [city,team,view]=['city','team','view'].map(field);
+function show(){
+  const c=city.value,t=team.value,v=view.value;
+  const path=['ready','reload','knife'].includes(v)?c+'/'+t+'-'+v:'scope/'+c+'-'+t+'-'+v;
+  for(const stage of ['old','new']){
+    const img=field(stage);
+    img.alt=[img.previousElementSibling.textContent,city.selectedOptions[0].text,t,view.selectedOptions[0].text].join(' · ');
+    img.src=stage+'/'+path+'.webp';
+  }
+}
+document.querySelector('nav').addEventListener('change',show);
+show();
+</script>
+</html>
