@@ -123,7 +123,7 @@ export class LongEmitterFeedback {
     this.localHitAt = -Infinity;
   }
 
-  update(state, selfId, audio, now) {
+  update(state, selfId, audio, now, skipShot = false) {
     const listener = state?.players.find(player => player.id === selfId);
     if (!listener || (state.phase !== "playing" && state.phase !== "finished")) {
       this.reset();
@@ -155,7 +155,7 @@ export class LongEmitterFeedback {
           const effectId = [state.roundId, player.id, player.spawnSequence, name, sequence].join("/");
           audio.play(name, {...player, ...position, effectId}, listener);
         };
-        if (pulse > previous.pulse && isAcceptedLongUse(player)) {
+        if (!skipShot && pulse > previous.pulse && isAcceptedLongUse(player)) {
           this.acceptShot(player, state.roomConfig?.mode === "gun-game" ? null : previous, now, cue);
           const use = player.lastLongUse;
           if (player.id === selfId && state.phase === "playing" && previous.slot === player.activeSlot &&

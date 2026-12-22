@@ -2412,6 +2412,9 @@ function applyState(state) {
   const rivalTeam=identity.team==="cyan"?"amber":"cyan";
   // A hit returns both the position and heading of the tagged player to spawn.
   const previousPlayer=old?.players.find(peer=>peer.id===player.id);
+  if(old?.roundId!==state.roundId || !Number.isFinite(state.inputTimeMs) || state.inputTimeMs>=quietBefore)quietBefore=-Infinity;
+  const expired=state.inputTimeMs<quietBefore;
+  const skipShot=expired || document.hidden;
   const respawned=player.spawnSequence!=null?player.spawnSequence!==previousPlayer?.spawnSequence:
     state.scores[rivalTeam]>(old?.scores[rivalTeam]??0);
   if(changed || respawned || previousPlayer?.activeSlot!==player.activeSlot ||
@@ -2422,7 +2425,7 @@ function applyState(state) {
     trigger.release();
     setScope(false);
     lastPulse=-Infinity;
-  }else if(state.phase==="playing" && player.pulseSequence>previousPlayer.pulseSequence &&
+  }else if(!skipShot && state.phase==="playing" && player.pulseSequence>previousPlayer.pulseSequence &&
     (!isFirearm(player.activeSlot) || !("lastLongUse" in player) ||
       (player.lastLongUse?.sourceId===player.id && player.lastLongUse.pulseSequence===player.pulseSequence))){
     lastPulse=performance.now();
@@ -2440,9 +2443,12 @@ function applyState(state) {
   snapshot=state;
   if(player.longAmmo?.reloading || !player.longAmmo?.loaded)trigger.release();
   if(resumed || changed || player.longAmmo?.automatic!==previousPlayer?.longAmmo?.automatic)updateControlHint();
-  if(old?.roundId!==state.roundId || !Number.isFinite(state.inputTimeMs) || state.inputTimeMs>=quietBefore)quietBefore=-Infinity;
-  audio.update(state,player.id,acceptedDeviceImpacts,state.inputTimeMs<quietBefore);
-  arena.longEmitterFeedback.update(state,player.id,audio,now);
+  audio.update(state,player.id,acceptedDeviceImpacts,expired);
+  arena.longEmitterFeedback.update(state,player.id,audio,now,skipShot);
+  // A hidden tab may not draw a frame between the old and the fresh shot.
+  // Advance the hand's baseline now so only the fresh shot kicks on return.
+  if(skipShot && isFirearm(player.activeSlot) && player.pulseSequence!==previousPlayer?.pulseSequence)
+    arena.heldDevice.observe(player,now,true);
   updateLoadout(player,state.phase,state.players,Boolean(state.gunGame));
   updateReloadControl(player,state.phase);
   updateZoneHud(state,player);

@@ -374,7 +374,7 @@ export class HeldDeviceView {
     }
   }
 
-  observe(player,now) {
+  observe(player,now,baseline=false) {
     this.#pendingLaunch = null;
     if (!player) {
       if (this.#last) clearQueuedReload();
@@ -383,7 +383,7 @@ export class HeldDeviceView {
     }
     const last = this.#last;
     const authoritativeLong = isFirearm(player.activeSlot) && 'lastLongUse' in player;
-    const reset = !last || last.id !== player.id || last.spawnSequence !== player.spawnSequence;
+    const reset = baseline || !last || last.id !== player.id || last.spawnSequence !== player.spawnSequence;
     // A scoped weapon can skip the foreground draw entirely.
     if (reset || last.activeSlot!==player.activeSlot) clearQueuedReload();
     this.#carry.observe(player,reset ? null : last,now);
