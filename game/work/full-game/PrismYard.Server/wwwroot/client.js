@@ -3269,9 +3269,13 @@ function deviceStatus(player, justUsed) {
   }
   return justUsed ? "Strike" : "Knife ready";
 }
-function frame(now) {
+function frame(frameTime) {
   frameId=0;
   if(!snapshot)return;
+  // A room update can arrive after the browser timestamps the frame but
+  // before this callback. Sample poses and shot effects on the same clock,
+  // never earlier than their snapshot or the frame already on screen.
+  const now=Math.max(frameTime,lastStateAt,lastFrame);
   const player=snapshot.players.find(p=>p.id===identity.id);
   if(!player)return;
   const active=snapshot.phase==="playing";
