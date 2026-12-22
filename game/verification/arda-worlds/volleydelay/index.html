@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Առաջին կրակոցից հետո</title>
+<style>
+:root{color-scheme:dark;--a:#97ebd8;--m:#a6b9c0;--bg:#0d1419;--l:#304048;--gold:#ffce87}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f4f7f7;font:16px/1.55 "Segoe UI",sans-serif}
+main{width:min(92%,1218px);margin:auto;padding:22px 0 38px}
+header,footer,nav,.switch,.phase,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,footer,nav,.bar{justify-content:space-between}
+header{padding-bottom:14px;border-bottom:1px solid var(--l)}
+header,footer,small,.cap{color:var(--m);font-size:14px}
+header strong{letter-spacing:.14em;color:var(--a);font:italic 900 28px Arial}
+h1{font-size:clamp(25px,3vw,38px);line-height:1.22;margin:26px 0 10px}
+p{margin:0;max-width:86ch}
+.intro{color:#bed0d6}
+nav{margin:24px 0 14px}
+button{border:1px solid #435861;color:inherit;background:none;padding:9px 14px;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;min-height:42px}
+button:hover{border-color:var(--a)}
+button[aria-pressed=true]{background:#163f39;border-color:var(--a);color:var(--a)}
+#amber[aria-pressed=true]{background:#412e1a;border-color:var(--gold);color:var(--gold)}
+button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:4px}
+#sides{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+article{background:#162129;border:1px solid var(--l);border-radius:12px;overflow:hidden;min-width:0}
+.bar{padding:12px 17px}
+h2{margin:0;font-size:18px}
+b{color:var(--gold)}
+#new b{color:var(--a)}
+img{display:block;max-width:100%}
+.scene{width:100%;aspect-ratio:600/257;object-fit:cover}
+.strip{display:grid;place-items:center;height:138px;background:#11131b;padding:5px;border-bottom:1px solid var(--l)}
+.strip img{max-height:128px}
+article p{padding:16px 17px}
+#note{color:var(--m);margin:16px 0}
+footer{padding-top:16px;border-top:1px solid var(--l)}
+a{color:var(--a)}
+@media(max-width:760px){#sides{grid-template-columns:1fr}nav{align-items:start;flex-direction:column}.phase{display:grid;grid-template-columns:1fr 1fr;width:100%}.bar{padding:9px 12px}button{padding:9px}article p{padding:12px}.strip{height:116px}.strip img{max-height:106px}}
+</style>
+<main>
+<header><strong>ARDA</strong><span>Դեպո · M4A4 · 22 դեկտեմբերի 2026</span></header>
+<h1>Վերալիցքավորում առաջին կրակոցից հետո</h1>
+<p class="intro">Երկրորդ խաղացողն արդեն տեսնում է կրակոցը, իսկ քո էկրանին դեռ 12 փամփուշտ է։ Հիմա կարող ես անմիջապես սեղմել R կամ ընտրել Reload։</p>
+<nav aria-label="Համեմատություն">
+<div class="phase" role="group" aria-label="Փորձի փուլ">
+<button id="ready">1 ․ Սկիզբ</button><button id="early">2 ․ Առաջին սեղմում</button><button id="reload">3 ․ Վերալիցքավորում</button><button id="fresh">4 ․ Կապի ուշացում</button>
+</div>
+<div class="switch" role="group" aria-label="Թիմ"><button id="cyan">◆ Փիրուզագույն</button><button id="amber">▲ Սաթագույն</button></div>
+</nav>
+<div id="sides" aria-live="polite"></div>
+<p id="note"></p>
+<footer><span>Chrome · 2 թիմ · Ստեղնաշար, մկնիկ և հպում</span><a href="README.md">Փորձերի պայմանները</a></footer>
+</main>
+<script>
+const stages={
+ ready:['12 / 12','12 / 12','Լիքը պահեստատուփի դեպքում R-ը հրաման չի ուղարկում։ Պահեստում կա 24 փամփուշտ։','Առանց կրակոցի R-ը չի փոխում փամփուշտների քանակը։ Պահեստում մնում է 24 փամփուշտ։'],
+ early:['0 / 6','6 / 6','Առաջին սեղմումը կորավ երկու թիմի բոլոր երեք փորձերում։ Հաշվիչի թարմացումից հետո պետք էր կրկին սեղմել։','Երկու թիմում էլ առաջին սեղմումը գործեց ստեղնաշարով, մկնիկով և հպումով։ Սերվերը ընդունեց մեկական հրաման։'],
+ reload:['Երկրորդ սեղմում','Առաջին սեղմում','Հաշվիչի թարմացումից հետո երկրորդ սեղմումը սկսեց վերալիցքավորումը։ Արդյունքը 12 փամփուշտ էր, ևս 23-ը՝ պահեստում։','Վերալիցքավորումն արդեն սկսվել էր։ Արդյունքը նույնն է՝ 12 փամփուշտ և ևս 23-ը՝ պահեստում։ Կրակը շարունակելու համար պետք է նորից սեղմել։'],
+ fresh:['4 հրաման ուղարկվեց','0 հրաման ուղարկվեց','Նոր կրակոցից հետո կապը 500 մվ-ից ավելի ուշացավ։ R-ն արգելափակվեց, բայց մկնիկի և հպման հրամանները հասան խաղին։','Ուշացման ժամանակ երեք եղանակն էլ արգելափակվեցին։ Կապի վերականգնումից հետո վերալիցքավորումը նորից աշխատեց նոր սեղմումով։']
+};
+const teams=['cyan','amber'];
+let team='cyan',phase='early';
+function paint(){
+ for(const el of document.querySelectorAll('button'))el.setAttribute('aria-pressed',String(el.id===team||el.id===phase));
+ const data=stages[phase];
+ const crop=phase==='early'?'receipt':phase==='fresh'?'stalled':'';
+ const box=document.getElementById('sides');
+ box.innerHTML=['old','new'].map((side,i)=>{
+   const label=i?'Հիմա':'Մինչև ուղղումը';
+   const hud=crop?'<div class="strip"><img alt="Վերալիցքավորման կոճակը" src="'+side+'/mouse/'+team+'-'+crop+'.png"></div>':'';
+   return '<article id="'+side+'"><div class="bar"><h2>'+label+'</h2><b>'+data[i]+'</b></div><img class="scene" alt="M4A4 · '+label+'" src="'+side+'/keys/'+team+'-'+phase+'.webp">'+hud+'<p>'+data[i+2]+'</p></article>';
+ }).join('');
+ document.getElementById('note').textContent='Կադրերը տեղական խաղից են։ Ուշացումը ստեղծել ենք՝ ժամանակավորապես պահելով կրակող խաղացողի ստացվող տվյալները։'+(crop?' Կոճակները նկարվել են մկնիկով առանձին փորձի ժամանակ։':'');
+}
+for(const el of document.querySelectorAll('button'))el.onclick=()=>{if(teams.includes(el.id))team=el.id;else phase=el.id;paint()};
+paint();
+</script>
+</html>

@@ -88,13 +88,13 @@ def exercise(page, button):
     return records
 
 
-def verify(report):
+def verify(report, *, candidate=NEW):
     """Validate both the unpatched reference and the candidate using only JSON."""
     if not __debug__:
         raise RuntimeError('Enable Python assertions')
     reference = report['reference']
     assert type(reference) is bool and report['overlay'] is False
-    assert report['client'] == (OLD if reference else NEW)
+    assert report['client'] == (OLD if reference else candidate)
     assert report['returned'] is True
     assert len(report['inventory']) == 64 and all(c in '0123456789abcdef' for c in report['inventory'])
     pairs = [(button, action) for button in BUTTONS for action in TRIALS]
@@ -118,7 +118,7 @@ def verify(report):
         assert row['seat'] is (button != 'join')
 
 
-def run(game, out, reference):
+def run(game, out, reference, *, candidate=NEW):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from playwright.sync_api import sync_playwright
     from switchyard_pending import prepare
@@ -130,7 +130,7 @@ def run(game, out, reference):
     expected['SHA256SUMS'] = sha256(inventory).hexdigest()
     assert hashes(game) == expected
     client = expected['wwwroot/client.js']
-    assert client == (OLD if reference else NEW)
+    assert client == (OLD if reference else candidate)
     out.mkdir(parents=True, exist_ok=True)
     rows, errors = [], []
     with TemporaryDirectory(prefix='arda-buttons-') as temp, sync_playwright() as pw:
@@ -166,7 +166,7 @@ def run(game, out, reference):
             assert not errors, errors
             report = dict(reference=reference, chrome=browser.version, client=client, returned=True,
                           inventory=expected['SHA256SUMS'], overlay=False, rows=rows)
-    verify(report)
+    verify(report, candidate=candidate)
     (out/'summary.json').write_bytes((json.dumps(report, indent=2)+'\n').encode())
 
 
@@ -175,7 +175,8 @@ if __name__ == '__main__':
     parser.add_argument('player', type=Path)
     parser.add_argument('out', type=Path)
     parser.add_argument('--reference', action='store_true')
+    parser.add_argument('--candidate-sha256', default=NEW, help='Pinned client.js digest for a later build')
     args = parser.parse_args()
     if not __debug__:
         parser.error('Enable Python assertions')
-    run(args.player, args.out, args.reference)
+    run(args.player, args.out, args.reference, candidate=args.candidate_sha256)
