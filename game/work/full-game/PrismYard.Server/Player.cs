@@ -102,15 +102,16 @@ internal sealed class Player(string name, string team, string model = PlayerMode
         {
             throw new ArgumentOutOfRangeException(nameof(seconds), "Moving a player requires a nonnegative interval.");
         }
+        // One long sprint sweep can clear a corner on X before Z reaches its face.
+        // Split only obstacle courses at sprint speed. Normal walking, bot routes
+        // and the airborne split retain their existing integration.
+        const double maxSprintStep = 1d / 60;
+        var splitSprint = Sprinting && world.Blocks.Count > 0;
         IsMoving = false;
         do
         {
-            // Sweep short ground intervals even when room updates arrive late.
-            // One long X sweep can clear a corner before Z reaches its face.
-            // Leave stationary players at one pass and keep the air/landing split.
-            var walking = forward != 0 || strafe != 0 || movement.WalkVelocity != (0d, 0d) || Loadout.Feedback > 0;
             var step = Grounded
-                ? (walking ? Math.Min(seconds, 1d / 60) : seconds)
+                ? (splitSprint ? Math.Min(seconds, maxSprintStep) : seconds)
                 : movement.StepDuration(seconds, world.GroundHeight(X, Z));
             var push = Loadout.AdvanceFeedback(step);
             var next = movement.Advance(this, world, forward, strafe, step, push);
