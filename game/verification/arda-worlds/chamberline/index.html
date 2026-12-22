@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>ARDA · Զինանոց</title>
+<style>
+:root{--paper:#f3f1e7;--muted:#a5b3b9;--line:#324147;--accent:#ffbb69;--cyan:#77e2d5}
+*{box-sizing:border-box}
+body{margin:0;background:#0d1316;color:var(--paper);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+main{width:min(1340px,94%);margin:auto;padding:14px 0 40px}
+header,footer,nav,section,.brand,.teams,.browse,figcaption,.data,.evidence{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,nav,section,figcaption,.evidence{justify-content:space-between}
+#model{font-size:14px;text-underline-offset:4px;margin-left:auto;margin-right:14px}
+header{padding:8px 0 14px;border-bottom:1px solid var(--line)}
+.brand b{font:italic 900 26px/1 Arial,sans-serif;letter-spacing:3px}
+.brand span{border-left:1px solid #536269;padding-left:13px;font-size:16px;font-weight:600}
+small,footer,.data,figcaption,p{color:var(--muted);font-size:14px}
+p{margin:8px 0 16px}
+button{font:600 14px/1.45 "Segoe UI",sans-serif;background:#172025;color:inherit;border:1px solid #3b4c54;border-radius:6px;padding:10px 14px;cursor:pointer}
+button:hover{border-color:var(--paper)}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+#cyan[aria-pressed=true]{background:#163631;border-color:var(--cyan);color:var(--cyan)}
+#amber[aria-pressed=true]{background:#35281c;border-color:var(--accent);color:var(--accent)}
+section{margin:14px 0}
+h1{font:800 clamp(30px,4vw,44px)/1.1 Arial,sans-serif;margin:0;letter-spacing:-1px}
+.browse button{font:24px/1 Arial;padding:7px;width:40px}
+.browse{gap:7px}
+h1{margin-right:7px}
+.data span{color:var(--paper);font-weight:700;margin-left:6px}
+.data div{padding:4px 0 4px 16px;border-left:1px solid var(--line)}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+figure{margin:0;overflow:hidden;border-radius:8px;background:#182328;border:1px solid #354349}
+figure img{display:block;width:100%;height:auto;aspect-ratio:727/469;object-fit:cover}
+.photos.scope img{aspect-ratio:600/241;object-fit:contain;background:#090b0d}
+figcaption{gap:6px;padding:9px 15px}
+figcaption b{color:var(--paper);font-size:15px}
+nav{margin:19px 0 10px}
+nav strong{font-size:16px}
+#rack{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
+#rack button{font:bold 13px Arial,sans-serif;padding:0;border-radius:6px;overflow:hidden;border:1px solid #324148;background:#192429}
+#rack button[aria-pressed=true]{color:#191d1f;background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+#rack button:hover{border-color:#fff}
+#rack img{display:block;width:100%;height:clamp(56px,5vw,72px);object-fit:contain;padding:0 5px;background:linear-gradient(160deg,#94a3a8,#596971)}
+#rack button[aria-pressed=true] img{background:linear-gradient(140deg,#ffddac,#c89b66)}
+#rack button:last-child img{padding:0;object-fit:cover;background:#0c0f10}
+#rack span{display:block;padding:6px 1px}
+details{margin:25px 0 16px;padding:14px 19px;background:#141e22;border-radius:8px}
+summary{cursor:pointer;font-weight:600}
+.evidence{justify-content:start;gap:20px}
+.evidence img{display:block;max-width:100%;margin-top:5px}
+footer{border-top:1px solid var(--line);padding-top:14px}
+a{color:var(--cyan)}
+[hidden]{display:none!important}
+@media(max-width:1020px){#rack{grid-template-columns:repeat(6,minmax(0,1fr))}.data div{padding-left:10px}.data div:first-child{padding-left:0;border:0}}
+@media(max-width:720px){#model{margin:0;font-size:12px}.teams{width:100%}.photos{grid-template-columns:1fr}.teams button{padding:8px 10px}.data,.data div{font-size:13px}.data div{border:0;padding:0}.data{gap:4px 14px}#rack{grid-template-columns:repeat(3,minmax(0,1fr))}#rack button{font-size:12px}#rack img{height:62px}figcaption{padding:8px 10px}figcaption,figcaption b,small{font-size:13px}.browse{width:100%}.browse h1{margin-right:auto}nav{margin-top:18px}details{padding:12px}.evidence div{min-width:0;width:100%}#rack{gap:6px}}
+@media(max-width:410px){#rack button{font-size:11px}#rack img{height:52px}.brand{margin-bottom:4px}h1{font-size:26px}.teams{gap:7px}}
+</style>
+<main>
+<header>
+<div class="brand"><b>ARDA</b><span>Զինանոց</span></div>
+<a id="model" target="_blank" rel="noopener">Պտտել 3D մոդելը ↗</a>
+<div class="teams" role="group" aria-label="Ընտրել թիմը"><button id="cyan">◆ Փիրուզագույն</button><button id="amber">▲ Սաթագույն</button></div>
+</header>
+<section aria-live="polite">
+<div class="browse"><h1 id="name"></h1><button id="prev" aria-label="Նախորդ զենքը">←</button><button id="next" aria-label="Հաջորդ զենքը">→</button></div>
+<div class="data"><div>Պահունակ<span id="capacity"></span></div><div>Պաշար<span id="reserve"></span></div><div>Վերալիցքավորում<span id="duration"></span></div></div>
+</section>
+<div class="photos" id="photos">
+<figure><img id="a" alt=""><figcaption><b id="stepA"></b><span class="map"></span></figcaption></figure>
+<figure><img id="b" alt=""><figcaption><b id="stepB"></b><span class="map"></span></figcaption></figure>
+</div>
+<nav><strong>17 զենք և AWP-ի նշանոցը</strong><small>Փոխիր զենքը նաև ← և → ստեղներով</small></nav>
+<div id="rack" role="group" aria-label="Զենքերի ցանկ"></div>
+<details id="controls">
+<summary>Առաջին կրակոցից անմիջապես հետո սեղմեցինք R</summary>
+<p>Դիտորդն արդեն տեսել էր կրակոցը։ Կրակողի էկրանին փամփուշտների թիվը դեռ չէր փոխվել։ Կադրերում երևում է վերալիցքավորման կոճակը, երբ կրակողի հաշվիչը թարմացավ։</p>
+<div class="evidence"><div>Մինչև ուղղումը<img id="old" alt="Առաջին սեղմումից հետո վերալիցքավորում չի սկսվել"></div><div>Ուղղումից հետո<img id="new" alt="Վերալիցքավորումն արդեն սկսվել է"></div></div>
+<p>Երկու թիմով 34 փորձ արեցինք։ Նախորդ տարբերակում բոլոր դեպքերում պետք էր կրկին սեղմել R։ Հիմա բոլոր 34 փորձերում բավական էր մեկ սեղմում։</p>
+</details>
+<p id="scopeText" hidden>Հպումով միացրինք 3× նշանոցը։ Առաջին կրակոցից հետո վերալիցքավորումը սկսվեց մեկ հպումից։ Նորից կրակելուց հետո երկու խաղացողների հաշվիչներն էլ ցույց տվեցին 4 փամփուշտ և ևս 9-ը՝ պահեստում։</p>
+<footer><span>Տեղական խաղի կադրեր · 22 դեկտեմբերի 2026</span><a href="README.md">Ստուգման արդյունքները</a></footer>
+</main>
+<script>
+const items=[[33,"ak-47","AK-47","yerevan",12,1350],[19,"m4a4","M4A4","yerevan",12,1200],[27,"awp","AWP","yerevan",5,1780],[22,"aug","AUG","cape-town",14,1320],[30,"galil-ar","Galil AR","lisbon",16,1350],[29,"famas","FAMAS","lisbon",15,1270],[21,"xm1014","XM1014","cape-town",7,1580],[23,"desert-eagle","Desert Eagle","cape-town",8,1250],[20,"r8-revolver","R8 Revolver","cape-town",6,1450],[18,"five-seven","Five-SeveN","yerevan",10,950],[25,"tec-9","Tec-9","gyumri",15,1030],[31,"p250","P250","lisbon",11,920],[24,"mp5-sd","MP5-SD","gyumri",18,1100],[26,"ump-45","UMP-45","gyumri",16,1160],[28,"mp7","MP7","gyumri",18,1140],[32,"p90","P90","lisbon",22,1430],[34,"mac-10","MAC-10","lisbon",17,1050],[27,"scope","AWP 3×","depot",5,1780]];
+const cities={'yerevan':'Երևան','cape-town':'Քեյփ Թաուն','gyumri':'Գյումրի','lisbon':'Լիսաբոն','depot':'Դեպո'};
+const el=id=>document.getElementById(id);
+const tileBase='../../../work/full-game/PrismYard.Server/wwwroot/assets/loadout/ui/';
+let team='cyan',selected=0;
+const buttons=items.map(([slot,key,name],i)=>{
+ const button=document.createElement('button');
+ const img=document.createElement('img');
+ img.alt='';
+ img.src=key==='scope'?'scope/cyan-scope.webp':tileBase+key+'.png';
+ const text=document.createElement('span');
+ text.textContent=name;
+ button.append(img,text);
+ button.onclick=()=>pick(i,true);
+ el('rack').append(button);
+ return button;
+});
+function pick(i,scroll=false){
+ selected=(i+items.length)%items.length;
+ const [slot,key,name,world,cap,duration]=items[selected];
+ const scope=key==='scope',base='new/'+world+'/'+slot+'-'+team;
+ el('name').textContent=name;
+ el('model').href='../remainder/index.html#'+slot;
+ el('model').setAttribute('aria-label',name+' · Պտտել 3D մոդելը նոր ներդիրում');
+ const hash='#'+team+'/'+key;
+ if(location.hash!==hash)location.replace(hash);
+ el('capacity').textContent=cap;
+ el('reserve').textContent=cap*2;
+ el('duration').textContent=(duration/1000).toFixed(2).replace('.',',')+' վ';
+ for(const id of ['cyan','amber'])el(id).setAttribute('aria-pressed',String(team===id));
+ buttons.forEach((btn,k)=>btn.setAttribute('aria-pressed',String(k===selected)));
+ el('photos').classList.toggle('scope',scope);
+ el('a').src=scope?'scope/'+team+'-released.webp':base+'-ready.webp';
+ el('b').src=scope?'scope/'+team+'-scope.webp':base+'-reload.webp';
+ el('stepA').textContent=scope?'Առանց խոշորացման':'Կրակելուց առաջ';
+ el('stepB').textContent=scope?'Նշանոցը՝ 3×':'Վերալիցքավորման պահին';
+ for(const id of ['a','b'])el(id).alt=name+' · '+el('step'+id.toUpperCase()).textContent;
+ for(const map of document.querySelectorAll('.map'))map.textContent=cities[world];
+ el('controls').hidden=scope;
+ el('scopeText').hidden=!scope;
+ if(!scope)for(const edition of ['old','new'])el(edition).src=edition+'/'+world+'/'+slot+'-'+team+'.png';
+ if(scroll&&innerWidth<=720)el('name').scrollIntoView({block:'start'});
+}
+for(const id of ['cyan','amber'])el(id).onclick=()=>{team=id;pick(selected)};
+el('next').onclick=()=>pick(selected+1);
+el('prev').onclick=()=>pick(selected-1);
+addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ e.preventDefault();
+ pick(selected+(e.key==='ArrowRight'?1:-1));
+ if(el('rack').contains(document.activeElement))buttons[selected].focus({preventScroll:true});
+});
+function fromHash(){
+ const [side,key]=location.hash.slice(1).split('/');
+ const index=items.findIndex(row=>row[1]===key);
+ team=side==='amber'?'amber':'cyan';
+ pick(index<0?0:index);
+}
+addEventListener('hashchange',fromHash);
+fromHash();
+</script>
+</html>
