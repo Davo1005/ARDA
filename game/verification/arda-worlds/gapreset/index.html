@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Կապի ուշացում</title>
+<style>
+:root{color-scheme:dark;--mint:#75ead4;--amber:#ffd07b;--muted:#a9c0c5;--line:#31454b}
+*{box-sizing:border-box}
+body{margin:0;color:#f0f5f6;background:#0d1619;font:16px/1.55 "Segoe UI",sans-serif}
+main{margin:auto;padding:24px 0 42px;width:min(1180px,92%)}
+header,footer,nav,.pair,.buttons,.stats{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,nav,footer{justify-content:space-between}
+header{padding-bottom:16px;border-bottom:1px solid var(--line)}
+header,footer,figcaption{color:var(--muted);font-size:14px}
+header strong{color:var(--mint);font:900 italic 26px Arial;letter-spacing:3px}
+h1{margin:24px 0 6px;font-size:clamp(23px,4vw,35px);line-height:1.22}
+p{margin:0;color:var(--muted);max-width:81ch}
+nav{margin:20px 0 12px}
+button{border:1px solid #456169;color:inherit;background:transparent;padding:10px 13px;border-radius:6px;font:inherit;font-size:14px;cursor:pointer;min-height:44px}
+button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#0d1619;font-weight:600}
+button:hover{border-color:var(--mint)}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+a{color:var(--mint);text-underline-offset:4px}
+article{border-radius:10px;background:#17262a;padding:20px;margin:16px 0}
+.stats{gap:10px;align-items:stretch}
+.stats div{flex:1 1 130px;font-size:14px;color:var(--muted)}
+.stats b{color:#fff;font:600 28px/1.4 Consolas,monospace;display:block}
+article{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.stats{flex:1 1 295px}
+#explain{flex:2 1 410px;color:#e7f2f2}
+#mode{margin-top:14px}
+.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+figure{margin:0}
+img{width:100%;height:clamp(160px,20vw,296px);background:#090f10;object-fit:contain;display:block;border-radius:6px}
+figcaption{padding:8px 0}
+figcaption b{color:var(--mint);padding-right:6px}
+footer{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+@media(max-width:745px){
+ .pair{grid-template-columns:1fr}img{height:auto;max-height:380px}
+ article{padding:14px;gap:12px}
+ button{padding:9px;font-size:13px}
+ .stats{display:grid;grid-template-columns:1fr 1fr}
+ .stats b{font-size:21px}
+ .stats div{font-size:13px}
+ .buttons{gap:6px}
+ nav{align-items:flex-start;gap:12px}
+}
+</style>
+<main>
+<header><strong>ARDA</strong><span>22.12.2026 &nbsp; / &nbsp; fefb406afd9c</span></header>
+<h1>Ինչ է լինում, երբ կապն ուշանում է</h1>
+<p>Մոտ մեկ վայրկյան խաղացողներից մեկի համար պահեցինք սերվերի ուղարկած տվյալները, հետո հերթով փոխանցեցինք խաղին։ Մյուս խաղացողը շարունակեց տեսնել շարժումն ու կրակոցները։</p>
+<nav aria-label="Փորձի ընտրություն">
+ <div id="team" class="buttons" role="group" aria-label="Թիմ">
+  <button data-key="cyan">Երկնագույն</button><button data-key="amber">Սաթագույն</button>
+ </div>
+ <strong id="place"></strong>
+</nav>
+<div id="mode" class="buttons" role="group" aria-label="Գործողություն">
+ <button data-key="scope">AWP · 3×</button><button data-key="fire">M4A4 · կրակ</button>
+ <button data-key="sprint">Վազք · Shift</button><button data-key="knife">Վազք · դանակ</button>
+ <button data-key="stick">Վազք · հպում</button><button data-key="crouch">Կքանստում</button>
+</div>
+<section aria-live="polite" aria-atomic="true">
+ <article>
+  <div class="stats"><div>Ուշացում<b id="ms"></b></div><div>Պահված թարմացում<b id="count"></b></div></div>
+  <p id="explain"></p>
+ </article>
+ <div class="pair">
+  <figure><a><img alt=""></a><figcaption><b>01</b><span></span></figcaption></figure>
+  <figure><a><img alt=""></a><figcaption><b>02</b><span></span></figcaption></figure>
+  <figure><a><img alt=""></a><figcaption><b>03</b><span></span></figcaption></figure>
+ </div>
+</section>
+<footer><span>Երկու խաղացող · Chrome · տեղական սերվեր</span><a href="README.md">Ստուգումների տվյալներ</a><a href="../exitclock/index.html">Նախորդ փորձը</a></footer>
+</main>
+<script id="samples" type="application/json">[{"team":"cyan","mode":"scope","ms":988,"queued":19,"paths":["scope/cyan-before.webp","scope/cyan-restored.webp","scope/cyan-fresh.webp"]},{"team":"amber","mode":"scope","ms":994,"queued":20,"paths":["scope/amber-before.webp","scope/amber-restored.webp","scope/amber-fresh.webp"]},{"team":"cyan","mode":"fire","ms":952,"queued":19,"paths":["fire/cyan-delayed.webp","fire/cyan-returned.webp","fire/cyan-fresh.webp"]},{"team":"amber","mode":"fire","ms":960,"queued":19,"paths":["fire/amber-delayed.webp","fire/amber-returned.webp","fire/amber-fresh.webp"]},{"team":"cyan","mode":"sprint","ms":1054,"queued":21,"paths":["drive/cyan-sprint-moving.webp","drive/cyan-sprint-stopped.webp","drive/cyan-sprint-fresh.webp"]},{"team":"amber","mode":"sprint","ms":1055,"queued":21,"paths":["drive/amber-sprint-moving.webp","drive/amber-sprint-stopped.webp","drive/amber-sprint-fresh.webp"]},{"team":"cyan","mode":"knife","ms":1057,"queued":21,"paths":["drive/cyan-knife-moving.webp","drive/cyan-knife-stopped.webp","drive/cyan-knife-fresh.webp"]},{"team":"amber","mode":"knife","ms":1062,"queued":21,"paths":["drive/amber-knife-moving.webp","drive/amber-knife-stopped.webp","drive/amber-knife-fresh.webp"]},{"team":"cyan","mode":"stick","ms":1061,"queued":21,"paths":["drive/cyan-stick-moving.webp","drive/cyan-stick-stopped.webp","drive/cyan-stick-fresh.webp"]},{"team":"amber","mode":"stick","ms":1071,"queued":21,"paths":["drive/amber-stick-moving.webp","drive/amber-stick-stopped.webp","drive/amber-stick-fresh.webp"]},{"team":"cyan","mode":"crouch","ms":1056,"queued":21,"paths":["drive/cyan-crouch-moving.webp","drive/cyan-crouch-stopped.webp","drive/cyan-crouch-fresh.webp"]},{"team":"amber","mode":"crouch","ms":1065,"queued":21,"paths":["drive/amber-crouch-moving.webp","drive/amber-crouch-stopped.webp","drive/amber-crouch-fresh.webp"]}]</script>
+<script>
+const get=id=>document.getElementById(id);
+const rows=JSON.parse(get('samples').textContent);
+const choice={team:'cyan',mode:'scope'};
+const text={
+ scope:'Կքանստումն ու 3× խոշորացումն անջատվեցին։ Կրակի կոճակը պահելը կամ բաց թողնելը կրակոց չառաջացրեց։ Նորից նշան բռնելուց ու սեղմելուց հետո երկու խաղացողն էլ գրանցեցին մեկ կրակոց։',
+ fire:'Առաջին երկու կրակոցից հետո պահունակում մնաց 10 փամփուշտ։ Կոճակը սեղմած պահեցինք ևս 0,7 վայրկյան։ Միայն հաջորդ հպումից հետո մնաց 9 փամփուշտ։',
+ sprint:'Shift ու D ստեղները սեղմած էին։ Կապը վերականգնվելուց հետո D-ի ավտոմատ կրկնությունը խաղացողին տեղից չշարժեց։ Նույն ուղղությամբ վազքը սկսվեց հաջորդ սեղմումից։',
+ knife:'Դադարեցրինք նաև կադրերի թարմացումը։ Սերվերը կանգնեցրեց խաղացողին, մինչ նրա էկրանին դեռ հին կադրն էր։ Նորից վազելու համար նա բաց թողեց ու կրկին սեղմեց Shift ու D ստեղները։',
+ stick:'Խաղացողը կանգ առավ, թեև մատը մնում էր էկրանին։ Նույն մատը հակառակ կողմ տանելը չշարժեց նրան։ Վազքը վերսկսվեց նոր հպումից։',
+ crouch:'Խաղացողը կանգնեց ու ուղղվեց։ Մատը էկրանի վրայով հետ տանելը նրան չշարժեց։ Նորից կքանստելու ու շարժվելու համար պահանջվեցին նոր հպումներ։'
+};
+function update(){
+ const {team,mode}=choice;
+ const row=rows.find(r=>r.team===team&&r.mode===mode);
+ for(const id of Object.keys(choice)){
+   for(const b of get(id).children)b.setAttribute('aria-pressed',b.dataset.key===choice[id]);
+ }
+ document.documentElement.style.setProperty('--mint',team==='cyan'?'#75ead4':'#ffd07b');
+ get('place').textContent=mode==='scope'?'Depot · AWP':mode==='knife'?'Harbor · Դանակ':'Harbor · M4A4';
+ get('ms').textContent=row.ms+' մվ';
+ get('count').textContent=row.queued;
+ get('explain').textContent=text[mode];
+ const captions=mode==='scope'?['Նշանառություն · 3×','Կապը վերադարձավ · 1×','Նոր նշանառություն · 3×']:
+     mode==='fire'?['Ուշացման պահին · 10 / 24','Կոճակը դեռ սեղմած է · 10 / 24','Նոր հպում · 9 / 24']:
+     [mode==='crouch'?'Կքանստած քայլք':'Վազք','Կանգ առավ','Նորից շարժվեց'];
+ document.querySelectorAll('figure').forEach((figure,i)=>{
+   const img=figure.querySelector('img');
+   img.alt=get('place').textContent+' · '+captions[i];
+   img.src=figure.querySelector('a').href=row.paths[i];
+   figure.querySelector('span').textContent=captions[i];
+ });
+}
+for(const id of Object.keys(choice)){
+ for(const b of get(id).children)b.onclick=()=>{choice[id]=b.dataset.key;update()};
+}
+update();
+</script>
+</html>

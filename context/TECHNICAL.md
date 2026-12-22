@@ -29,6 +29,8 @@ To inspect a saved residential variant in an isolated game copy, run `python too
 
 ### Local player · 22 December 2026
 
+[Delayed state recovery](../game/verification/arda-worlds/gapreset/README.md) checks the same player archive. Run `python -I -B game/qa/gapreset_check.py --port 5081` for the package, peer exit and stale control checks. [Review the 36 captures](../game/verification/arda-worlds/gapreset/index.html). In Harbor, use the open lane with Shift + D or the right half of the stick so cover cannot mask a failed movement timeout. The knife trial also pauses frame callbacks. Keep the 500 ms client guard and the 650 ms server lifetime separate.
+
 [Peer exit and held fire](../game/verification/arda-worlds/exitclock/README.md) adds timing checks for the same Map retry binaries. Run `python -I -B game/qa/exitclock_check.py --port 5081` for both checks. [Compare all twelve exits](../game/verification/arda-worlds/exitclock/index.html). Record the peer action, network arrival and delivery to the client separately when investigating intermittent fire. Preserve the two-shot baseline and both input age guards.
 
 [Map retry](../game/verification/arda-worlds/mapretry/README.md) is the current verified pair at `fefb406afd9c`. Use `--checkpoint mapretry` and `python -I -B game/qa/mapretry_check.py --port 5081`. The build machine keeps both archives in `../ARDA-Verified-fefb406/`. Both loopback ports 5080 and 5081 serve `.local-check/mapretry/live`. Keep existing profiles. Follow START-HERE on another computer.
