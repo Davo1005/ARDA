@@ -7,6 +7,9 @@ import { getM4A4Finish } from "./finishes/m4a4/index.js";
 async function reloadModel({slot,skinId}) {
   switch (slot) {
     case 19: return getM4A4Finish(skinId);
+    case 22:
+      if (skinId==="aug") return (await import("./bases/aug.js")).default;
+      return (await import("./finishes/aug/index.js")).getFinish(skinId);
     case 24:
       if (skinId==="mp5-sd") return (await import("./bases/mp5-sd.js")).default;
       return (await import("./finishes/mp5-sd/index.js")).getMP5SDFinish(skinId);
@@ -16,6 +19,9 @@ async function reloadModel({slot,skinId}) {
     case 26:
       if (skinId==="ump-45") return (await import("./bases/ump-45.js")).default;
       return (await import("./finishes/ump-45/index.js")).getUmp45Finish(skinId);
+    case 27:
+      if (skinId==="awp") return (await import("./bases/awp.js")).default;
+      return (await import("./finishes/awp/index.js")).getAwpFinish(skinId);
     case 30:
       if (skinId==="galil-ar") return (await import("./bases/galil-ar.js")).default;
       return (await import("./finishes/galil-ar/index.js")).getGalilARFinish(skinId);

@@ -96,9 +96,25 @@ export function connectMatchTouch(stage, {ready, resume, changed, jump, bindTouc
 // secondary releases and primary compatibility clicks from the previous state.
 export function createTouchActions() {
   const presses=new Map();
-  function bindTouchAction(button, action, {tapFallback=false}={}) {
+  function cancelButton(button) {
+    for(const [id,press] of presses)if(press.button===button)presses.delete(id);
+  }
+  function bindTouchAction(button, action, {tapFallback=false,guardPress=false}={}) {
     let primary=null;
     button.addEventListener("pointerdown",event=>{
+      // Reload can become available while this pointer is still down.
+      // Only a new press may use it. Leave keyboard activation independent.
+      if(guardPress){
+        presses.delete(event.pointerId);
+        if(button.getAttribute("aria-disabled")==="true"){
+          cancelButton(button);
+          return;
+        }
+        if(event.pointerType!=="touch"){
+          if(event.button===0)presses.set(event.pointerId,{button});
+          return;
+        }
+      }
       if(event.pointerType!=="touch")return;
       if(event.isPrimary){
         // A long press can end without a click.
@@ -112,6 +128,7 @@ export function createTouchActions() {
       presses.set(event.pointerId,{button,x:event.clientX,y:event.clientY,at:event.timeStamp});
     });
     if(tapFallback)button.addEventListener("pointermove",event=>{
+      if(event.pointerType!=="touch")return;
       const press=presses.get(event.pointerId);
       if(press?.button===button && Math.hypot(event.clientX-press.x,event.clientY-press.y)>10)press.drag=true;
     });
@@ -150,9 +167,12 @@ export function createTouchActions() {
       if(event.pointerType==="touch" || event.sourceCapabilities?.firesTouchEvents){
         if(presses.get(primary)?.button!==button || (event.pointerId>0 && event.pointerId!==primary))return;
         presses.delete(primary);
+      }else if(guardPress && event.pointerType && event.pointerId>0){
+        if(presses.get(event.pointerId)?.button!==button)return;
+        presses.delete(event.pointerId);
       }
       action(event);
     });
   }
-  return {bindTouchAction,cancelTouches:()=>presses.clear()};
+  return {bindTouchAction,cancelButton,cancelTouches:()=>presses.clear()};
 }

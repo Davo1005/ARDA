@@ -10,7 +10,7 @@ const compact = {kick: .62, settle: 160, draw: 160, tilt: .22};
 const scatter = {kick: 1, settle: 235, draw: 225, tilt: .16};
 const scoped = {kick: .84, settle: 240, draw: 240, tilt: .13};
 const handling = new Map([
-  [18,sidearm], [19,rifle], [20,heavy], [21,scatter], [22,rifle], [23,heavy],
+  [18,sidearm], [19,rifle], [20,heavy], [21,scatter], [22,{...rifle, tilt:.205}], [23,heavy],
   [24,compact], [25,tec9], [26,compact], [27,scoped], [28,compact], [29,rifle],
   [30,rifle], [31,sidearm], [32,compact], [33,rifle], [34,compact]
 ]);
@@ -33,6 +33,7 @@ function ease(t) {
 // in the same projected units as the held artwork.
 const reloadPaths = new Map([
   [19,{gripX:.105, gripY:.215, travelX:-.18, travelY:.43}],
+  [22,{gripX:.397, gripY:.318, travelX:-.155, travelY:.243, lift:.15}],
   [24,{gripX:.104, gripY:.183, travelX:-.161, travelY:.42}],
   [25,{gripX:-.058, gripY:-.043, travelX:-.178, travelY:.182, lift:.157}],
   [26,{gripX:.079, gripY:.146, travelX:-.132, travelY:.398}],

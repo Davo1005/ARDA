@@ -3043,6 +3043,7 @@ function forgetOpeningShot(){
   if(!openingShotUntil)return;
   openingShotUntil=0;
   reloadButton.setAttribute("aria-disabled","true");
+  weaponActions.cancelButton(reloadButton);
 }
 function updateReloadControl(player,phase){
   const ammo=player.longAmmo;
@@ -3068,7 +3069,9 @@ function updateReloadControl(player,phase){
   }
   const full=ammo.loaded>=ammo.capacity;
   if(!full || ammo.reloading || performance.now()>=openingShotUntil)openingShotUntil=0;
-  reloadButton.setAttribute("aria-disabled",String(ammo.reloading || (full && !openingShotUntil) || ammo.reserve<=0));
+  const disabled=ammo.reloading || (full && !openingShotUntil) || ammo.reserve<=0;
+  if(disabled && reloadButton.getAttribute("aria-disabled")!=="true")weaponActions.cancelButton(reloadButton);
+  reloadButton.setAttribute("aria-disabled",String(disabled));
 }
 function reloadLongCell(){
   const now=performance.now();
@@ -3076,6 +3079,9 @@ function reloadLongCell(){
   trigger.release();
   if(now>=openingShotUntil)forgetOpeningShot();
   if(reloadButton.getAttribute("aria-disabled")!=="false")return;
+  // A different finger or R may have used this reload first. Do not
+  // let a pending release survive a complete magazine change.
+  weaponActions.cancelButton(reloadButton);
   forgetOpeningShot();
   send({type:"reload"});
 }
@@ -3120,7 +3126,7 @@ for(const type of ["pointerup","pointercancel","lostpointercapture"]){
 touchTrigger.addEventListener("click",event=>{
   if(event.pointerType!=="touch" && !event.sourceCapabilities?.firesTouchEvents)activateHudAction(useDevice);
 });
-weaponActions.bindTouchAction(reloadButton,()=>activateHudAction(reloadLongCell),{tapFallback:true});
+weaponActions.bindTouchAction(reloadButton,()=>activateHudAction(reloadLongCell),{tapFallback:true,guardPress:true});
 bindTouchAction(element("team-beacon"),()=>activateHudAction(placeTeamBeacon));
 function jumpIfGrounded(){
   if(snapshot.players.find(player=>player.id===identity.id)?.grounded)send({type:"jump"});

@@ -27,7 +27,7 @@ export function firearmCamera(long,splitReload,scale) {
   return {left,top,width,height,project,render,layers};
 }
 
-export function reloadImages(tool,{support,team,scale}) {
+export function reloadImages(tool,{support,team,scale,slot}) {
   const camera=firearmCamera(Boolean(support),true,scale);
   const {left,top,magazineTop,palmWidth}=camera.layers;
   // The moving pistol cuff needs more room than the resting hand. Trim
@@ -39,9 +39,14 @@ export function reloadImages(tool,{support,team,scale}) {
     const faces=tool.mesh.faces.filter(f=>!!f.magazine===magazine);
     return {materials:tool.materials,mesh:{...tool.mesh,faces}};
   }
+  // The AUG magazine sits behind the firing hand, near the bottom-right
+  // of the projection. Keep the common origin and cover its whole silhouette.
+  const rear=slot===22;
+  const magazineWidth=(rear ? .75 : .5)*scale;
+  const magazineHeight=rear ? height-magazineTop*scale : .625*scale;
   return {
     receiver:render([split(false),gloveRig(support,team,"right")]),
-    magazine:camera.render([split(true)],.375*scale,magazineTop*scale,.5*scale,.625*scale),
+    magazine:camera.render([split(true)],.375*scale,magazineTop*scale,magazineWidth,magazineHeight),
     support:render([gloveRig(support,team,"left")],(palmWidth-left)*scale)
   };
 }
