@@ -88,7 +88,7 @@ def trial(game, away, peer):
     return report
 
 
-def run(game, receipt, reference):
+def run(game, receipt, reference, *, observe=QUEUE, exercise=trial):
     from playwright.sync_api import sync_playwright
     from ratchet_audio import isolated
     inventory=game/'SHA256SUMS'
@@ -102,13 +102,13 @@ def run(game, receipt, reference):
         with local_game(work,game,environment(work)) as host,isolated(work/'a') as a,isolated(work/'b') as b:
             url=f'http://127.0.0.1:{host.port}'
             room='SA-'+token_hex(4).upper()
-            tabs=[connect(pw,address,url,room,i,errors,observe=QUEUE) for i,address in enumerate((a,b))]
+            tabs=[connect(pw,address,url,room,i,errors,observe=observe) for i,address in enumerate((a,b))]
             try:
                 for p,_,version in tabs:
                     p.wait("state.phase==='playing'&&state.activeCount===2&&mine&&rival&&!document.hidden")
                     p.wait("document.getElementById('round-start').hidden")
                     assert p.read('state.mapRevision')==receipt['worlds']['yerevan']
-                rows=[trial(p,away,tabs[1-i][0]) for i,(p,away,_) in enumerate(tabs)]
+                rows=[exercise(p,away,tabs[1-i][0]) for i,(p,away,_) in enumerate(tabs)]
             finally:
                 for p,away,_ in tabs:
                     p.ws.close()

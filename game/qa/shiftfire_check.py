@@ -25,7 +25,7 @@ def read(name):
     return json.loads((ROOT / (name + '.json')).read_bytes())
 
 
-def promotions(stage, receipt):
+def promotions(stage, receipt, *, read=read, root=ROOT):
     sounds = shiftfire_sound.verify(read('burst-' + stage), receipt, stage == 'prior')
     print(stage, 'two shots delivered together', sounds)
     sizes = shiftfire_sizes.verify(read('size-' + stage), receipt)
@@ -46,7 +46,7 @@ def promotions(stage, receipt):
             assert record['inventorySha256'] == receipt['inventorySha256']
         if label in ('effects', 'desktop'):
             assert record['reference'] is (stage == 'prior')
-        result = test.verify(record, ROOT / folder)
+        result = test.verify(record, root / folder)
         if label == 'returns':
             assert (result['framesWithChangedSurface'] > 0) == (stage == 'prior')
         if label == 'desktop':

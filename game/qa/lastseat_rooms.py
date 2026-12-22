@@ -347,7 +347,7 @@ if __name__=='__main__':
     parser.add_argument('kind',choices=['server','player'])
     parser.add_argument('folder',type=Path,help='Verified ZIP and verification.json directory')
     parser.add_argument('out',type=Path,help='New report JSON file')
-    parser.add_argument('--checkpoint', choices=('dispatchcheck', 'seatclock', 'returnrace', 'playagain', 'stillaim', 'shiftfire'), default='dispatchcheck')
+    parser.add_argument('--checkpoint', choices=('dispatchcheck', 'seatclock', 'returnrace', 'playagain', 'stillaim', 'shiftfire', 'lastshot'), default='dispatchcheck')
     args = parser.parse_args()
     if not __debug__ or args.out.exists():
         parser.error('Enable assertions and select a new output file')

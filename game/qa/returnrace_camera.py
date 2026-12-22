@@ -51,7 +51,12 @@ WATCH="""async()=>{
   }});
   const update=GameAudio.prototype.update;
   GameAudio.prototype.update=function(s,...args){
-    if(log)log.applied++;
+    if(log){
+      log.applied++;
+      // The passive socket recorder may already see shot two while it is
+      // queued. Compare the HUD with the last state the client processed.
+      if(local)qa.presented=s.players.find(p=>p.team===team);
+    }
     return update.call(this,s,...args);
   };
   window.WebSocket=class extends WebSocket{
@@ -151,7 +156,7 @@ def trial(actor,peer,team,out):
 
     def snap(tag):
         views[tag]=actor.evaluate("""()=>{
-          const m=qa.me,a=m.longAmmo,b=document.getElementById('reload-device');
+          const m=qa.presented,a=m.longAmmo,b=document.getElementById('reload-device');
           return [m.pulseSequence,a.loaded,a.reserve,m.sprinting,a.accuracy,
                   b.textContent.includes(a.loaded+'/12 +'+a.reserve),document.activeElement.id==='arena-view'];
         }""")
@@ -164,7 +169,8 @@ def trial(actor,peer,team,out):
     both("@.sprinting&&@.longAmmo.accuracy==='sprinting'")
     actor.wait_for_timeout(300)
     keys.down('Space')
-    both('@.pulseSequence===1')
+    actor.wait_for_function('qa.presented?.pulseSequence===1',polling=8)
+    peer.wait_for_function('qa.peer.pulseSequence>=1',polling=8)
     actor.evaluate("()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok())))")
     snap('before')
     actor.wait_for_function('qa.trial.deferred>=2',polling=8)

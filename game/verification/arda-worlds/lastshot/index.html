@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Gun Game · Վերջին կրակոցը</title>
+<style>
+:root{color-scheme:dark;--ice:#97ece4;--sun:#ffc183;--dim:#b4c6c8;--line:#2d4248}
+*{box-sizing:border-box}body{background:#0d171b;color:#edf4f5;font:16px/1.55 system-ui,sans-serif;margin:0}
+header,main,footer{margin:auto;width:min(1060px,92%)}header,footer,.row,.keys,nav,figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{padding:20px 0;border-bottom:1px solid var(--line)}header b{letter-spacing:.24em;font-size:21px}
+a{color:var(--ice);text-underline-offset:5px}nav{gap:20px;font-size:.93rem}
+main{padding:32px 0 16px}h1,h2,p{margin:0}h1{font-size:clamp(1.72rem,4.1vw,2.92rem);line-height:1.24;margin:9px 0 12px;letter-spacing:-.024em}
+p,small,footer{color:var(--dim)}p{max-width:88ch;margin:10px 0 20px}small{font-size:.86rem}
+section{margin-top:32px}h2{font-size:clamp(1.12rem,2.5vw,1.45rem);line-height:1.35}
+button{font:inherit;font-size:.96rem;padding:9px 13px;border-radius:7px;background:#1b2a30;color:inherit;cursor:pointer;border:1px solid var(--line)}
+button[aria-pressed=true]{background:#173532;color:var(--ice);border-color:#68bdb1}
+button:hover,:focus-visible{outline:2px solid var(--sun);outline-offset:3px}.keys{justify-content:flex-start;gap:7px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}figure{margin:0;min-width:0}
+figcaption{padding-bottom:14px}figcaption b{color:var(--sun)}figure+figure figcaption b{color:var(--ice)}
+.game img{width:100%;display:block;border-radius:8px}
+.summary{display:flex;gap:9px 26px;flex-wrap:wrap;align-items:center;padding:16px 0;border-block:1px solid var(--line)}
+.summary strong{color:var(--ice);font-size:1.12rem}.summary small{flex:1 1 28rem}
+footer{padding:20px 0 36px;border-top:1px solid var(--line);font-size:.93rem}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:14px}main{padding-top:20px}nav{gap:12px}button{font-size:.9rem;padding:9px 10px}section{margin-top:24px}}
+.game a{display:block;background:#0b1013;border-radius:8px}
+.game figcaption{gap:6px}
+#caption{min-height:3.1em}
+#scene{gap:8px;margin:14px 0}
+#scene button{font-size:.92rem}
+#scene button[aria-pressed=true]{background:#342b20;color:var(--sun);border-color:#936e49}
+#result{max-width:890px;margin:16px auto 0}
+#result img{aspect-ratio:1.94;object-fit:contain;background:#0a1115}
+.shots img{aspect-ratio:2.32;object-fit:contain}
+.bullets{border-left:2px solid var(--sun);padding-left:16px}
+section+section{padding-top:22px;border-top:1px solid var(--line)}
+.metric{color:var(--ice);font-size:1.06rem}
+#team{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:820px){.row{gap:12px}}
+</style>
+<header><b>ARDA</b><nav><a href="../chamberline/index.html">Զինանոց</a><a href="../stillaim/index.html">Նշանառություն</a><a href="../shiftfire/index.html">Զենքի փոփոխություն</a></nav></header>
+<main>
+<small style="color:var(--sun)">ԵՐԵՎԱՆ &nbsp; / &nbsp; ԴԵՊՈ &nbsp; / &nbsp; 22.12.2026</small>
+<h1>Կրակոցի հետքն ու զենքի հետհարվածը</h1>
+<p>Երևանում M4A4-ով կրակեցինք ու միանգամից փոխեցինք ներդիրը։ Երբ վերադարձանք, խաղը ստացավ ավելի քան մեկ վայրկյան առաջ արված կրակոցի տվյալները։ Երկու տարբերակում էլ կրակոցի ձայնն այդ պահին չհնչեց։ Հին տարբերակում զենքը ցնցվեց, ու օդում երևաց կրակոցի հետքը։</p>
+<div class="summary"><strong>12 / 24 → 11 / 24</strong><small>Կապի վերականգնումից հետո երկու խաղացողն էլ տեսան փամփուշտների ճիշտ քանակը։ Թարմ տարբերակում զենքի հետհարվածն ու հետքը երևացին միայն հաջորդ կրակոցին։</small></div>
+<section aria-label="Երևան">
+<div class="row"><h2>Երևան · M4A4</h2><div id="team" role="group" aria-label="Թիմ"><button>Կապույտ թիմ</button><button>Նարնջագույն թիմ</button></div></div>
+<div class="keys" id="when" role="group" aria-label="Կրակոց" style="margin-top:14px"><button>Վերադարձից հետո</button><button>Թարմ կրակոց</button></div>
+<div class="grid game shots">
+<figure><figcaption><b>Մինչև ուղղումը</b> <small id="prior-note"></small></figcaption><a><img id="prior" alt=""></a></figure>
+<figure><figcaption><b>Ուղղումից հետո</b> <small id="current-note"></small></figcaption><a><img id="current" alt=""></a></figure>
+</div>
+<p id="motion-note" aria-live="polite"></p>
+</section>
+<section>
+<h2>Դեպո · հաղթական կրակոցից մինչև նոր խաղ</h2>
+<p>AK-47-ի վերջին կրակոցի պահին պահեցինք կրակի կոճակը։ Մրցակիցն անմիջապես տեսավ արդյունքը։ Հաղթողը փոխեց ներդիրը և վերադարձավ մինչև հաշվի թարմանալը։</p>
+<div class="keys" id="scene" role="group" aria-label="Խաղի պահը"><button>Մինչև կրակոցը</button><button>Մրցակցի էկրանը</button><button>Սպասում</button><button>Արդյունք</button><button>Նոր խաղ</button><button>Առաջին կրակոց</button></div>
+<figure class="game" id="result"><a><img id="winner" alt=""></a><figcaption style="padding:12px 0"><small id="caption" aria-live="polite"></small></figcaption></figure>
+</section>
+<section>
+<h2>Հպումով կառավարում · 640 × 320</h2>
+<div class="grid game">
+<figure><figcaption><b>AK-47</b> <small>Կրակի կոճակը պահած</small></figcaption><a><img id="hold" alt=""></a></figure>
+<figure><figcaption><b>M4A4</b> <small>Նոր խաղում առաջին կրակոցը</small></figcaption><a><img id="next" alt=""></a></figure>
+</div>
+<p id="touch-note"></p>
+<p class="bullets">Մի ուրիշ փորձով երկու խաղացողներն էլ խնդրեցին նորից խաղալ։ Ամեն անգամ սկսվեց մեկ խաղ։ Երկու ավարտված խաղից հետո երկու հաշիվներում էլ մնաց 50 XP, այդ թվում՝ համակարգ նորից մուտք գործելուց հետո։</p>
+</section>
+</main>
+<footer><span>ARDA · ffaa6249d136 · Տեղական փորձարկում</span><a href="README.md">Փորձերի տվյալները</a></footer>
+<script>
+const $=id=>document.getElementById(id);
+const measurements=[{"prior": 1282, "current": 1295, "touch": 1025, "release": 452, "desktop": 2318}, {"prior": 1315, "current": 1335, "touch": 1070, "release": 543, "desktop": 1918}];
+const choice={team:0,when:0,scene:3};
+function show(id,path,alt){
+ const el=$(id);
+ el.alt=alt;
+ el.parentElement.href=el.src=path+'.webp';
+}
+function draw(){
+ const {team,when,scene}=choice;
+ const t=team?'amber':'cyan';
+ const m=measurements[team];
+ const label=team?'Նարնջագույն թիմ':'Կապույտ թիմ';
+ for(const group of Object.keys(choice)){
+   [...$(group).children].forEach((e,i)=>e.setAttribute('aria-pressed',String(choice[group]===i)));
+ }
+ for(const k of ['prior','current']){
+   show(k,'ending/'+k+'/motion/'+t+'-'+(1+when),label+' · '+$(k+'-note').previousElementSibling.textContent+' · '+$('when').children[when].textContent);
+   $(k+'-note').textContent=when?'10 / 24':m[k]+' մվ ուշացում';
+ }
+ $('motion-note').textContent=when?'Երկրորդ կրակոցն անմիջապես երևաց և լսվեց երկու տարբերակում էլ։':'Դիտիր փողի դիրքն ու դեպի կենտրոն ձգվող լուսավոր հետքը։ Սեղմիր կադրի վրա՝ այն մեծացնելու համար։';
+ const states=['before','hidden','waiting','delivered','restart','fresh'];
+ const notes=['Հաշիվը հաղթողի օգտին է՝ 2–0։ AK-47-ում մնացել է 10 փամփուշտ։','Մրցակիցն արդեն տեսնում է վերջնական 3–0 հաշիվը։','Հաղթողը վերադարձել է։ Նոր տվյալները դեռ ճանապարհին են։','Հաղթանակը երևաց '+m.desktop+' մվ ուշացումով։ Հին կրակոցի ձայնը չկրկնվեց։','Միայն նոր սեղմումով սկսվեց հաջորդ խաղը։ Հաշիվը 0–0 է։ M4A4-ում կա 12 փամփուշտ։','Առաջին կրակոցից հետո մնաց 11 փամփուշտ, պահուստում՝ 24։'];
+ show('winner','ending/current/tabs/'+t+'-'+states[scene],label+' · '+notes[scene]);
+ $('caption').textContent=notes[scene];
+ show('hold','ending/current/touch/'+t+'-gap',label+' · AK-47');
+ show('next','ending/current/touch/'+t+'-fresh',label+' · M4A4');
+ $('touch-note').textContent='Chrome-ի բջջային փորձարկման մեջ արդյունքն ուշացավ '+m.touch+' մվ։ Կոճակը բաց թողեցինք ևս '+m.release+' մվ անց։ Դա նոր խաղ կամ կրակոց չառաջացրեց։';
+}
+for(const k of Object.keys(choice)){
+ [...$(k).children].forEach((b,i)=>b.onclick=()=>{choice[k]=i;draw()});
+}
+draw();
+</script>
+</html>

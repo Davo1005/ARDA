@@ -352,7 +352,7 @@ def verify(data, receipt):
             first_still = f[0]
         assert frames[-1][0] - first_still >= 300
         assert hypot(settled[0][1]/1e6-row['spawn'][0], settled[0][2]/1e6-row['spawn'][1]) > 1
-        if data['checkpoint'] in ('cornerrun', 'seatclock', 'returnrace', 'playagain', 'stillaim', 'shiftfire'):
+        if data['checkpoint'] in ('cornerrun', 'seatclock', 'returnrace', 'playagain', 'stillaim', 'shiftfire', 'lastshot'):
             assert last_contact == 1
     assert data['totals'] == totals(data['rows'])
     return data['totals']
@@ -362,7 +362,7 @@ if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('archive_folder', type=Path)
     parser.add_argument('output', type=Path)
-    parser.add_argument('--checkpoint', choices=('runningfire', 'cornerrun', 'seatclock', 'returnrace', 'playagain', 'stillaim', 'shiftfire'), default='cornerrun')
+    parser.add_argument('--checkpoint', choices=('runningfire', 'cornerrun', 'seatclock', 'returnrace', 'playagain', 'stillaim', 'shiftfire', 'lastshot'), default='cornerrun')
     parser.add_argument('--leave', action='store_true', help='Send the explicit browser leave reason after each run')
     args = parser.parse_args()
     if not __debug__ or args.output.exists():
