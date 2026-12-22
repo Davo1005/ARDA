@@ -24,10 +24,10 @@ def read(name):
     return json.loads((ROOT / (name + '.json')).read_bytes())
 
 
-def endgames(stage, receipt):
+def endgames(stage, receipt, *, read=read, root=ROOT):
     folder = 'ending/' + stage
     data = read(folder + '/motion/summary')
-    print(stage, 'Yerevan', lastshot_motion.verify(data, ROOT / folder / 'motion', receipt, stage == 'prior'))
+    print(stage, 'Yerevan', lastshot_motion.verify(data, root / folder / 'motion', receipt, stage == 'prior'))
     tests = {'tabs': lastshot_tabs, 'touch': lastshot_touch, 'reward': lastshot_reward, 'return': lastshot_return}
     for name, test in tests.items():
         path = folder + '/' + name
@@ -37,7 +37,7 @@ def endgames(stage, receipt):
         assert record['archiveSha256'] == receipt['sha256']
         assert record['serverSha256'] == receipt['serverSha256']
         assert record['inventorySha256'] == receipt['inventorySha256']
-        print(stage, name, test.verify(record, ROOT / path))
+        print(stage, name, test.verify(record, root / path))
 
 
 def check(port=None):
