@@ -147,11 +147,11 @@ export function connectLoadout(canvas, equip, resume, bindTouchAction) {
   });
 
   function select(next, returnToGame = panel.contains(document.activeElement)) {
-    if (!playing || fixedWeapon) return;
-    equip({ type: 'equip', slot: next });
+    if (!playing || fixedWeapon || !equip({ type: 'equip', slot: next })) return false;
     // A shortcut or canvas wheel can select while a tile still has focus.
     // Return movement to the arena without taking focus from other controls.
     if (returnToGame) closeAndResume();
+    return true;
   }
   for (const button of buttons) {
     // A touch activation may finish without ever focusing the button.
@@ -176,8 +176,8 @@ export function connectLoadout(canvas, equip, resume, bindTouchAction) {
     if (now - lastWheel < 180) return;
     const index = playableTiles.indexOf(deviceForSlot(slot));
     const count = playableTiles.length;
-    select(playableTiles[(index + Math.sign(event.deltaY) + count) % count].slot);
-    lastWheel = now;
+    const next = playableTiles[(index + Math.sign(event.deltaY) + count) % count].slot;
+    if (select(next)) lastWheel = now;
   }, { passive: false });
 
   return (player, phase, players = [], automaticProgression = false) => {

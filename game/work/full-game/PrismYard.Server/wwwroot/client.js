@@ -1814,6 +1814,9 @@ element("retry-worlds").addEventListener("click",requestWorldChoices);
 requestWorldChoices();
 
 function send(packet) {
+  // The rack, wheel and team beacon bypass the canvas key handler. Apply
+  // the same freshness check here, while still allowing the stop input.
+  if((packet.type==="equip" || packet.type==="ping") && pauseStaleInput(performance.now()))return false;
   if(packet.type==="equip" && packet.slot!==snapshot?.players.find(p=>p.id===identity?.id)?.activeSlot){
     // A real switch cancels held fire and pending taps before the reply.
     // Re-selecting the current weapon leaves those inputs intact.
@@ -1821,7 +1824,7 @@ function send(packet) {
     trigger.release();
     weaponActions.cancelTouches();
   }
-  if(socket?.readyState!==WebSocket.OPEN)return;
+  if(socket?.readyState!==WebSocket.OPEN)return false;
   let sequence=commandNumbers.get(packet);
   if(sequence===undefined){
     sequence=++commandSequence;
@@ -1844,6 +1847,7 @@ function send(packet) {
   }
   // Prepare the requested art while the server decides which slot to equip.
   if(packet.type==="equip")arena.heldDevice.prioritizeEquip(packet.slot);
+  return true;
 }
 function clearTouch() {
   cancelTouches();
@@ -2422,6 +2426,8 @@ function applyState(state) {
     yaw=player.yaw;keys.clear();lastInput="";
   }
   const resumed=awaitingState || (!changed && pauseStaleInput(now));
+  // A finger can go down while updates are paused and lift after recovery.
+  if(resumed)clearTouch();
   awaitingState=false;
   lastStateAt=now;
   snapshot=state;
