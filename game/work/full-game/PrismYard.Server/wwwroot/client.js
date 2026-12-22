@@ -2447,7 +2447,11 @@ function applyState(state) {
   arena.longEmitterFeedback.update(state,player.id,audio,now,skipShot);
   // A hidden tab may not draw a frame between the old and the fresh shot.
   // Advance the hand's baseline now so only the fresh shot kicks on return.
-  if(skipShot && isFirearm(player.activeSlot) && player.pulseSequence!==previousPlayer?.pulseSequence)
+  // An empty trigger changes only the magazine counter. A late click
+  // must not tilt the weapon while the player is looking at it again.
+  if(skipShot && isFirearm(player.activeSlot) &&
+    (player.pulseSequence!==previousPlayer?.pulseSequence ||
+      player.longAmmo?.emptySequence!==previousPlayer?.longAmmo?.emptySequence))
     arena.heldDevice.observe(player,now,true);
   updateLoadout(player,state.phase,state.players,Boolean(state.gunGame));
   updateReloadControl(player,state.phase);

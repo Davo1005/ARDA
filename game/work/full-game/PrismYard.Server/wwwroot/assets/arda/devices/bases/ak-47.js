@@ -3,12 +3,12 @@ import { exterior, grip, shape } from "./exterior.js";
 import { bevel, crescent, fingerLoop, hood, mark, pin, sleeve, steel, stroke, heel, top } from "./service-detail.js";
 
 const art=exterior("ak-47",{
-  ...steel, skinPanel:"#414d56", skinTrim:"#697784", skinFront:"#2d3941",
-  graphite:"#25313a", metal:"#475663", inset:"#303d46", bevel:"#697988",
-  blued:"#2d3944", honed:"#98a3a9", patina:"#667683", darkSteel:"#1d262e",
-  walnut:"#a34e21", woodEdge:"#b4632a", grain:"#6a2910", woodLacquer:"#bd642e",
-  heartwood:"#7d3216", amber:"#dda464", gripBakelite:"#633625",
-  grainDark:"#873916", grainLight:"#da8c47", woodBand:"#a54e22", woodShine:"#f2b66a"
+  ...steel, skinPanel:"#434648", skinTrim:"#66696c", skinFront:"#292c30",
+  graphite:"#292a2d", metal:"#47494c", inset:"#35363a", bevel:"#686b6e",
+  blued:"#25272b", honed:"#a9a7a1", patina:"#757570", darkSteel:"#1c1d20",
+  walnut:"#713f23", woodEdge:"#6a4126", grain:"#492918", woodLacquer:"#7b4a2c",
+  heartwood:"#55301a", amber:"#aa7848", gripBakelite:"#633625",
+  grainDark:"#512b16", grainLight:"#8e5a33", woodBand:"#5a351e", woodShine:"#b98552"
 });
 
 // The shallow comb rolls into a slim wrist. Dark bands along the heel and
@@ -31,14 +31,29 @@ bevel(art,[[-16.9,3.65,9.75,2.82,.45],[-15.9,3.5,9.82,2.89,.43]],"graphite");
 bevel(art,[[-16,3.35,9.95,2.79,.48],[-14.6,3.22,10.1,2.9,.4],
   [11.5,3.22,10.1,2.9,.4],[13,4.2,9.5,2.82,.39]]);
 bevel(art,[[-16,9.18,9.99,2.85,.22],[12.2,9.18,9.99,2.85,.22]],"graphite","seam");
-bevel(art,[[-16,9.98,10.78,2.67,.28],[-14.2,9.98,12.1,2.82,.94],
-  [-12.9,9.98,12.3,2.82,1.02],[9.55,9.98,12.3,2.82,1.02],
-  [10.62,9.98,11.65,2.76,.74]],"darkSteel","blued");
-bevel(art,[[-16.52,10,10.72,1.43,.17],[-16.18,9.9,10.9,1.68,.22],
-  [-15.65,10,10.82,1.58,.17]],"bevel","patina");
-for (const z of [-12.6,-8.9,6.35]) {
-  bevel(art,[[z,10.04,12.48,2.96,1.05],[z+.36,10.04,12.48,2.96,1.05]],"metal","patina");
-  top(art,12.493,"honed",[[z,-1.86],[z+.075,-1.86],[z+.09,1.67],[z,1.57]]);
+// Roll the top silhouette continuously over the sides. The folded bands
+// follow the same curve, so the edge catches light in both cameras.
+const arch=[[-1,0],[-1,.35],[-.95,.52],[-.83,.7],[-.63,.84],[-.41,.94],
+  [-.19,.99],[0,1],[.19,.99],[.41,.94],[.63,.84],[.83,.7],[.95,.52],[1,.35],[1,0]];
+function crown(sections,base,lip) {
+  const bands=sections.map(([z,y,r])=>arch.map(([u,t])=>[u*r*.008,(9.96+t*(y-9.96))*.008,z*.008]));
+  face(art.mesh,base,bands[0]);
+  for(let n=1;n<bands.length;n++){
+    const a=bands[n-1],b=bands[n];
+    for(let i=0;i<a.length;i++){
+      const j=(i+1)%a.length;
+      face(art.mesh,sections[n-1][3]??(i===0||i===a.length-2?lip:base),
+        [a[i],b[i],b[j],a[j]]);
+    }
+  }
+  face(art.mesh,base,[...bands.at(-1)].reverse());
+}
+crown([[-16,10.74,2.67],[-15.4,11.76,2.77],[-14.15,12.29,2.82],[-13,12.48,2.82],
+  [9.6,12.48,2.82],[10.63,11.62,2.74]],"blued","darkSteel");
+bevel(art,[[-16.52,10,10.72,1.43,.17],[-16.18,9.9,10.9,1.68,.22]],"bevel","patina");
+for(const z of [-12.6,-8.9,6.35]) {
+  crown([[z-.13,12.46,2.84,"darkSteel"],[z,12.65,2.94,"patina"],
+    [z+.09,12.69,2.96],[z+.31,12.69,2.96],[z+.49,12.46,2.84]],"metal","graphite");
 }
 mark(art,2.95,"seam",[[-5,8.55],[-3.55,9.38],[10.6,9.38],[10.6,8.38]]);
 stroke(art,2.99,"brushed",.15,[[-13.98,9.95],[5.16,9.95]]);
@@ -102,8 +117,6 @@ for (const z of [46.55,47.31,48.95]) sleeve(art,7.87,[[z,1.27],[z+.2,1.27]],"gra
 
 heel(art,-40.82,-1.94,8.16,1.87);
 for (const sign of [-1,1]) {
-  top(art,12.34,"inset",[[-12.5,sign*1.45],[9.35,sign*1.45],[9.35,sign*1.27],[-12.5,sign*1.27]]);
-  top(art,12.35,"bevel",[[-12.33,sign*1.24],[-6.4,sign*1.24],[-4.11,sign*1.19],[-11,sign*1.12]]);
   top(art,12.96,"walnut",[[16.29,sign*.14],[19,sign*.55],[24,sign*.66],[26,sign*.56]]);
   top(art,12.96,"amber",[[16.89,sign*1.42],[19,sign*1.26],[25.84,sign*1.68],[20.6,sign*1.51]]);
 }
@@ -123,7 +136,6 @@ for (let i=0;i<5;i++) {
   stroke(art,2.54,i===3?"amber":"grain",.093,
     [[-21.93,y],[-20.64,y+.28],[-19.76,y+.26],[-17.06,y+.79]]);
 }
-top(art,12.36,"brushed",[[-12.35,-1.71],[-9,-1.72],[-4,-1.65],[-10.3,-1.58]]);
 stroke(art,3.02,"worn",.088,[[-13.5,9.97],[-11.1,10.02],[-9.4,9.98]]);
 stroke(art,3.02,"metal",.12,[[-8.24,5.61],[-3.59,5.62],[-2.51,6.1]]);
 for (const z of [-10,-9.68,-9.37,-8.93,-8.6])
@@ -154,10 +166,12 @@ for (const sign of [-1,1]){
   top(art,12.95,"grainLight",[[16.41,sign*.77],[19.19,sign*.51],[25.72,sign*.87],[21.2,sign*.9]]);
   top(art,12.95,"grainDark",[[16.44,sign*1.68],[19.83,sign*1.38],[25.75,sign*1.62],[19.24,sign*1.56]]);
 }
-// A few cool, worn lips on the blued cover. Keep the finish panel clear.
-top(art,12.337,"darkSteel",[[-12.81,-.81],[-6.18,-.37],[7.03,-.61],[-7.78,-.69]]);
-top(art,12.334,"patina",[[-12.8,.89],[-11.82,.67],[8.46,.79],[1.69,.97]]);
-top(art,12.35,"honed",[[-8.32,-1.68],[-4.72,-1.65],[.99,-1.74],[-5.25,-1.77]]);
+// Hairline rub marks follow the worn left shoulder of the curved surface.
+for(const [start,end,x,width] of [[-12.4,-10.2,-.79,.044],[-8.14,-5.19,-.74,.033],
+  [-5.06,-1.11,-.73,.019],[1.9,4.95,-.76,.025],[7.5,8.67,-.75,.031]]) {
+  const point=(s,z)=>[s*2.82*.008,(9.98+2.52*(.7+(s+.83)*.7))*.008,z*.008];
+  face(art.mesh,"patina",[point(x,start),point(x,end),point(x+width,end-.3),point(x+width*.1,start+.17)]);
+}
 stroke(art,2.88,"honed",.064,[[-13.03,11.29],[-7.04,11.29],[-6.09,11.22]]);
 stroke(art,2.916,"darkSteel",.13,[[-14.46,9.58],[-7.62,9.55],[-6.13,9.62]]);
 stroke(art,2.97,"patina",.13,[[-14.16,4.08],[-12.08,3.99],[-9.29,4.04]]);
