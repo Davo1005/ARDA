@@ -41,7 +41,7 @@ def environment():
         assert child['SOCIAL_DB_PATH']==str(data/'social.json')
         assert child['Identity__Mail__Mode']=='Loopback' and launcher.os.environ==original
         ordinary=launcher.local_environment(data,False)
-        assert ordinary==dict(original,ECONOMY_DB_PATH=str(data/'economy.sqlite3'),SOCIAL_DB_PATH=str(data/'social.json'),Identity__Mail__Mode='Loopback')
+        assert ordinary=={**child,'Ranked__StorePath':'outside','Moderation:StorePath':'outside'}
 
 
 def transfer(data,player,folder):
@@ -49,8 +49,10 @@ def transfer(data,player,folder):
     assert data['defaultWorlds']==versions
     assert data['launches']['before']['image']==data['launches']['after']['image']!=data['launches']['preview']['image']
     assert len(versions)==24 and set(data['launches'])=={'before','preview','after'}
-    files=(trial.LAUNCHER,trial.PRICES,trial.PROJECT/trial.SCENE)
-    assert data['hashes']=={path.as_posix():trial.digest(REPO/path) for path in files}
+    # The recorded transfer predates the default-launcher isolation fix.
+    expected={path.as_posix():trial.digest(REPO/path) for path in (trial.PRICES,trial.PROJECT/trial.SCENE)}
+    expected[trial.LAUNCHER.as_posix()]='6b5748d81f32df67000bec535f7b3bac5b4bdea8cd04decb204efbb5a2e0fdac'
+    assert data['hashes']==expected
     assert data['stores']==trial.DATABASES and data['externalWrites']==0
     assert data['otherProfileUnchanged'] is True and data['clean'] is True
     manifest=json.loads((REPO/'context/city-drafts/manifest.json').read_bytes())

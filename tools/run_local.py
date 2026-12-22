@@ -67,22 +67,25 @@ def prepare_preview(name, entry, integrated, directory):
 
 
 def local_environment(data, isolated):
-    if isolated:
-        # A hosting shell can redirect Ranked and Moderation independently of
-        # ECONOMY_DB_PATH. Keep the OS profile for data protection and SDK caches,
-        # but leave owner, hosting, mail and build overrides out of the test game.
-        keep = {
-            "SystemRoot", "WINDIR", "SystemDrive", "ComSpec", "PATH", "PATHEXT",
-            "ProgramFiles", "ProgramFiles(x86)", "ProgramW6432", "USERPROFILE",
-            "APPDATA", "LOCALAPPDATA", "HOME", "XDG_DATA_HOME", "XDG_CONFIG_HOME",
-            "XDG_CACHE_HOME", "TEMP", "TMP", "TMPDIR", "LANG", "LC_ALL", "TZ",
-            "LD_LIBRARY_PATH", "DOTNET_ROOT", "DOTNET_ROOT_X64", "DOTNET_ROOT_ARM64",
-            "DOTNET_CLI_HOME", "NUGET_PACKAGES", "DOTNET_NOLOGO", "DOTNET_CLI_UI_LANGUAGE",
-            "DOTNET_CLI_TELEMETRY_OPTOUT", "DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE",
-        }
-        environment = {key: os.environ[key] for key in keep if key in os.environ}
-    else:
-        environment = os.environ.copy()
+    # Keep the OS profile for data protection and SDK caches. Kestrel endpoints
+    # and mail restrictions from a hosting shell can override the local launcher.
+    keep = {
+        "SystemRoot", "WINDIR", "SystemDrive", "ComSpec", "PATH", "PATHEXT",
+        "ProgramFiles", "ProgramFiles(x86)", "ProgramW6432", "USERPROFILE",
+        "APPDATA", "LOCALAPPDATA", "HOME", "XDG_DATA_HOME", "XDG_CONFIG_HOME",
+        "XDG_CACHE_HOME", "TEMP", "TMP", "TMPDIR", "LANG", "LC_ALL", "TZ",
+        "LD_LIBRARY_PATH", "DOTNET_ROOT", "DOTNET_ROOT_X64", "DOTNET_ROOT_ARM64",
+        "DOTNET_CLI_HOME", "NUGET_PACKAGES", "DOTNET_NOLOGO", "DOTNET_CLI_UI_LANGUAGE",
+        "DOTNET_CLI_TELEMETRY_OPTOUT", "DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE",
+    }
+    environment = {key: os.environ[key] for key in keep if key in os.environ}
+    if not isolated:
+        # Preserve existing local database locations without giving a new
+        # --data-dir profile the previous Ranked and moderation stores.
+        for key, value in os.environ.items():
+            name = key.lower().removeprefix("aspnetcore_").removeprefix("dotnet_")
+            if name.replace("__", ":") in {"ranked:storepath", "moderation:storepath"}:
+                environment[key] = value
     environment.update(Identity__Mail__Mode="Loopback", ECONOMY_DB_PATH=str(data/"economy.sqlite3"),
                        SOCIAL_DB_PATH=str(data/"social.json"))
     return environment

@@ -53,7 +53,13 @@ set "Moderation__OwnerProfileId="
 set "Identity__Mail__Mode=Loopback"
 set "ASPNETCORE_ENVIRONMENT=Production"
 echo ARDA local web game. Open http://127.0.0.1:5083/ when ready. Press Ctrl+C to stop.
-dotnet PrismYard.Server.dll --urls http://127.0.0.1:5083
+rem Start with the Windows profile and these local game settings only. Kestrel
+rem endpoints and recipient restrictions in a hosting shell otherwise take priority.
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -NonInteractive -Command ^
+  "$ErrorActionPreference = 'Stop';" ^
+  "$keep = 'SystemRoot','WINDIR','SystemDrive','ComSpec','PATH','PATHEXT','ProgramFiles','ProgramFiles(x86)','ProgramW6432','USERPROFILE','HOME','APPDATA','LOCALAPPDATA','TEMP','TMP','DOTNET_ROOT','DOTNET_ROOT_X64','DOTNET_ROOT_ARM64','DOTNET_CLI_TELEMETRY_OPTOUT','ECONOMY_DB_PATH','SOCIAL_DB_PATH','Ranked__StorePath','Moderation__StorePath','Identity__Mail__Mode','ASPNETCORE_ENVIRONMENT';" ^
+  "foreach ($key in [Environment]::GetEnvironmentVariables().Keys) { if ($key -notin $keep) { [Environment]::SetEnvironmentVariable($key,$null,'Process') } };" ^
+  "& dotnet.exe PrismYard.Server.dll --urls http://127.0.0.1:5083; exit $LASTEXITCODE"
 if errorlevel 1 (
   echo Check for the ASP.NET Core Runtime 10 and a free port 5083.
   pause
@@ -80,7 +86,10 @@ file = next(line.split(maxsplit=5)[5] for line in Path("/proc/self/maps").read_t
             if "/libsqlite3.so" in line)
 with tempfile.TemporaryDirectory(prefix="arda-") as temp:
     (Path(temp) / "winsqlite3.dll").symlink_to(file)
-    env = dict(os.environ)
+    keep = ("PATH", "HOME", "LANG", "LC_ALL", "TZ", "TMPDIR", "XDG_DATA_HOME",
+            "XDG_CONFIG_HOME", "XDG_CACHE_HOME", "DOTNET_ROOT", "DOTNET_ROOT_X64",
+            "DOTNET_ROOT_ARM64", "DOTNET_CLI_TELEMETRY_OPTOUT", "LD_LIBRARY_PATH")
+    env = {name: os.environ[name] for name in keep if name in os.environ}
     env.update(Identity__Mail__Mode="Loopback", ECONOMY_DB_PATH=str(data/"economy.sqlite3"),
                SOCIAL_DB_PATH=str(data/"social.json"), Ranked__StorePath=str(data/"ranked.sqlite3"),
                Moderation__StorePath=str(data/"moderation.sqlite3"), Moderation__OwnerProfileId="",
@@ -101,6 +110,7 @@ Extract the entire ZIP to an ordinary folder. Use a new folder for each build.
 Keep the previous folder for rollback. Leave the console open while playing.
 
 Windows: install Microsoft ASP.NET Core Runtime 10. Double-click Start-ARDA.cmd.
+The launcher uses Windows PowerShell without loading your shell profile.
 Linux: install ASP.NET Core Runtime 10, Python 3.10+ and system SQLite 3.
 Run python3 Start-ARDA.py from the extracted folder.
 
