@@ -22,6 +22,12 @@ WATCH="""async()=>{
   let pending=[],start,enabled=false,q,photos;
   window.begin=()=>{
     q=window.motion={frames:0,faces:[],kick:[],accepted:[],cue:[],errors:0};
+    // Check the exact lifetime on a separate renderer. At 229.75 ms
+    // the impact still exists even though rounding gives 230.
+    q.boundary=[229.75,230,230.25].map(age=>{
+      const shot={sourceId:'probe',pulseSequence:1,born:0,from:[0,0,0],to:[0,0,1],direction:[0,0,1],color:[255,255,255]};
+      return [age,faces.call({shots:[shot]},age).length];
+    });
     photos=window.photos={};
     start=performance.now();
     enabled=true;
@@ -54,7 +60,7 @@ WATCH="""async()=>{
     const result=faces.apply(this,arguments);
     if(q&&result.length){
       for(const shot of this.shots){
-        if(shot.sourceId===mine.id)q.faces.push([shot.pulseSequence,result.length,Math.round(now-shot.born)]);
+        if(shot.sourceId===mine.id)q.faces.push([shot.pulseSequence,result.length,now-shot.born]);
       }
     }
     return result;
@@ -155,6 +161,8 @@ def verify(data,folder,receipt,reference):
             assert list(dict.fromkeys(v[0] for v in motion[field]))==expected
             assert all(v[1]>0 for v in motion[field])
         assert all(age<230 for _,_,age in motion['faces'])
+        if 'boundary' in motion:
+            assert motion['boundary']==[[229.75,8],[230,0],[230.25,0]]
         assert set(row['images'])=={f"{row['team']}-{seq}.webp" for seq in (1,2)}
         for file,checksum in row['images'].items():
             assert digest(folder/file)==checksum and (folder/file).read_bytes()[8:12]==b'WEBP'

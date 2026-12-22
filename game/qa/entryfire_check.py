@@ -30,11 +30,11 @@ def read(name):
     return json.loads((ROOT / (name + '.json')).read_bytes())
 
 
-def entry(stage, receipt, pins):
+def entry(stage, receipt, pins, *, read=read, root=ROOT):
     path = 'entry/' + stage + '/'
     mp5 = read(path + 'art/summary')
     assert mp5['model'] == pins[MODULES[0]]
-    print(stage, 'MP5-SD', art.verify(mp5, ROOT / path / 'art', receipt, slot=24,
+    print(stage, 'MP5-SD', art.verify(mp5, root / path / 'art', receipt, slot=24,
                                      weapon='mp5-sd', magazine=70 if stage == 'prior' else 98))
     print(stage, 'pending', entryfire_pending.verify(read(path + 'pending'), receipt, stage == 'prior'))
     for name, test in [('order', entryfire_order), ('start', entryfire_start), ('touch', entryfire_touch)]:
@@ -44,7 +44,7 @@ def entry(stage, receipt, pins):
         assert data['archiveSha256'] == receipt['sha256']
         for field in ('commit', 'inventorySha256', 'serverSha256'):
             assert data[field] == receipt[field]
-        print(stage, name, test.verify(data, ROOT / folder))
+        print(stage, name, test.verify(data, root / folder))
     return mp5
 
 

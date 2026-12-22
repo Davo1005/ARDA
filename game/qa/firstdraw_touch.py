@@ -473,10 +473,20 @@ def verify(data, folder, reference=None):
             '67036c600f67987740b4e507c493051f00e7868828fba8d43f7380096d79534c',
             'e9851c2832aad6cc35460b8f9de9b2e6509229a293b579308e66acb65abf7b37',
         ),
+        '16d06c8c4d63620dbd191f007eea4e48d88cd9d4': (
+            'e4b484db368545aadad0dfdfc18e633ff9fa7b3898e59a1e082f0d5b9ac04a1e',
+            'a74dfc560e7ff689806c7e2f142fd670bc38348561dd23b620e7f61199dee942',
+            'b3498d357b443faa07c1e4e45e34e9eb6f2c233991845f24d1aab77f168cbce2',
+        ),
     }
     assert data['commit'] in packages
     assert (data['archiveSha256'], data['inventorySha256'], data['serverSha256']) == packages[data['commit']]
-    assert data['revision'] == 'ad3a45e9f20b6009027ae29d170af78ce1c79f7640579e78ce3a1f2de8a5de2d'
+    previous = 'ad3a45e9f20b6009027ae29d170af78ce1c79f7640579e78ce3a1f2de8a5de2d'
+    revisions = {
+        '16d06c8c4d63620dbd191f007eea4e48d88cd9d4':
+            'f55a1d7d9b47936f36b781c166b4a7159316c138bcdf2f2bde003289ab66015c',
+    }
+    assert data['revision'] == revisions.get(data['commit'], previous)
     assert data['world'] == 'depot' and data['mode'] == 'casual' and data['loopbackOnly']
     assert data['sound'] == [65, False, False, False] and data['viewport'] == [640, 320]
     assert re.fullmatch(r'\d+(?:\.\d+){3}', data['chrome'])

@@ -174,7 +174,7 @@ def check_client(port, release):
         assert sha256((WEB/name).read_bytes()).hexdigest()==digest,name
         if port:
             assert sha256(get(name)).hexdigest()==digest,name
-    print('Verified 24 maps, 67 client files, both teams in five modes and ten Ranked profiles.')
+    print(f'Verified 24 maps, {len(pins)} client files, both teams in five modes and ten Ranked profiles.')
 
 
 if __name__=='__main__':

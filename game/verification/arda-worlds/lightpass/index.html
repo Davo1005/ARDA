@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARDA · UMP-45</title>
+<style>
+:root{color-scheme:dark;--mint:#9ce6d2;--amber:#ffbd79;--paper:#ebf0ec;--dim:#b8c4c1;--line:#354441}
+*{box-sizing:border-box}
+body{margin:0;background:#101918;color:var(--paper);font:16px/1.55 system-ui,sans-serif}
+header,main,footer{width:min(1100px,92%);margin:auto}
+header,nav,.bar,.group,.endpoints,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,footer{padding:20px 0}
+header{border-bottom:1px solid var(--line)}
+header b{letter-spacing:.24em;font-size:21px}
+nav{gap:18px;font-size:.95rem}
+a{color:var(--mint);text-underline-offset:4px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(2.3rem,6.5vw,4rem);line-height:1.14;letter-spacing:-.05em;padding:6px 0}
+h2{font-size:clamp(1.2rem,3vw,1.62rem);line-height:1.35}
+p{margin:10px 0 19px;max-width:84ch;color:var(--dim)}
+section{margin:32px 0}
+section+section,footer{border-top:1px solid var(--line);padding-top:24px}
+small,figcaption,.tick{font-size:.88rem;color:var(--dim)}
+.group{justify-content:flex-start;gap:7px}
+button{cursor:pointer;color:var(--paper);font:inherit;font-size:.93rem;border:1px solid var(--line);background:#1d2a28;border-radius:6px;padding:9px 13px}
+button[aria-pressed=true]{background:#183f33;border-color:#67c6ad;color:var(--mint)}
+:focus-visible,button:hover{outline:2px solid var(--amber);outline-offset:3px}
+.group button:disabled{opacity:.5;cursor:default}
+#compare{background:linear-gradient(143deg,#bac3c1,#e6e9e6 59%,#b8c2c3);margin:18px 0 12px;position:relative;border-radius:10px;isolation:isolate;overflow:hidden;aspect-ratio:1100/450;--pos:33%}
+#compare.hand{aspect-ratio:1282/832}
+#compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 9px 6px #131a2038);pointer-events:none}
+#prior{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+#compare:after{position:absolute;content:"";inset:0 auto 0 var(--pos);width:2px;background:#1019188a;pointer-events:none}
+#compare span{position:absolute;top:9px;padding:3px 10px;background:#13201fe8;font-weight:600;font-size:.86rem;border-radius:5px}
+#before{left:9px;color:var(--amber)}
+#after{right:9px;color:var(--mint)}
+#divider{accent-color:var(--mint);width:100%;margin:0 0 6px;cursor:ew-resize}
+.endpoints{font-size:.91rem}
+.endpoints a:first-child,figure:first-child figcaption{color:var(--amber)}
+figcaption{margin:0 0 8px;color:var(--mint)}
+#finishes{margin-top:18px}
+#finishes button{font-size:.88rem;padding:7px 10px}
+#finishes button[aria-pressed=true]{background:#352b20;border-color:#bd8854;color:var(--amber)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:19px 0}
+.grid img{display:block;width:100%;height:auto;border-radius:8px;background:#1c2725}
+.grid a{display:block}
+#chart{margin:21px 0 0;display:grid;gap:11px;font-variant-numeric:tabular-nums}
+.timing{display:grid;grid-template-columns:90px 1fr 90px;align-items:center;gap:10px}
+.timing strong{text-align:right;font-weight:500}
+.track{display:flex;height:16px;border-radius:3px;background:#22332f;overflow:hidden}
+.track i{display:block}
+#chart .track i{background:var(--mint)}
+#chart .timing:first-child i{background:var(--amber)}
+#play.portrait img{max-height:480px;object-fit:contain}
+#numbers{font-variant-numeric:tabular-nums}
+@media(max-width:700px){.grid{grid-template-columns:1fr}section{margin:24px 0}nav{gap:12px}button{padding:8px 9px;font-size:.88rem}.timing{grid-template-columns:70px 1fr 76px;gap:6px;font-size:.86rem}#compare span{font-size:.72rem;padding:2px 5px;top:4px}#before{left:4px}#after{right:4px}}
+#measures{display:flex;gap:14px 24px;flex-wrap:wrap;margin:24px 0}
+#measures div{display:grid;gap:2px;flex:1 1 166px}
+#measures strong{font-size:1.24rem;font-variant-numeric:tabular-nums}
+#sector{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:#1d2a28;color:var(--mint);max-width:100%}
+</style>
+<header><b>ARDA</b><nav><a href="#play">Խաղի կադրեր</a><a href="#speed">Արագություն</a><a href="../entryfire/index.html">MP5-SD</a><a href="../drawclock/index.html">Galil AR</a><a href="../firstdraw/index.html">FAMAS</a><a href="../lockstep/index.html">AUG</a><a href="../glassrun/index.html">AWP</a><a href="../marchline/index.html">M4A4</a><a href="../mixedfire/index.html">AK-47</a></nav></header>
+<main>
+<section>
+<small>22.12.2026 &nbsp; / &nbsp; 16d06c8</small>
+<h1>UMP-45</h1>
+<p>Տեղաշարժիր բաժանարարն ու համեմատիր մոդելները։ Առաջին դեմքից երևում են նոր նշանոցի ծալված եզրերը, ապակու արտացոլանքն ու լուսավոր կետը։ Կողքից համեմատիր նաև կոթի ծխնին ու պահունակի նոր հիմքը։</p>
+<div class="bar">
+<div id="view" class="group" role="group" aria-label="Դիտման անկյուն"><button>Կողքից</button><button>Առաջին դեմքից</button></div>
+<div id="team" class="group" role="group" aria-label="Թիմ"><button>Փիրուզագույն</button><button>Սաթագույն</button></div>
+</div>
+<div id="compare"><img id="current" alt=""><img id="prior" alt=""><span id="before">Մինչև</span><span id="after">Հիմա</span></div>
+<input id="divider" type="range" min="0" max="100" value="33" aria-label="Նախկին տեսքի բաժինը">
+<div class="endpoints"><a id="oldLink">Նախկին պատկերը</a><a id="newLink">Նոր պատկերը</a></div>
+<div id="finishes" class="group" role="group" aria-label="Կողային տեսքի տարբերակներ"></div>
+<p id="detail" aria-live="polite"></p>
+</section>
+<section id="play">
+<h2>Զենքի փոխարկում ու վերալիցքավորում</h2>
+<p>Սերվերից պատասխանը ուշացնելով՝ ստուգեցինք, թե ինչ է լինում, երբ խաղացողը շրջում է հեռախոսը և բաց թողնում դանակի կոճակը։ Ստորև Chrome-ում հպումով փորձարկման կադրերն են։</p>
+<div id="scene" class="group" role="group" aria-label="Խաղի պահ"><button>Ձեռքում</button><button>Դանակ</button><button>Ընդհատում</button><button>Վերալիցքավորում</button><button>Կրակոց</button></div>
+<div class="grid">
+<figure><figcaption>Մինչև</figcaption><a><img id="oldShot" alt=""></a></figure>
+<figure><figcaption>Հիմա</figcaption><a><img id="newShot" alt=""></a></figure>
+</div>
+<p id="status" aria-live="polite"></p>
+</section>
+<section id="speed">
+<div class="bar">
+<h2>Լուսավորություն · 24 քարտեզ</h2>
+<select id="sector" aria-label="Քարտեզ"></select>
+</div>
+<p>Նույն տեսարանը երկու անգամ կառուցեցինք ամեն տարբերակով։ Համեմատեցինք գագաթների դիրքերը, գույները, մակերևույթների ուղղություններն ու ստվերները։ Բոլոր քարտեզներում հաշվարկի արդյունքը համընկավ։</p>
+<div id="chart" aria-label="Տեսարանի երկրաչափության պատրաստման միջին ժամանակը"></div>
+<p id="numbers" aria-live="polite"></p>
+<small>Չափվել է տեսարանի արդեն բեռնված մոդելներից գագաթների ու գույների պատրաստումը։ Ժամանակն առանձին չափումներում կախված է նաև համակարգչի ծանրաբեռնվածությունից։</small>
+</section>
+<section id="map">
+<h2>Երևան · խաղի մեկնարկը</h2>
+<p>Ընտրիր զենքի նախապատրաստման եղանակն ու թիմը։ Քարտեզի բացման ժամանակի մեջ մտնում են նաև տեսարանի երկրաչափության պատրաստումը և տվյալների փոխանցումը տեսաքարտին։ Կրակոցի համար չափել ենք M4A4-ի կոճակը սեղմելուց մինչև հետագիծը տեսնելու ժամանակը։</p>
+<div class="bar">
+<div id="mode" class="group" role="group" aria-label="Պատկերի պատրաստում"><button>Առաջին բացում</button><button>Պատրաստ պատկեր</button><button>Ֆոնային աշխատանքն անջատված</button></div>
+<div id="seat" class="group" role="group" aria-label="Խաղացողի թիմ"><button>Փիրուզագույն</button><button>Սաթագույն</button></div>
+</div>
+<div id="sample" class="group" style="margin-top:12px" role="group" aria-label="Փորձի պայմաններ"><button>Նախկին տարբերակ</button><button>Նոր · զուգահեռ ստուգումներով</button><button>Նոր · առանձին փորձ</button></div>
+<div id="measures" aria-live="polite"></div>
+<div class="grid">
+<figure><figcaption>M4A4</figcaption><a><img id="shot1" alt=""></a></figure>
+<figure><figcaption>AWP</figcaption><a><img id="shot2" alt=""></a></figure>
+</div>
+<small>¹ Նորմալների բուֆերը կապելուց մինչև ստվերների հաշվարկի սկիզբը։ Մեկ փորձ յուրաքանչյուր թիմի և եղանակի համար։ Chrome-ում պրոցեսորի աշխատանքը դանդաղեցված էր երկու անգամ։ Տարբեր փորձերի ընթացքում համակարգչի ծանրաբեռնվածությունը փոխվել է։</small>
+</section>
+</main>
+<footer><a href="README.md">Փորձերի գրանցումները</a><a href="http://127.0.0.1:5081/">Խաղալ տեղական տարբերակը</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+const names=["UMP-45","Lantern Fair","Tape Loop","Split Fig","Paperback","Moon Jelly","Pinwheel Post","Rain Parasol","Blue Tram","Carousel Horse","Cat at Dusk"], timings=[["cape-town",205.9,85.5],["cinder-library",60.1,58.0],["cloudbell-conservatory",225.25,79.95],["depot",43.15,38.75],["gyumri",251.05,109.25],["harbor",45.5,42.9],["kestrel-cableway",124.25,73.05],["kiln-arcade",74.35,57.45],["lisbon",185.5,93.15],["marrakesh",318.7,85.4],["melbourne",132.7,93.4],["montreal",172.6,75.45],["observatory",26.65,31.45],["opal-viaduct",53.9,41.15],["rain-gardens",25.7,32.15],["reedline-conservatory",38.05,50.2],["rio-de-janeiro",394.5,178.6],["saffron-tideworks",116.8,89.65],["salt-archive",52.45,47.85],["seoul",250.7,106.6],["stockholm",122.55,85.7],["tideglass-works",30.05,29.05],["tokyo",267.35,172.75],["yerevan",351.25,131.6]], maps=[{"cold-cyan":[1374.8,716.7,9.0,6.5,38.4],"cold-amber":[1311.3,721.7,10.9,6.0,28.9],"prepared-cyan":[1643.3,788.0,13.4,171.8,31.2],"prepared-amber":[1533.8,777.6,9.8,139.9,31.8],"blocked-cyan":[1411.6,728.9,10.0,5.5,40.5],"blocked-amber":[1381.6,688.9,30.3,6.8,30.5]},{"cold-cyan":[1447.5,486.5,36.7,6.7,49.9],"cold-amber":[1676.4,616.6,37.8,7.2,42.8],"prepared-cyan":[2077.8,836.0,17.0,9.9,55.2],"prepared-amber":[1965.5,820.4,12.9,9.5,49.8],"blocked-cyan":[2269.3,816.0,22.7,9.5,186.7],"blocked-amber":[2027.5,782.5,18.4,9.4,80.3]},{"cold-cyan":[1034.4,361.8,9.9,5.9,28.4],"cold-amber":[961.2,362.8,14.8,6.0,31.4],"prepared-cyan":[962.8,379.0,14.6,5.7,25.4],"prepared-amber":[920.6,392.2,10.8,5.5,32.6],"blocked-cyan":[938.1,337.2,11.3,7.1,23.9],"blocked-amber":[915.8,358.4,12.5,5.8,30.9]}];
+let side=1, team=0, finish=0, scene=0, mode=0, seat=0, sample=2;
+const teamName=()=>team?'amber':'cyan';
+function show(id,src,alt){
+ const img=el(id);
+ img.src=src+'.webp';img.alt=alt;
+ if(img.parentElement.tagName==='A')img.parentElement.href=img.src;
+}
+function compare(){
+ const src=side?teamName():'profile-'+finish;
+ const label=side?'UMP-45 · '+el('team').children[team].textContent:names[finish];
+ el('compare').classList.toggle('hand',!!side);
+ el('finishes').style.display=side?'none':'flex';
+ show('prior','light/prior/art/'+src,'Մինչև · '+label);
+ show('current','light/current/art/'+src,'Հիմա · '+label);
+ el('oldLink').href=el('prior').src;
+ el('newLink').href=el('current').src;
+ el('detail').textContent=side?'Թիմն ընտրելիս կփոխվեն ձեռնոցն ու խաղի կադրերը։ Ցուցադրված է հիմնական մոդելը։':'Կողային տեսք · '+label+'։ Թիմն ընտրելիս կփոխվեն ներքևի կադրերը։';
+}
+function play(){
+ const tag=['held','knife','interrupt','reload','fire-3'][scene];
+ el('play').classList.toggle('portrait',scene===1);
+ const label='UMP-45 · '+el('scene').children[scene].textContent;
+ show('oldShot','light/prior/touch/'+teamName()+'-'+tag,'Մինչև · '+label);
+ show('newShot','light/current/touch/'+teamName()+'-'+tag,'Հիմա · '+label);
+ el('status').textContent=[
+  'UMP-45-ը ձեռքում է։ Պահունակում կա 16 փամփուշտ։',
+  'Դանակին անցնելու հրամանը տեղ հասավ, քանի դեռ կապը թարմ էր։',
+  'Կիսատ մնացած վերալիցքավորումից հետո զենքում մնաց 15 փամփուշտ։',
+  'Կրկին վերալիցքավորելուց հետո պահունակում կա 16 փամփուշտ, պահեստում՝ 31։',
+  'Ուշացած հպումը դանակը չընտրեց։ Հաջորդ կրակոցից հետո պահունակում մնաց 14 փամփուշտ։'
+ ][scene];
+}
+const special={depot:'Prism Yard',observatory:'Alpine Observatory','rio-de-janeiro':'Rio de Janeiro'};
+for(const [key] of timings){
+ const name=special[key]||key.split('-').map(s=>s[0].toUpperCase()+s.slice(1)).join(' ');
+ el('sector').add(new Option(name,key));
+}
+el('sector').value='yerevan';
+el('sector').onchange=chart;
+function chart(){
+ const [key,...means]=timings.find(row=>row[0]===el('sector').value);
+ el('chart').replaceChildren();
+ means.forEach((ms,i)=>{
+   const line=document.createElement('div'),bar=document.createElement('span');
+   line.className='timing';bar.className='track';
+   const fill=document.createElement('i'),value=document.createElement('strong');
+   fill.style.width=100*ms/Math.max(...means)+'%';
+   bar.append(fill);value.textContent=ms.toFixed(1)+' մվ';
+   line.append(i?'Հիմա':'Մինչև',bar,value);el('chart').append(line);
+ });
+ const delta=means[0]-means[1];
+ el('numbers').textContent=el('sector').selectedOptions[0].text+' · '+(delta===0?'երկու տարբերակների ժամանակը նույնն է':Math.abs(delta).toFixed(1)+' մվ '+(delta>0?'ավելի արագ':'ավելի դանդաղ'))+'։';
+}
+function map(){
+ const key=['cold','prepared','blocked'][mode]+'-'+(seat?'amber':'cyan');
+ const labels=['Քարտեզի բացում','Երկրաչափություն','Տեսադաշտի խմբեր','Տվյալների փոխանցում¹','M4A4 կրակոց'];
+ el('measures').replaceChildren();
+ maps[sample][key].forEach((ms,i)=>{
+  const block=document.createElement('div'),caption=document.createElement('small'),v=document.createElement('strong');
+  caption.textContent=labels[i];v.textContent=ms.toFixed(1)+' մվ';
+  block.append(caption,v);el('measures').append(block);
+ });
+ for(let i=1;i<=2;i++)show('shot'+i,'light/'+['prior','current','quiet'][sample]+'/start/'+key+'-shot'+i,i===1?'M4A4':'AWP');
+}
+el('divider').oninput=()=>el('compare').style.setProperty('--pos',el('divider').value+'%');
+for(const name of names){
+ const b=document.createElement('button');b.textContent=name==='UMP-45'?'Հիմնական':name;
+ el('finishes').append(b);
+}
+function group(id,select,initial=0){
+ const buttons=Array.from(el(id).querySelectorAll('button'));
+ buttons.forEach((button,i)=>button.onclick=()=>{
+  buttons.forEach((other,j)=>other.setAttribute('aria-pressed',String(j===i)));
+  select(i);
+ });
+ buttons[initial].click();
+}
+group('team',i=>{team=i;compare();play()});
+group('view',i=>{side=i;compare()},1);
+group('finishes',i=>{finish=i;compare()});
+group('scene',i=>{scene=i;play()});
+group('mode',i=>{mode=i;map()});
+group('seat',i=>{seat=i;map()});
+group('sample',i=>{sample=i;map()},2);
+chart();
+</script>
+</html>

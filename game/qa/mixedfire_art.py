@@ -11,6 +11,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from roundtrip_series import digest
 
 MODEL='assets/arda/devices/bases/ak-47.js'
+UMP_CAPTURE=dict(slot=26,weapon='ump-45',collection='ump45Finishes',name='UMP-45',reload_ms=1160)
 MP5_CAPTURE=dict(slot=24,weapon='mp5-sd',collection='mp5SdFinishes',name='MP5-SD',reload_ms=1100)
 GALIL_CAPTURE=dict(slot=30,weapon='galil-ar',collection='finishes',name='Galil AR',reload_ms=1350)
 FAMAS_CAPTURE=dict(slot=29,weapon='famas',collection='finishes',name='FAMAS',reload_ms=1270)
@@ -95,7 +96,7 @@ def capture(game,receipt,out,*,slot=33,weapon='ak-47',collection='ak47Finishes',
             for team in (('cyan','amber') if report['looks'][0]['magazine'] else ()):
                 for scale in (512,720):
                     params=dict(team=team,scale=scale,models=[
-                        dict(slot=slot,weapon=weapon,capacity={22:14,24:18,27:5,29:15,30:16}.get(slot,12),reloadMs=reload_ms)])
+                        dict(slot=slot,weapon=weapon,capacity={22:14,24:18,26:16,27:5,29:15,30:16}.get(slot,12),reloadMs=reload_ms)])
                     batch=page.evaluate(filament_grain.PROBE,params)
                     layers.extend(batch['records'])
                     for name,raw in batch['pictures'].items():
@@ -177,6 +178,7 @@ if __name__=='__main__':
     guns.add_argument('--famas',action='store_true')
     guns.add_argument('--galil',action='store_true')
     guns.add_argument('--mp5',action='store_true')
+    guns.add_argument('--ump',action='store_true')
     args=parser.parse_args()
     if not __debug__ or args.out.exists() or args.out.resolve().is_relative_to(args.game.resolve()):
         parser.error('Enable assertions and choose an unused folder outside the extraction.')
@@ -186,6 +188,10 @@ if __name__=='__main__':
     if args.awp:
         prior=receipt['commit']=='a52b0945287a5b5097368ffa0b180135204a23a9'
         checks=dict(slot=27,weapon='awp',magazine=0 if prior else 24)
+    elif args.ump:
+        prior=receipt['commit']=='07f96022763a20d69c7c50718adfe0cff4a9165f'
+        options=UMP_CAPTURE
+        checks=dict(slot=26,weapon='ump-45',magazine=50 if prior else 112)
     elif args.mp5:
         prior=receipt['commit']=='b795192420ac6d4b48e8f691b1d636451e4521ad'
         options=MP5_CAPTURE
