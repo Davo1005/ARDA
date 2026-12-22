@@ -50,6 +50,12 @@ def run(game, receipt):
                 before = ui(actor)
                 actor.route('**/api/identity/me', lambda route: route.fulfill(
                     status=503, content_type='application/json', body='{}'), times=1)
+                actor.evaluate('''() => {
+                    window.retryTaps = [];
+                    document.addEventListener('click', event => {
+                        if (event.target.closest('#reconnect-game')) retryTaps.push(Math.round(event.timeStamp));
+                    }, true);
+                }''')
                 with actor.expect_response(lambda r: r.url.endswith('/api/identity/me') and r.status == 503):
                     button.tap()
                 # The shared page observer also counts the deliberately interrupted lookup.
@@ -71,7 +77,12 @@ def run(game, receipt):
                 button.tap()
                 actor.wait_for_timeout(150)
                 details = actor.evaluate('qa.clicks.slice(-2).map(c=>c[2])')
-                assert details == [1, 2] and ui(actor)['enabled'] and ui(actor)['opens'] == before['opens']
+                status = ui(actor)
+                taps = actor.evaluate('retryTaps')
+                print('retry', previous[3], 'tap times', taps, 'click counts', details,
+                      'enabled', status['enabled'], 'opens', status['opens'] - before['opens'], flush=True)
+                assert len(taps) == 2 and details == [1, 2]
+                assert status['enabled'] and status['opens'] == before['opens']
                 actor.wait_for_timeout(650)
                 button.tap()
                 assert actor.evaluate('qa.clicks.at(-1)') == ['reconnect-game', True, 1]

@@ -1,4 +1,4 @@
-"""Compare AK-47 or M4A4 geometry and render each finish in the shop and both hand pipelines."""
+"""Compare long weapon geometry and render each finish in the shop and both hand pipelines."""
 from argparse import ArgumentParser
 from base64 import b64decode
 import json
@@ -11,6 +11,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from roundtrip_series import digest
 
 MODEL='assets/arda/devices/bases/ak-47.js'
+AWP_CAPTURE=dict(slot=27,weapon='awp',collection='awpFinishes',name='AWP',reload_ms=1780)
 M4_CHECK=dict(slot=19,weapon='m4a4',magazine=76)
 M4_CAPTURE=dict(slot=19,weapon='m4a4',collection='m4a4Finishes',name='M4A4',reload_ms=1200)
 PROBE="""async({slot,weapon,collection,name})=>{
@@ -50,7 +51,7 @@ PROBE="""async({slot,weapon,collection,name})=>{
       const reply=await pending;
       if(reply.id!==id)throw Error('Wrong finish');
       const actual=await hash(reply.image.pixels),expected=await hash(rgba(sprite.surface));
-      const magazine=await hash(rgba(sprite.reloadLayers().magazine));
+      const magazine=sprite.reloadLayers?await hash(rgba(sprite.reloadLayers().magazine)):null;
       row.hands.push({team,scale,actual,expected,magazine,tip:sprite.longTip});
       if(scale===720&&!skin)save(team, sprite.surface);
     }
@@ -87,10 +88,10 @@ def capture(game,receipt,out,*,slot=33,weapon='ak-47',collection='ak47Finishes',
                 (out/name).write_bytes(b64decode(raw))
                 images[name]=digest(out/name)
             version=browser.version
-            for team in ('cyan','amber'):
+            for team in (('cyan','amber') if report['looks'][0]['magazine'] else ()):
                 for scale in (512,720):
                     params=dict(team=team,scale=scale,models=[
-                        dict(slot=slot,weapon=weapon,capacity=12,reloadMs=reload_ms)])
+                        dict(slot=slot,weapon=weapon,capacity=5 if slot==27 else 12,reloadMs=reload_ms)])
                     batch=page.evaluate(filament_grain.PROBE,params)
                     layers.extend(batch['records'])
                     for name,raw in batch['pictures'].items():
@@ -121,24 +122,28 @@ def verify(data,folder,receipt,*,slot=33,weapon='ak-47',magazine=228):
         for hand,(team,scale) in zip(row['hands'],views,strict=True):
             assert (hand['team'],hand['scale'])==(team,scale) and len(hand['tip'])==2
             assert hand['actual']==hand['expected'] and re.fullmatch('[0-9a-f]{64}',hand['actual'])
-            assert re.fullmatch('[0-9a-f]{64}',hand['magazine'])
+            if magazine:
+                assert re.fullmatch('[0-9a-f]{64}',hand['magazine'])
+            else:
+                assert hand['magazine'] is None
             hands.add(hand['actual'])
     assert len(hands)==44
-    for layer,(team,scale) in zip(data['layers'],views,strict=True):
+    for layer,(team,scale) in zip(data['layers'],views if magazine else (),strict=True):
         assert (layer['team'],layer['scale'],layer['slot'])==(team,scale,slot)
         assert [s['t'] for s in layer['samples']]==[.0299,.0301,.31,.44,.9099,.9101]
         for sample in layer['samples']:
             assert sample['actual']==sample['reference'] and re.fullmatch('[0-9a-f]{64}',sample['actual'])
             assert sample['active']>0 and sample['changed']==sample['absolute']==sample['peak']==0
     names={f'profile-{i}.webp' for i in range(11)}|{'cyan.webp','amber.webp'}
-    names.update(f'{slot}-{i}-actual.png' for i in (3,31,44,91))
+    if magazine:
+        names.update(f'{slot}-{i}-actual.png' for i in (3,31,44,91))
     assert set(data['images'])==names
     for name,stamp in data['images'].items():
         path=folder/name
         assert digest(path)==stamp
         raw=path.read_bytes()
         assert raw[8:12]==b'WEBP' if name.endswith('.webp') else raw.startswith(b'\x89PNG')
-    return dict(finishes=11,workerMatches=44,reloadSamples=24,images=len(names))
+    return dict(finishes=11,workerMatches=44,reloadSamples=24 if magazine else 0,images=len(names))
 
 
 # Panel art is clipped to the mesh. Each design cuts the new handguard
@@ -161,11 +166,18 @@ if __name__=='__main__':
     parser=ArgumentParser(description=__doc__)
     for name in ('game','receipt','out'):
         parser.add_argument(name,type=Path)
-    parser.add_argument('--m4a4',action='store_true')
+    guns=parser.add_mutually_exclusive_group()
+    guns.add_argument('--m4a4',action='store_true')
+    guns.add_argument('--awp',action='store_true')
     args=parser.parse_args()
     if not __debug__ or args.out.exists() or args.out.resolve().is_relative_to(args.game.resolve()):
         parser.error('Enable assertions and choose an unused folder outside the extraction.')
     receipt=json.loads(args.receipt.read_bytes())
-    data=capture(args.game.resolve(),receipt,args.out,**(M4_CAPTURE if args.m4a4 else {}))
+    options=M4_CAPTURE if args.m4a4 else AWP_CAPTURE if args.awp else {}
+    checks=M4_CHECK if args.m4a4 else {}
+    if args.awp:
+        prior=receipt['commit']=='a52b0945287a5b5097368ffa0b180135204a23a9'
+        checks=dict(slot=27,weapon='awp',magazine=0 if prior else 24)
+    data=capture(args.game.resolve(),receipt,args.out,**options)
     (args.out/'summary.json').write_bytes((json.dumps(data,separators=(',',':'))+'\n').encode())
-    print(verify(data,args.out,receipt,**(M4_CHECK if args.m4a4 else {})))
+    print(verify(data,args.out,receipt,**checks))

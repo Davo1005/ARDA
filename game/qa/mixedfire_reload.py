@@ -237,7 +237,16 @@ HISTORY = [[i, 12-i, 24, False, 0, 0, 0] for i in range(13)] + [
 ]
 
 
-def check_views(views, duration):
+# The three pre-Glassrun captures showed the warning only in the control hint.
+# Require it in the weapon status too for every subsequent build.
+HINT_ONLY_BUILDS = {
+    'ffaa6249d13665f2de6cb28a7a40541199222574',  # Lastshot
+    '165bee1ceda50acd537d8c7cf4f780adf42c00d3',  # Mixedfire
+    'a52b0945287a5b5097368ffa0b180135204a23a9',  # Marchline
+}
+
+
+def check_views(views, duration, delayed_status):
     # Stage -> expected history index, outgoing command count, sound count.
     stages = dict(start=(0, 0, 0), delayed=(11, 12, 11), empty=(12, 12, 12), interrupted=(13, 13, 13),
                   returned=(14, 13, 13), loading=(15, 14, 13), loaded=(16, 14, 14), fresh=(17, 15, 15))
@@ -262,7 +271,8 @@ def check_views(views, duration):
         assert label == f'{action} · {loaded}/12 +{reserve} · Auto · steady'
         assert empty == (not loading and loaded == 0)
         assert disabled == ('true' if delayed or loading or loaded == 12 else 'false')
-        assert actor['status'] == ('Reloading' if loading else 'Empty · R to reload' if empty else 'Ready')
+        status = 'Reloading' if loading else 'Empty · R to reload' if empty else 'Ready'
+        assert actor['status'] == (delayed_status if delayed else status)
         if loading:
             assert progress.endswith('%')
             assert abs(float(progress[:-1]) - 100*(1-actor['remaining']/duration)) < .01
@@ -307,12 +317,13 @@ def verify(data, folder):
     for key in ('archiveSha256', 'serverSha256', 'inventorySha256', 'revision'):
         assert re.fullmatch('[a-f0-9]{64}', data[key])
     assert [row['team'] for row in data['rows']] == list(TEAMS)
+    delayed_status = 'Ready' if data['commit'] in HINT_ONLY_BUILDS else 'Connection delayed'
     for row in data['rows']:
         assert row['rotated'] is True and row['sameSeats'] is True and row['duration'] == 1200
         assert row['sound'] == [[65, False, False, False]]*2
         count, delay = row['held']
         assert count >= 2 and delay >= 700
-        check_views(row['views'], row['duration'])
+        check_views(row['views'], row['duration'], delayed_status)
         check_input(row)
         names = {row['team']+'-'+stage+'.webp' for stage in ('delayed', 'returned', 'loading', 'fresh')}
         assert set(row['images']) == names

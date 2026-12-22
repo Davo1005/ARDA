@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from roundtrip_series import TEAMS, digest, focus, join, save, setup
+from mixedfire_reload import HINT_ONLY_BUILDS
 
 
 # Observe authoritative receipts before the gate. Only the shooter receives
@@ -271,7 +272,7 @@ def view(edge):
     return [edge[0], *edge[2:6], edge[8]]
 
 
-def verify_states(states, edges):
+def verify_states(states, edges, delayed_hint):
     # Wire, delivered and rendered receipts can disagree only on the
     # deliberately delayed shooter's three pre-delivery samples.
     stages = {'before': 0, 'dry': 13}
@@ -293,6 +294,8 @@ def verify_states(states, edges):
             empty = not loading and loaded == 0
             disabled = waiting or loading or loaded == 12
             hint = 'Reloading' if loading else 'Tap reload' if empty else 'Ready'
+            if waiting and delayed_hint:
+                hint = 'Connection delayed'
             assert sample['hud'] == [f'{action} · {loaded}/12 +{reserve} · Auto', empty,
                                      str(disabled).lower(), hint, True, waiting]
 
@@ -356,6 +359,11 @@ def verify(data, folder):
             '96c1a979822375f86fea27d14c06ffcf797c9d210076c9c4d9bbba4be3b4114d',
             '69efc14eab7d39c0889dda16b33e9c788ecb94358a0acdf082cfb13493c294d7',
         ),
+        '49f80679db2501881589623b16d8251e50a8dd50': (
+            '6ace6e56afa505f9c68d56ec15452900927ee569f78a3c4c23deef5ddefde5b1',
+            'da0b791b8ff9fb59d0ac1786c4149cc35909b31436d81b75d53d1c70b16c0dc4',
+            '6c873a7080b87a119f035bb8e46979dd2cd8b48b711ab9f9478fba388d889f7a',
+        ),
     }
     assert data['commit'] in packages
     assert (data['archiveSha256'], data['inventorySha256'], data['serverSha256']) == packages[data['commit']]
@@ -373,7 +381,7 @@ def verify(data, folder):
         releases.extend(g[6] for g in actor['gaps'])
         edges = magazine(2-side)
         assert actor['edges'] == peer['edges'] == edges
-        verify_states(row['states'], edges)
+        verify_states(row['states'], edges, data['commit'] not in HINT_ONLY_BUILDS)
         frames += verify_visual(actor, False, edges, 2-side)
         frames += verify_visual(peer, True, edges, 1+side)
         assert actor['receipts'] == peer['receipts']
