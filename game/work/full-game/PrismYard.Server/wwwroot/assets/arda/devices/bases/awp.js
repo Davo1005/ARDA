@@ -1,22 +1,27 @@
+import { stroke } from "./service-detail.js";
 import { grip, shape } from "./exterior.js";
 import { satin, shell, cylinder, blued, matte, rail, guard, paint, pin } from "./rifle-detail.js";
 
 const art=satin("awp",{
-  skinPanel:"#616947", skinTrim:"#878c6b", skinFront:"#464d39",
-  moss:"#414933", sage:"#94997d", under:"#303526", lens:"#195367",
-  glass:"#102937", reflection:"#488a96", glint:"#c7eff1",
-  steel:"#858e92", enamel:"#c9c7ae", twilight:"#365c78"
+  skinPanel:"#555f3e", skinTrim:"#767f58", skinFront:"#3c4532",
+  moss:"#353e28", sage:"#8f9775", under:"#252c21", lens:"#18423f",
+  glass:"#0d2028", reflection:"#36665f", glint:"#e5f9ed",
+  steel:"#757f86", enamel:"#ded9be", twilight:"#193845",
+  graphite:"#282c32", metal:"#424953", bevel:"#69727a", oxide:"#1f2329",
+  gunblue:"#303942", gasket:"#121419", rubber:"#1b1b20", rib:"#353840",
+  bronze:"#aa8650", olive:"#464f35", shade:"#151a21", bright:"#a7b2b5"
 });
 
 // The descending spine, isolated cheek rest and lower return form the stock's
 // open thumb silhouette. Its green side planes are the continuous paint field.
 shape(art,[[-42,-2.12],[-42,8.6],[-40.9,9.9],[-22.4,9.9],[-18.3,8.7],[-14.6,7.7],
   [-10.5,8.4],[-9,10.2],[26,10.2],[26,4],[17.4,3.69],[1.2,3.2],
-  [-3,4.5],[-10.4,4.45],[-16.6,3.7],[-20.6,1.8],[-25.58,-1.03],[-33.5,-2.49]],
+  [-3,4.5],[-10.4,4.45],[-13.8,4.29],[-15.8,3.96],[-18.24,2.91],[-19.85,1.5],[-20.6,-.03],[-20.6,-2.91],[-30.7,-2.52],[-33.5,-2.49]],
   5.4,"skinPanel","moss");
-shape(art,[[-32.5,-1.2],[-26,-.7],[-19,-5.62],[-12.3,-7.5],[-7,-7.4],[-5.2,-9.12],
-  [-7.4,-10.5],[-13.4,-10.5],[-20.3,-8.76]],5.15,"skinPanel","under");
-paint(art,2.63,[[-25.4,-2.3],[-19.5,-6.2],[-13,-8.22],[-19.87,-6.92]],"moss");
+shape(art,[[-31.5,-1.8],[-28.82,.22],[-20.3,-.48],[-19.94,-2.14],[-18.9,-3.83],[-17.28,-5.19],
+  [-14.83,-5.71],[-12.32,-5.49],[-10.42,-4.64],[-9.04,-2.35],[-5.58,-9.58],
+  [-7.4,-10.5],[-14.8,-10.03],[-20.3,-8.76]],5.15,"skinPanel","under");
+paint(art,2.63,[[-26.94,-2.11],[-20.07,-5.31],[-14.35,-7.35],[-19.27,-6.61]],"moss");
 shell(art,[[-41.9,8.3,9.99,2.84],[-40.7,8.3,10.38,2.93],[-22,8.36,10.38,2.91],[-18.8,7.45,8.63,2.76]],
   "skinTrim","sage","moss","under");
 shell(art,[[-38.2,9.68,11.36,2.82],[-36.48,9.77,12.3,3.13],[-25.33,9.71,12.3,3.13],[-23.75,9.9,11.32,2.8]],
@@ -35,11 +40,14 @@ grip(art,[[-10.19,-7.7,3.55,2.92],[-8.28,-7.55,3.59,2.9,"moss"],
   [-4.12,-6.61,2.97,2.43,"skinPanel"],[1.28,-5.45,3.41,2.7,"skinPanel"],
   [4.94,-5.76,4.19,2.9,"moss"]]);
 guard(art,-2.95,3.92,7.8);
+// The foreground renderer separates these faces only during the room's reload.
+const magazineStart=art.mesh.faces.length;
 shape(art,[[4.16,4],[12.27,4],[12.4,-3.38],[4.78,-3.45]],4.84,"inset","metal");
 for(const z of [5.32,6.91,8.5,10.09]) {
   paint(art,2.46,[[z,3.09],[z+.65,3.09],[z+.92,-2.46],[z+.27,-2.46]],"graphite");
 }
 shape(art,[[4.31,-3.96],[4.26,-3],[12.72,-2.95],[12.77,-3.87]],5.37,"seam","graphite");
+for (const face of art.mesh.faces.slice(magazineStart)) face.magazine=true;
 shell(art,[[25.6,4,10.35,2.78],[29.96,4.15,10.35,2.81],[30.85,5.13,9.76,2.48]]);
 paint(art,2.803,[[.36,8.83],[.73,9.38],[25.63,9.38],[25.63,8.8]],"skinTrim");
 paint(art,2.78,[[14,4.56],[15.2,4.13],[25.3,4.43],[25.4,4.83]],"moss");
@@ -74,14 +82,19 @@ for(const z of [-9.46,4.2]) {
   pin(art,z,15.72,.7,2.02);
 }
 const h=21.6;
-cylinder(art,h,[[-18.95,3.13],[-18.32,3.44],[-13.63,3.44],[-11,2.06],[6.23,2.06],
-  [11.7,4.02],[15.84,4.02],[16.21,3.74]],blued,"oxide",14);
+cylinder(art,h,[[-19.38,3.19],[-18.83,3.52],[-13.63,3.52],[-11,2.12],[6.23,2.12],
+  [12.46,4.43],[18.84,4.43],[19.26,4.11]],blued,"oxide",14);
 for(const [z,r,len] of [[-18.84,3.57,1.18],[-15.94,3.59,1.47],[-10.48,2.7,1.99],
-  [-4.95,2.62,4.31],[3.17,2.7,2.04],[14.45,4.19,1.67]]) {
+  [-4.95,2.62,4.31],[3.17,2.7,2.04],[17.73,4.51,1.12]]) {
   cylinder(art,h,[[z,r],[z+len,r]],matte,"graphite",z<0?16:12);
 }
-for(const z of [-17.21,-14.3,13.7])
-  cylinder(art,h,[[z,z<0?3.5:4.13],[z+.24,z<0?3.5:4.13]],"bevel","oxide",12);
+// Alternating reflected lines on the eyecup and deeply shaded narrow ribs.
+const flutes=Array.from({length:40},(_,i)=>i%2?"shade":i<20?"metal":"graphite");
+cylinder(art,h,[[-18.69,3.74],[-16.48,3.74]],flutes,"gasket",40);
+cylinder(art,h,[[-16.34,3.67],[-16.13,3.67]],"bronze","oxide",20);
+cylinder(art,h,[[-19.73,3.54],[-19.35,3.81],[-18.76,3.81]],matte,"shade",20);
+cylinder(art,h,[[12.36,4.5],[12.59,4.5]],"metal","oxide",16);
+cylinder(art,h,[[17.21,4.53],[17.49,4.53]],"graphite","oxide",16);
 // Split the cap into a recessed base, a fluted edge and a satin crown.
 // The near facets pick up alternating sky and shadow as the rifle tilts.
 const rings=[[23.25,1.93],[24.4,1.93],[24.69,2.38],[26,2.38],[26.29,2.09]];
@@ -106,10 +119,10 @@ for(let i=0;i<5;i++){
   paint(art,2.03,[[z,23.41],[z+.19,23.41],[z+.19,i===2?24.27:23.91],[z,i===2?24.27:23.91]],"enamel",[-1]);
 }
 pin(art,-2.6,h,1.99,2.76);
-for(const [z,r,d] of [[-18.94,2.83,-1],[16.2,3.44,1]]) {
+for(const [z,r,d] of [[-19.74,3.19,-1],[19.26,3.95,1]]) {
   for(const [i,[s,m]] of [[1,"seam"],[.88,"bevel"],[.8,"recess"],[.71,"lens"],[.56,"glass"]].entries()) {
     const edge=z+i*d*.052;
-    cylinder(art,h,[[edge-.026,r*s],[edge+.026,r*s]],"oxide",m,d<0?14:10);
+    cylinder(art,h,[[edge-.026,r*s],[edge+.026,r*s]],"oxide",m,d<0?24:14);
   }
   const spec=z+.28*d;
   // Reflected sky across the coated glass. A dark lower crescent remains
@@ -118,14 +131,42 @@ for(const [z,r,d] of [[-18.94,2.83,-1],[16.2,3.44,1]]) {
     const indices=points.map(([x,y])=>mesh.vertices.push([x*r*.008,(h+y*r)*.008,(spec+d*depth)*.008])-1);
     mesh.faces.push({material,indices:d<0?indices.reverse():indices});
   }
-  reflection("twilight",.01,[[-.55,.01],[.45,-.29],[.54,.07],[.39,.36],[-.47,.23]]);
-  reflection("reflection",.02,[[-.53,.16],[.39,.09],[.34,.37],[.09,.51],[-.24,.47]]);
-  reflection("glint",.03,[[-.4,.29],[-.28,.26],[.04,.44],[-.21,.42]]);
+  reflection("twilight",.01,[[-.61,.02],[-.39,-.27],[.05,-.37],[.53,-.23],[.58,.22],[.22,.49],[-.46,.32]]);
+  reflection("reflection",.02,[[-.57,.16],[-.26,.33],[.04,.42],[.4,.39],[.26,.53],[-.02,.6],[-.37,.48]]);
+  reflection("sage",.03,[[-.52,.17],[-.17,.32],[.22,.42],[.04,.46],[-.27,.37]]);
+  reflection("glint",.04,[[-.43,.24],[-.32,.21],[-.13,.34],[-.22,.36]]);
+  reflection("lens",.03,[[-.28,-.4],[.19,-.52],[.46,-.31],[.17,-.36]]);
 }
 // A reflected point on the objective and the stepped rear cap catch the sky.
-cylinder(art,h-.76,[[-19.31,.11],[-19.19,.11]],"glint","glint",6,.86);
+cylinder(art,h-.76,[[-20.13,.085],[-20.08,.085]],"glint","glint",6,.86);
 cylinder(art,11.65,[[-17.19,2.21],[-16.85,2.21]],"metal","bevel",12);
 cylinder(art,11.65,[[-17.29,1.91],[-17.14,1.91]],"graphite","inset",12);
 cylinder(art,11.65,[[-17.39,.91],[-17.25,.91]],"seam","metal",10);
 cylinder(art,11.65,[[-17.45,.62],[-17.31,.62]],"metal","oxide",8);
+// Rounded cheek pad and shallow mould lines catch the light in the close view.
+const pad=["graphite","rib","metal","rib","graphite","inset","rubber","rubber","rubber","inset"];
+cylinder(art,10.06,[[-39,2.2],[-37.34,3.41],[-25.04,3.41],[-23.48,2.24]],pad,"rubber",16);
+for(const z of [-36.94,-25.64])
+  cylinder(art,10.06,[[z,3.44],[z+.18,3.44]],"shade","rubber",16);
+stroke(art,2.75,"olive",.41,[[-41,7.75],[-23.84,7.75],[-18.96,6.39],[-14.96,6.12]]);
+stroke(art,2.77,"sage",.09,[[-39.71,7.86],[-30.16,7.86],[-29.2,7.88]]);
+stroke(art,2.79,"under",.26,[[-40.24,-.85],[-31.87,-1.43],[-23.91,-1.22]]);
+stroke(art,2.72,"moss",.27,[[-21.62,2.32],[-19.74,3.82],[-17.61,4.62]]);
+stroke(art,2.82,"sage",.14,[[3.84,9.75],[15.94,9.76],[16.82,9.72]]);
+stroke(art,2.85,"olive",.24,[[10.35,4.1],[17.9,4.43],[23.81,4.55]]);
+for(const z of [-33.07,-29.84]){
+  pin(art,z,4.68,1.27,2.81);
+  stroke(art,2.91,"steel",.12,[[z-.45,5.05],[z+.25,5.29]]);
+}
+// Dark rings tie both open mounts to the tube.
+for(const z of [-9.46,4.2]){
+  shape(art,[[z-1.14,19.1],[z-1.02,21.94],[z-.74,22.57],[z+.83,22.57],[z+1.08,21.93],[z+1.1,19.1]],
+    5.63,"graphite","gunblue");
+  pin(art,z,21.06,.71,2.85);
+  stroke(art,2.86,"steel",.12,[[z-.9,22.12],[z-.64,22.39],[z+.6,22.39]]);
+}
+stroke(art,2.64,"steel",.12,[[-7.65,12.63],[-4.11,12.63],[-3.98,12.68]]);
+stroke(art,2.63,"bright",.08,[[.22,12.56],[3.66,12.49]]);
+for(const z of [-13.6,-12.39,-11.17])
+  stroke(art,2.78,"metal",.14,[[z,11.19],[z+.24,12.31]]);
 export default art;

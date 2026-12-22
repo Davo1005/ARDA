@@ -1682,10 +1682,13 @@ dialog dd{margin:0;font-size:14px}
     gap: 4px;
   }
   #round-actions button { min-width: 0; padding: 5px 4px; line-height: 1.25; }
+  /* Take scope width from the magazine, keeping the outer targets
+     fixed when switching between an AWP, another rifle and a knife. */
   #round-actions:has(#touch-scope:not([hidden])) {
-    grid-template-columns: 54px 40px minmax(0,1fr) 70px;
+    grid-template-columns: 64px 44px minmax(0,1fr) 78px;
+    & #reload-device { font-size: 10px; padding-inline: 2px; }
+    & #touch-scope::before { display: block; margin: 0 auto 3px; }
   }
-  #team-beacon::before { display: none; }
 }
 
 /* Magazine feedback follows server snapshots, including interrupted reloads. */
@@ -1738,6 +1741,11 @@ dialog dd{margin:0;font-size:14px}
     }
     & #reload-device, & #knife-status { flex: 1; min-width: 0; max-width: 360px; }
     & #team-beacon { max-width: 110px; }
+    & #touch-scope { flex: 0 0 48px; padding-inline: 4px; }
+    & #round-actions:has(#touch-scope:not([hidden])) #reload-device {
+      /* The scope and its gap use the same 53px at every phone width. */
+      max-width: calc(360px - 53px);
+    }
     & .hud {
       inset: 6px 7px auto;
       display: grid;
@@ -1846,11 +1854,10 @@ dialog dd{margin:0;font-size:14px}
 }
 @media (max-width: 650px) {
   #match:has(#round-actions:not([hidden])) {
-    & #team-beacon { max-width: 82px; }
-    & #round-actions:has(#touch-scope:not([hidden])) {
-      & #team-beacon { max-width: 58px; }
-      & #use-device { min-width: 52px; }
-      & #reload-device { min-width: 0; font-size: 10px; }
+    & #team-beacon { flex: 0 0 70px; }
+    & #round-actions:has(#touch-scope:not([hidden])) #reload-device {
+      font-size: 10px;
+      padding-inline: 2px;
     }
     & #team-beacon::before { display: none; }
     & #round-actions button { padding: 3px 5px; font-size: 11px; }

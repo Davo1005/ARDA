@@ -36,6 +36,7 @@ const reloadPaths = new Map([
   [24,{gripX:.104, gripY:.183, travelX:-.161, travelY:.42}],
   [25,{gripX:-.058, gripY:-.043, travelX:-.178, travelY:.182, lift:.157}],
   [26,{gripX:.079, gripY:.146, travelX:-.132, travelY:.398}],
+  [27,{gripX:.118, gripY:.169, travelX:-.15, travelY:.38}],
   [30,{gripX:.104, gripY:.165, travelX:-.154, travelY:.417}],
   [33,{gripX:.105, gripY:.172, travelX:-.18, travelY:.43}]
 ]);

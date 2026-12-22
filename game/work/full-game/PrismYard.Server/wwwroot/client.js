@@ -1872,6 +1872,8 @@ function pauseStaleInput(now) {
     reloadButton.setAttribute("aria-disabled","true");
     clearControls();
     setScope(false);
+    // The frame skips weapon status while snapshots are stale.
+    element("pulse-status").textContent="Connection delayed";
     updateControlHint();
   }
   return true;
