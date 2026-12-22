@@ -317,11 +317,15 @@ async def play(url, accounts, record):
             await asyncio.gather(*tasks,return_exceptions=True)
 
 
-def run(folder, label):
+def run(folder, label, *, checkpoint='dispatchcheck'):
     with TemporaryDirectory() as directory:
         work = Path(directory).resolve()
         game = work/'extracted'
-        reference = json.loads((BASE/('portable.json' if label=='player' else 'verification.json')).read_bytes())
+        if checkpoint == 'dispatchcheck':
+            receipt = BASE/('portable.json' if label == 'player' else 'verification.json')
+        else:
+            receipt = BASE.parents[1]/checkpoint/('player.json' if label == 'player' else 'internal-server.json')
+        reference = json.loads(receipt.read_bytes())
         assert json.loads((folder/'verification.json').read_bytes())==reference
         if label=='player':
             record,_ = extract(folder/'verification.json',game)
@@ -343,10 +347,11 @@ if __name__=='__main__':
     parser.add_argument('kind',choices=['server','player'])
     parser.add_argument('folder',type=Path,help='Verified ZIP and verification.json directory')
     parser.add_argument('out',type=Path,help='New report JSON file')
+    parser.add_argument('--checkpoint', choices=('dispatchcheck', 'seatclock'), default='dispatchcheck')
     args = parser.parse_args()
     if not __debug__ or args.out.exists():
         parser.error('Enable assertions and select a new output file')
-    report = run(args.folder.resolve(),args.kind)
+    report = run(args.folder.resolve(), args.kind, checkpoint=args.checkpoint)
     args.out.parent.mkdir(parents=True,exist_ok=True)
     with args.out.open('x',encoding='utf8',newline='\n') as output:
         json.dump(report,output,indent=2)

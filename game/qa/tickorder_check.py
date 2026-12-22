@@ -73,9 +73,9 @@ def native(player):
     print('Controlled outbox cases', counts)
 
 
-def corners(name, receipt):
-    data = read(name)
-    assert data['checkpoint'] == 'cornerrun'
+def corners(name, receipt, *, checkpoint='cornerrun', reader=read):
+    data = reader(name)
+    assert data['checkpoint'] == checkpoint
     totals = check_corners(data, receipt)
     if name.startswith(('hold', 'leave')):
         assert data['explicitLeave'] == name.startswith('leave')
@@ -91,9 +91,9 @@ def corners(name, receipt):
     print(name, frames, 'matched frames, peak server gap', max(v['maxServerGapMs'] for v in totals.values()))
 
 
-def ordered(name, receipt):
-    data = read(name)
-    stats = wire.verify(data, receipt)
+def ordered(name, receipt, *, checkpoint='cornerrun', reader=read):
+    data = reader(name)
+    stats = wire.verify(data, receipt, checkpoint=checkpoint)
     assert stats['seats'] == 104 and stats['deliveries'] == 1664 and stats['adjacentSameMs'] > 0
     print(name, stats)
     # Delete an equip on a single socket only. The remaining streams and
@@ -103,7 +103,7 @@ def ordered(name, receipt):
     first = next(i for i, tag in enumerate(stream) if row['labels'][tag][1:3] != [0, 0])
     del stream[first]
     try:
-        wire.verify(data, receipt)
+        wire.verify(data, receipt, checkpoint=checkpoint)
     except AssertionError:
         return
     raise AssertionError('Missing ordered equip was accepted')

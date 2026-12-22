@@ -144,11 +144,11 @@ async def matrix(w, url, tls, cookies, server, receipt):
     return rows
 
 
-def verify(report, receipt):
+def verify(report, receipt, *, checkpoint='cornerrun'):
     if not __debug__:
         raise RuntimeError('Enable assertions')
     assert report['archive'] == receipt['sha256'] and report['commit'] == receipt['commit']
-    assert report['checkpoint'] == 'cornerrun' and report['server'] == receipt['serverSha256']
+    assert report['checkpoint'] == checkpoint and report['server'] == receipt['serverSha256']
     assert report['loopbackOnly'] and report['wss'] and report['installationUnchanged']
     assert report['fields'] == FIELDS and report['steps'] == STEPS
     rows = report['rows']
@@ -203,11 +203,13 @@ if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('archive_folder', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--checkpoint', choices=('cornerrun', 'seatclock'), default='cornerrun')
     args = parser.parse_args()
     if not __debug__ or args.output.exists():
         parser.error('Enable assertions and supply a new output file')
-    report = describe(capture(args.archive_folder.resolve(), 'cornerrun', scenario=matrix))
-    print(verify(report, json.loads((ROOT/'cornerrun/internal-server.json').read_bytes())))
+    report = describe(capture(args.archive_folder.resolve(), args.checkpoint, scenario=matrix))
+    receipt = json.loads((ROOT/args.checkpoint/'internal-server.json').read_bytes())
+    print(verify(report, receipt, checkpoint=args.checkpoint))
     with args.output.open('x', encoding='utf8', newline='\n') as stream:
         json.dump(report, stream, separators=(',', ':'))
         stream.write('\n')

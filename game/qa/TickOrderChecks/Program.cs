@@ -4,15 +4,16 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using PrismYard.Server;
 
-if (args.Length != 2 && !(args.Length == 3 && args[2] == "--profile"))
-    throw new ArgumentException("Supply an extracted player folder, a new report path and optional --profile.");
+if (args.Length != 2 && !(args.Length == 3 && args[2] is "--profile" or "--authority"))
+    throw new ArgumentException("Supply an extracted player folder, a new report path and optional --profile or --authority.");
 string Hash(string path) => Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(path)));
 var server = Hash(typeof(PlayerOutbox).Assembly.Location);
 Check(server == Hash(Path.Combine(args[0], "PrismYard.Server.dll")), "Wrong server assembly");
 var world = new WorldCatalog(Path.Combine(args[0], "wwwroot")).Worlds.Single(w=>w.Key=="yerevan");
 if (args.Length == 3)
 {
-    SeatProfile.Run(world, server, args[1]);
+    if (args[2] == "--authority") SeatAuthority.Run(world, server, args[1]);
+    else SeatProfile.Run(world, server, args[1]);
     return;
 }
 var groups = new SortedDictionary<string, Counts>();
