@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Վերադարձ խաղին</title>
+<style>
+:root{color-scheme:dark;--accent:#7ee5dc;--paper:#edf3f3;--hint:#abbdc6;--line:#34434b}
+*{box-sizing:border-box}
+body{margin:0;background:#10171b;color:var(--paper);font:16px/1.55 "Segoe UI",sans-serif}
+main{width:min(1020px,92%);margin:auto;padding:20px 0 40px}
+header,footer,.bar,.buttons{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,footer,.bar{justify-content:space-between}
+header,footer{font-size:14px;color:var(--hint);padding:12px 0}
+header{border-bottom:1px solid var(--line)}
+header b{font:900 italic 26px Arial;letter-spacing:.11em;color:var(--accent)}
+h1{font-size:clamp(24px,4vw,38px);line-height:1.2;margin:24px 0 10px}
+p{margin:0;max-width:74ch;color:var(--hint)}
+a{color:var(--accent);text-underline-offset:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin:22px 0}
+.stats div{background:#1a252c;padding:14px 20px;font-size:14px}
+.stats b{display:block;font:600 23px/1.45 Consolas,monospace;color:var(--accent)}
+.bar{margin:15px 0}
+button{border:1px solid var(--line);color:inherit;background:transparent;padding:10px 14px;font:inherit;font-size:14px;cursor:pointer;border-radius:5px}
+button[aria-pressed=true]{background:var(--accent);color:#10171b;border-color:transparent;font-weight:bold}
+button:hover{border-color:var(--accent)}
+:is(a,button):focus-visible{outline:3px solid #fff;outline-offset:3px}
+figure{margin:0}
+img{display:block;width:100%;background:#0e1214;border-radius:6px;object-fit:contain}
+figcaption{padding:10px 0;color:var(--hint);font-size:15px}
+#steps{margin:8px 0 26px}
+footer{border-top:1px solid var(--line)}
+[hidden]{display:none}
+@media(max-width:680px){
+  .stats{grid-template-columns:1fr}
+  .stats div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;font-size:13px}
+  .stats b{font-size:18px;white-space:nowrap;order:2}
+  .buttons{gap:6px}
+  button{padding:10px;font-size:13px}
+  .bar{gap:12px}
+}
+</style>
+<main>
+<header><b>ARDA</b><span>22.12.2026 &nbsp; / &nbsp; Տեղական փորձարկում</span></header>
+<h1>Վերադարձ խաղին</h1>
+<p>Կապը բացվել էր, բայց խաղը դեռ չէր ստացել սենյակի առաջին պատասխանը։ Երկու փորձի ժամանակ էլ 10 վայրկյան անց տեղը մնաց զբաղված։ Ուղղումից հետո երկու խաղացողներն էլ կարողացան անմիջապես նորից մտնել։</p>
+<div class="stats">
+<div><b>2 → 0</b>Զբաղված մնացած տեղեր</div>
+<div><b>0/2 → 2/2</b>Նորից մտնելու հաջող փորձեր</div>
+<div><b>2/2</b>Ելք «Leave room» կոճակով</div>
+</div>
+<div class="bar">
+<div class="buttons" id="story" role="group" aria-label="Փորձարկում">
+<button type="button">Քարտեզի փոփոխություն</button><button type="button">AWP · 3×</button>
+</div>
+<div class="buttons" id="team" role="group" aria-label="Թիմ">
+<button type="button">Երկնագույն</button><button type="button">Սաթագույն</button>
+</div>
+</div>
+<div class="bar">
+<strong id="world"></strong>
+<div class="buttons" id="version" role="group" aria-label="Խաղի տարբերակ">
+<button type="button">Մինչև ուղղումը</button><button type="button">Ուղղումից հետո</button>
+</div>
+</div>
+<figure>
+<img id="frame" alt="Երևան" src="arena-end/cyan-after.webp">
+<figcaption id="caption" aria-live="polite"></figcaption>
+</figure>
+<div class="buttons" id="steps" role="group" aria-label="Կադր">
+<button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button>
+</div>
+<footer>
+<a href="welcome-start/summary.json">Մինչև ուղղումը · 8ba28d5</a>
+<a href="welcome-end/summary.json">Ուղղումից հետո · 728fa6a</a>
+<a href="README.md">Բոլոր ստուգումները</a>
+</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const state={story:0,team:0,version:1,steps:2};
+const scenes=[
+ ['old','Նախորդ սենյակ','Մյուս խաղացողի տեսադաշտը Depot քարտեզում։ Առաջին խաղացողը դուրս է գալիս մինչև քարտեզի բեռնումն ավարտվի։'],
+ ['before','Նոր սենյակ','Երկու խաղացողներն արդեն նոր սենյակում են։ Depot-ի պատասխանը դեռ ճանապարհին է։'],
+ ['after','Ուշացած պատասխան','Depot-ի պատասխանը չփոխեց խաղի քարտեզն ու M4A4-ի տեսքը։ Այս կադրն արել ենք նոր սենյակի առաջին կրակոցից հետո։']
+];
+const scope=[
+ ['held','Մինչև ընդհատումը','Խաղացողը կքանստել է և նայում է AWP-ի նշանոցով։'],
+ ['back','Վերադարձ','Կապը վերականգնվեց։ Կքանիստն ու նշանառությունն անջատված են։'],
+ ['aim','Նշանառություն','Խաղացողը նորից միացրեց 3× նշանոցը։'],
+ ['knife','Վազք','Մեկ կրակոցից հետո խաղացողը վերցրեց դանակն ու վազեց։']
+];
+function draw(){
+ const {story,team,version,steps}=state;
+ const frames=story?scope:scenes;
+ const [tag,label,details]=frames[steps];
+ const color=team?'amber':'cyan';
+ document.documentElement.style.setProperty('--accent',team?'#ffc379':'#7ee5dc');
+ el('version').hidden=!!story;
+ el('world').textContent=story?'Harbor  /  AWP':(team?'Depot → Քեյփ Թաուն':'Depot → Երևան')+'  /  M4A4';
+ for(const [id,value] of Object.entries(state)){
+   Array.from(el(id).children).forEach((b,i)=>{
+     b.setAttribute('aria-pressed',String(i===value));
+     if(id==='steps'){
+       b.hidden=i>=frames.length;
+       b.textContent=frames[i]?.[1]||'';
+     }
+   });
+ }
+ const frame=el('frame');
+ frame.src=story?'aim-return/'+color+'-'+tag+'.jpg':'arena-'+(version?'end':'start')+'/'+color+'-'+tag+'.webp';
+ frame.alt=el('world').textContent+' · '+label;
+ el('caption').textContent=details;
+}
+for(const id of Object.keys(state)){
+ Array.from(el(id).children).forEach((b,i)=>b.addEventListener('click',()=>{
+   if(id==='story'&&state.story!==i)state.steps=i?1:2;
+   state[id]=i;
+   draw();
+ }));
+}
+draw();
+</script>
+</html>

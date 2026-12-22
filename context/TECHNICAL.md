@@ -29,7 +29,11 @@ To inspect a saved residential variant in an isolated game copy, run `python too
 
 ### Local player · 22 December 2026
 
-[Respite](../game/verification/arda-worlds/respite/README.md) is the current verified pair at `8ba28d5f7e31`. Use `--checkpoint respite` and `python -I -B game/qa/respite_check.py --port 5081`. Both ZIPs are at `../ARDA-Verified-8ba28d5/` on the build machine. Both loopback ports 5080 and 5081 serve `.local-check/respite/live`. Keep existing profiles. Follow START-HERE on another computer.
+[Switchyard](../game/verification/arda-worlds/switchyard/README.md) is the current verified pair at `728fa6ade146`. Use `--checkpoint switchyard` and `python -I -B game/qa/switchyard_check.py --port 5081`. Both archives are in `../ARDA-Verified-728fa6a/` on the build machine. Both loopback ports 5080 and 5081 serve `.local-check/switchyard/live`. Keep existing profiles. Follow START-HERE on another computer.
+
+[See the new room and the late map response](../game/verification/arda-worlds/switchyard/index.html). An open socket can have a server seat before the client processes its welcome. On Leave or the 10 second timeout, send the explicit normal close and clear only an attempted return or a joined seat. Before upgrade, a timeout preserves a prior reservation. Verify that an old room cannot reclaim focus or replay a shot. Real disconnects retain the existing hold policy.
+
+[Respite](../game/verification/arda-worlds/respite/README.md) was the previous verified pair at `8ba28d5f7e31`.
 
 [Compare return controls and seat deadlines](../game/verification/arda-worlds/respite/index.html). While checking a return before opening its socket, Cancel return aborts the attempt, invalidates delayed callbacks and retains the local seat proof. Keep the server's original 30 second deadline. After expiry the server can issue a fresh seat on the original team. With both browser stores denied, the live document remembers its seat, but navigating to sign-in loses the lobby draft.
 
