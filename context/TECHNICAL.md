@@ -29,6 +29,8 @@ To inspect a saved residential variant in an isolated game copy, run `python too
 
 ### Local player · 22 December 2026
 
+[Peer exit and held fire](../game/verification/arda-worlds/exitclock/README.md) adds timing checks for the same Map retry binaries. Run `python -I -B game/qa/exitclock_check.py --port 5081` for both checks. [Compare all twelve exits](../game/verification/arda-worlds/exitclock/index.html). Record the peer action, network arrival and delivery to the client separately when investigating intermittent fire. Preserve the two-shot baseline and both input age guards.
+
 [Map retry](../game/verification/arda-worlds/mapretry/README.md) is the current verified pair at `fefb406afd9c`. Use `--checkpoint mapretry` and `python -I -B game/qa/mapretry_check.py --port 5081`. The build machine keeps both archives in `../ARDA-Verified-fefb406/`. Both loopback ports 5080 and 5081 serve `.local-check/mapretry/live`. Keep existing profiles. Follow START-HERE on another computer.
 
 [Compare the focused buttons and the two arenas](../game/verification/arda-worlds/mapretry/index.html). When loading the arena fails after welcome, the browser already has a reservation for the player. Focus the visible Return to game action after disconnect so Enter includes the latest proof. Preserve the ordinary Join fallback when the player has no reservation. The original 30 second window applies after each disconnect.

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Վերջին կրակոցը</title>
+<style>
+:root{color-scheme:dark;--mint:#75ead4;--amber:#ffd07b;--muted:#a9c0c5;--line:#31454b}
+*{box-sizing:border-box}
+body{margin:0;color:#f0f5f6;background:#0d1619;font:16px/1.55 "Segoe UI",sans-serif}
+main{margin:auto;padding:24px 0 42px;width:min(1020px,92%)}
+header,footer,nav,.pair,.pick,.buttons,.row,.stats{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,nav,.pick,footer{justify-content:space-between}
+header{padding-bottom:16px;border-bottom:1px solid var(--line)}
+header,footer,figcaption{color:var(--muted);font-size:14px}
+header strong{color:var(--mint);font:900 italic 26px Arial;letter-spacing:3px}
+h1{margin:24px 0 6px;font-size:clamp(23px,4vw,35px);line-height:1.22}
+p{margin:0;color:var(--muted);max-width:81ch}
+nav{margin:20px 0 12px}
+button{border:1px solid #456169;color:inherit;background:transparent;padding:10px 13px;border-radius:6px;font:inherit;font-size:14px;cursor:pointer;min-height:44px}
+button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#0d1619;font-weight:600}
+button:hover{border-color:var(--mint)}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+a{color:var(--mint);text-underline-offset:4px}
+article{border-radius:10px;background:#17262a;padding:20px;margin:16px 0}
+.stats{gap:10px;align-items:stretch}
+.stats div{flex:1 1 130px;font-size:14px;color:var(--muted)}
+.stats b{color:#fff;font:600 28px/1.4 Consolas,monospace;display:block}
+#plot{border-top:1px solid var(--line);margin-top:15px;padding-top:16px}
+.row{margin:4px 0;gap:12px;font-size:14px}
+.row span{width:180px}
+.track{height:32px;position:relative;flex:1;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat;margin:0 15px}
+.mark{position:absolute;top:0;transform:translateX(-50%);font:13px/1.1 Consolas,monospace;color:var(--mint)}
+.mark:after{content:"";display:block;border-radius:50%;width:9px;height:9px;margin:-3px auto 0;background:currentColor}
+.amber{color:var(--amber)}
+#explain{margin:12px 0 0;color:#e7f2f2;font-size:15px}
+.pair{align-items:flex-start;gap:14px}
+figure{margin:0;flex:1;min-width:0}
+img{width:100%;max-height:328px;background:#17262a;object-fit:contain;display:block;border-radius:6px}
+figcaption{padding:6px 0}
+footer{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+@media(max-width:660px){
+  .pair{display:block}.row{display:block}.track{margin-top:6px}.row span{color:var(--muted)}
+  article{padding:14px}button{padding:9px;font-size:13px}
+  .stats{display:grid;grid-template-columns:1fr 1fr}.stats b{font-size:22px}
+  .stats div{font-size:13px}nav{gap:14px}.buttons{gap:6px}
+}
+</style>
+<main>
+<header><strong>ARDA</strong><span>Harbor &nbsp; / &nbsp; AK-47 &nbsp; / &nbsp; 22.12.2026</span></header>
+<h1>Երբ մյուս խաղացողը դուրս է գալիս</h1>
+<p>Խաղացողը սեղմած պահում է կրակելու կոճակը։ Մյուս խաղացողը դուրս է գալիս երկրորդ կամ երրորդ կրակոցից հետո։ Ժամանակները նշված են միլիվայրկյաններով՝ առաջին հպումից սկսած։</p>
+<nav aria-label="Փորձարկման պայմաններ">
+<div class="buttons" id="lane" role="group" aria-label="Բեռնվածություն">
+<button>Առանձին</button><button>Միաժամանակ</button>
+</div>
+<div class="buttons" id="team" role="group" aria-label="Թիմ">
+<button>Երկնագույն</button><button>Սաթագույն</button>
+</div>
+</nav>
+<div class="buttons" id="mode" role="group" aria-label="Ելքի պահ">
+<button>Երկրորդից հետո</button><button>Երրորդից հետո</button><button>Ուշացած պատասխան</button>
+</div>
+<article>
+<div class="stats">
+<div><b id="sent"></b>Ուղարկված հրաման</div>
+<div><b id="accepted"></b>Գրանցված կրակոց</div>
+<div><b id="ammo"></b>Մնացած փամփուշտ</div>
+<div><b id="post">0</b>Հրաման սպասելիս</div>
+</div>
+<div id="plot"></div>
+<p id="explain" aria-live="polite"></p>
+</article>
+<div class="pair">
+<figure><img id="held" alt="Կրակելու կոճակը սեղմած է"><figcaption>Երկրորդ կրակոցից հետո</figcaption></figure>
+<figure><img id="waiting" alt="Խաղը սպասում է մեկ այլ խաղացողի"><figcaption>Սպասման ռեժիմում</figcaption></figure>
+</div>
+<footer><a id="report" href="joint/leave/summary.json">Կապի տվյալները</a><a href="README.md">Փորձի նկարագրությունը</a></footer>
+</main>
+<script id="samples" type="application/json">[{"lane":"serial","side":"cyan","mode":"second","commands":[0,316],"shots":[107,318],"ammo":10,"leave":392,"arrival":397,"waiting":397},{"lane":"serial","side":"amber","mode":"second","commands":[0,269],"shots":[106,272],"ammo":10,"leave":361,"arrival":364,"waiting":364},{"lane":"serial","side":"cyan","mode":"third","commands":[0,301,623],"shots":[110,307,627],"ammo":9,"leave":698,"arrival":702,"waiting":702},{"lane":"serial","side":"amber","mode":"third","commands":[0,285,585],"shots":[109,288,590],"ammo":9,"leave":679,"arrival":683,"waiting":683},{"lane":"serial","side":"cyan","mode":"queued","commands":[0,284,589,976],"shots":[103,286,593],"ammo":9,"leave":950,"arrival":953,"waiting":982},{"lane":"serial","side":"amber","mode":"queued","commands":[0,304,603,1027],"shots":[107,310,606],"ammo":9,"leave":986,"arrival":993,"waiting":1032},{"lane":"joint","side":"cyan","mode":"second","commands":[0,281],"shots":[105,283],"ammo":10,"leave":358,"arrival":362,"waiting":362},{"lane":"joint","side":"amber","mode":"second","commands":[0,263],"shots":[104,264],"ammo":10,"leave":335,"arrival":337,"waiting":337},{"lane":"joint","side":"cyan","mode":"third","commands":[0,296,593],"shots":[104,298,594],"ammo":9,"leave":667,"arrival":670,"waiting":670},{"lane":"joint","side":"amber","mode":"third","commands":[0,301,602],"shots":[105,305,605],"ammo":9,"leave":695,"arrival":696,"waiting":696},{"lane":"joint","side":"cyan","mode":"queued","commands":[0,282,582,992],"shots":[108,284,583],"ammo":9,"leave":964,"arrival":968,"waiting":998},{"lane":"joint","side":"amber","mode":"queued","commands":[0,282,548,936],"shots":[106,284,549],"ammo":9,"leave":911,"arrival":914,"waiting":937}]</script>
+<script>
+const el=id=>document.getElementById(id);
+const samples=JSON.parse(el('samples').textContent);
+const state={lane:1,team:0,mode:2};
+function render(){
+ const lane=['serial','joint'][state.lane],side=['cyan','amber'][state.team],mode=['second','third','queued'][state.mode];
+ const d=samples.find(r=>r.lane===lane&&r.side===side&&r.mode===mode);
+ for(const [id,index] of Object.entries(state)){
+   [...el(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)));
+ }
+ el('sent').textContent=d.commands.length;
+ el('accepted').textContent=d.shots.length;
+ el('ammo').textContent=d.ammo+' / 12';
+ el('plot').replaceChildren();
+ function row(label,times,amber=false){
+   const box=document.createElement('div'),name=document.createElement('span'),track=document.createElement('div');
+   box.className='row';name.textContent=label;track.className='track';
+   for(const ms of times){
+     const dot=document.createElement('b');
+     dot.className='mark'+(amber?' amber':'');dot.textContent=ms;
+     dot.style.left=(ms/d.waiting*100)+'%';track.append(dot);
+   }
+   box.append(name,track);el('plot').append(box);
+ }
+ row('Հրամանն ուղարկվեց',d.commands);
+ row('Կրակոցը հաստատվեց',d.shots);
+ row('Մյուսը դուրս եկավ',[d.leave],true);
+ row('Պատասխանը հասավ',[d.arrival],true);
+ row('Սպասումը սկսվեց',[d.waiting],true);
+ el('explain').textContent=mode==='queued'?
+   'Փորձի համար պահեցինք սերվերի պատասխանները։ Խաղը չորրորդ հրամանն ուղարկեց մինչև սպասման ռեժիմի անցնելը։ Երկու խաղացողներն էլ տեսան երեք կրակոց։':
+   'Երկու խաղացողներն էլ տեսան նույն կրակոցները։ Սպասման ռեժիմի անցնելուց հետո խաղը կրակելու նոր հրաման չուղարկեց։';
+ const path=lane+'/leave/';
+ for(const tag of ['held','waiting'])el(tag).src=path+side+'-'+mode+'-'+tag+'.webp';
+ el('report').href=path+'summary.json';
+}
+for(const id of Object.keys(state)){
+ [...el(id).children].forEach((b,i)=>b.addEventListener('click',()=>{state[id]=i;render()}));
+}
+render();
+</script>
+</html>

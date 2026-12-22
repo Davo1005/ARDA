@@ -1,0 +1,408 @@
+{
+  "command": "game/qa/anchor_worlds.py",
+  "baseline": "Foldsignal for movement and Safestop for pursuits.",
+  "archive": "ARDA-local-web-fefb406afd9c.zip",
+  "extractedFilesMatched": 3153,
+  "worlds": 24,
+  "teams": [
+    "cyan",
+    "amber"
+  ],
+  "seatsPerTeam": 8,
+  "nativeHz": 60,
+  "spawnSeatsExposed": 0,
+  "paceUnits": "metres travelled in first second from rest",
+  "movingSight": {
+    "positions": 276480,
+    "samples": 2211840,
+    "visible": 596772
+  },
+  "wallContactsOnFixedVisits": 0,
+  "pursuitContacts": 6,
+  "deckRays": 96,
+  "coverChecks": 22,
+  "medianFirstSightSecondsRange": [
+    1.208,
+    10.917
+  ],
+  "medianFirstDeckSecondsRange": [
+    3.733,
+    16.733
+  ],
+  "firstDeckEntries": {
+    "cyan": 1486,
+    "amber": 1578,
+    "ties": 8
+  },
+  "maxRoomContactSeconds": 0.45,
+  "schedules": [
+    "10",
+    "20",
+    "30",
+    "45",
+    "60",
+    "90",
+    "120",
+    "144",
+    "240",
+    "mixed"
+  ],
+  "result": {
+    "archive": "57a2527dc0e1ed11895af4f40f94b3f8e7b471c6c1f1cb288edbec3bf4c0483f",
+    "server": "a2a1f5273c7d18940343514e6a76676c0304b00386ace31f98281cf222b925f3",
+    "movement": "91fd8b4dab868255e28a70ba64c09144e8fa1c452689a0fdf6e399c1b177d1d8",
+    "pursuits": "83ee608007db853d93ce3b02d82a2670ef3765703ecc9ddf12e5b353d3d1c6e6",
+    "starts": 384,
+    "spawnJumps": 3840,
+    "ramps": 1920,
+    "races": 3072,
+    "botVisits": 2368,
+    "cover": 150,
+    "routes": 286,
+    "sampledFrames": 196788,
+    "paces": {
+      "walk": 5.399999999999989,
+      "sprint": 7.223999999999982,
+      "crouch": 2.849999999999994,
+      "knifeSprint": 8.524319999999976
+    },
+    "saved": 98,
+    "walks": 22,
+    "rooms": 30,
+    "botPursuits": 384,
+    "contacts": [
+      {
+        "world": "observatory",
+        "seat": "A3",
+        "progress": 3,
+        "hz": 20
+      },
+      {
+        "world": "stockholm",
+        "seat": "C2",
+        "progress": 9,
+        "hz": 20
+      },
+      {
+        "world": "montreal",
+        "seat": "A1",
+        "progress": 3,
+        "hz": 20
+      },
+      {
+        "world": "montreal",
+        "seat": "A1",
+        "progress": 2,
+        "hz": 20
+      }
+    ],
+    "commit": "fefb406afd9c8c851a7f50d53cf88542a7260e94",
+    "runtimeSeconds": {
+      "movement": 110.539,
+      "bots": 17.93,
+      "total": 110.541
+    }
+  },
+  "columns": [
+    "world",
+    "sector",
+    "medianFirstSightSeconds",
+    "medianFirstDeckSeconds",
+    "cyanFirst",
+    "amberFirst",
+    "ties",
+    "cover",
+    "visits",
+    "meshBuildMs"
+  ],
+  "perWorld": [
+    [
+      "depot",
+      "Switchyard",
+      2.283,
+      3.983,
+      64,
+      64,
+      0,
+      12,
+      32,
+      11
+    ],
+    [
+      "observatory",
+      "Parallax",
+      4.867,
+      4.917,
+      63,
+      65,
+      0,
+      6,
+      48,
+      2.1
+    ],
+    [
+      "harbor",
+      "Breakwater",
+      2.15,
+      5.017,
+      63,
+      63,
+      2,
+      12,
+      64,
+      6.4
+    ],
+    [
+      "kiln-arcade",
+      "Kiln Arcade",
+      6.425,
+      10.7,
+      62,
+      66,
+      0,
+      6,
+      96,
+      9.7
+    ],
+    [
+      "rain-gardens",
+      "Rain Gardens",
+      4.075,
+      12.067,
+      64,
+      64,
+      0,
+      6,
+      80,
+      8.5
+    ],
+    [
+      "salt-archive",
+      "Salt Archive",
+      2.275,
+      6.867,
+      59,
+      68,
+      1,
+      9,
+      80,
+      16
+    ],
+    [
+      "tideglass-works",
+      "Tideglass Works",
+      3.225,
+      12.6,
+      56,
+      72,
+      0,
+      4,
+      80,
+      9.7
+    ],
+    [
+      "reedline-conservatory",
+      "Reedline Conservatory",
+      3.1,
+      11.4,
+      62,
+      66,
+      0,
+      4,
+      112,
+      10.9
+    ],
+    [
+      "opal-viaduct",
+      "Opal Viaduct",
+      4.767,
+      13.783,
+      64,
+      64,
+      0,
+      8,
+      144,
+      48.1
+    ],
+    [
+      "cinder-library",
+      "Cinder Library",
+      1.808,
+      6.2,
+      65,
+      62,
+      1,
+      5,
+      112,
+      7.1
+    ],
+    [
+      "saffron-tideworks",
+      "Saffron Tideworks",
+      2.15,
+      8.05,
+      60,
+      68,
+      0,
+      6,
+      96,
+      16.7
+    ],
+    [
+      "cloudbell-conservatory",
+      "Cloudbell Conservatory",
+      6.975,
+      16.733,
+      63,
+      65,
+      0,
+      4,
+      80,
+      8.4
+    ],
+    [
+      "kestrel-cableway",
+      "Kestrel Cableway",
+      2.2,
+      7.483,
+      56,
+      72,
+      0,
+      9,
+      80,
+      11.1
+    ],
+    [
+      "cape-town",
+      "Spindle Quay",
+      5.192,
+      12.067,
+      64,
+      64,
+      0,
+      2,
+      128,
+      20.5
+    ],
+    [
+      "gyumri",
+      "Coalclay",
+      8.642,
+      12.033,
+      49,
+      78,
+      1,
+      2,
+      80,
+      3.8
+    ],
+    [
+      "lisbon",
+      "Cerulean Lift",
+      2.558,
+      13.15,
+      63,
+      65,
+      0,
+      2,
+      144,
+      43.4
+    ],
+    [
+      "marrakesh",
+      "Dyer’s Cut",
+      10.917,
+      13.367,
+      63,
+      65,
+      0,
+      4,
+      128,
+      11.2
+    ],
+    [
+      "melbourne",
+      "Ink Junction",
+      5.15,
+      7.067,
+      63,
+      65,
+      0,
+      7,
+      144,
+      8.8
+    ],
+    [
+      "montreal",
+      "Frostwheel",
+      5.192,
+      6.483,
+      62,
+      66,
+      0,
+      2,
+      112,
+      11.8
+    ],
+    [
+      "rio-de-janeiro",
+      "Resonance",
+      2.283,
+      7.267,
+      63,
+      65,
+      0,
+      8,
+      112,
+      99.7
+    ],
+    [
+      "seoul",
+      "Glaze Circuit",
+      1.208,
+      14.633,
+      66,
+      59,
+      3,
+      11,
+      96,
+      11.4
+    ],
+    [
+      "stockholm",
+      "Rime Ferry",
+      3.4,
+      3.733,
+      64,
+      64,
+      0,
+      2,
+      80,
+      17.3
+    ],
+    [
+      "tokyo",
+      "Coil Market",
+      2.758,
+      7.683,
+      64,
+      64,
+      0,
+      9,
+      160,
+      48
+    ],
+    [
+      "yerevan",
+      "Rosevault",
+      2.025,
+      5.783,
+      64,
+      64,
+      0,
+      10,
+      80,
+      49.2
+    ]
+  ]
+}
