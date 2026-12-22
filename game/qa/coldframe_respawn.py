@@ -86,6 +86,16 @@ def exercise(actor, peer, delay, folder):
     actor.wait_for_timeout(700)
     actor.keyboard.up('ArrowRight')
     actor.mouse.move(710, 405)
+    # Include both the shot and the separate impact cue, even on the
+    # lethal frame where the target has already returned to the default slot.
+    for page in (actor, peer):
+        page.evaluate('''()=>{
+          window.impactLog=[];
+          addEventListener('prism:audio-cue', ({detail:d})=>{
+            const team=audit.state.players.find(p=>p.id===d.actorId)?.team;
+            impactLog.push([d.cue,team,d.slot,d.pulseSequence,d.spawnSequence]);
+          });
+        }''')
     actor.evaluate(WATCH)
     actor.wait_for_function('trace.frames.at(-1)?.[2]===1')
     actor.mouse.down(button='right')
@@ -142,7 +152,8 @@ def exercise(actor, peer, delay, folder):
                           "&&!audit.state.gunGame&&audit.state.roomConfig.mode==='casual'")
     return dict(team=team, delay=delay, lag=actor.evaluate('[Math.min(...qa.lag),Math.max(...qa.lag)]'),
                 before=before, damage=damage, held=held, heldMs=held_ms, released=released,
-                back=back, fresh=fresh, trace=trace, images=images, commands=commands)
+                back=back, fresh=fresh, trace=trace, images=images, commands=commands,
+                cues=[p.evaluate('impactLog') for p in (actor, peer)])
 
 
 def verify(data, folder):
@@ -171,6 +182,13 @@ def verify(data, folder):
         assert row['back'] == [awp(c, 1, 5), shooter(3), 1, 0]
         assert row['fresh'] == [awp(c, 2, 4), shooter(3), 1, 0]
         assert row['commands'] == [[['equip', 27], ['pulse', None]]*2, [['pulse', None]]*3]
+        # Older Coldframe receipts predate the event recorder.
+        if 'cues' in row:
+            opponent = 'amber' if team == 'cyan' else 'cyan'
+            expected = [['pulse', team, 27, 1, a]]
+            expected.extend([kind, opponent, 19, k, b] for k in (1, 2, 3) for kind in ('pulse', 'long-hit'))
+            expected.extend([['swap', team, 27, 1, c], ['pulse', team, 27, 2, c]])
+            assert row['cues'] == [expected, expected], row['cues']
         trace = row['trace']
         assert trace['blurs'] == trace['errors'] == 0
         assert trace['buttons'] == [['mousedown', a], ['keydown', a], ['keyup', c], ['mouseup', c],

@@ -29,6 +29,8 @@ To inspect a saved residential variant in an isolated game copy, run `python too
 
 ### Local player · 22 December 2026
 
+[Respawns and round changes](../game/verification/arda-worlds/newlife/README.md) cover the same installed Map retry pair. Run `python -I -B game/qa/newlife_check.py --port 5081` for this and the preceding checks. [Review the 36 captures](../game/verification/arda-worlds/newlife/index.html). The packaged assembly preserved weapon cadence through a defeat and cleared it for a new round. When measuring drift, record the position before the first new shot. M4A4 recoil alone moved the player 175 mm after that shot.
+
 [Delayed state recovery](../game/verification/arda-worlds/gapreset/README.md) checks the same player archive. Run `python -I -B game/qa/gapreset_check.py --port 5081` for the package, peer exit and stale control checks. [Review the 36 captures](../game/verification/arda-worlds/gapreset/index.html). In Harbor, use the open lane with Shift + D or the right half of the stick so cover cannot mask a failed movement timeout. The knife trial also pauses frame callbacks. Keep the 500 ms client guard and the 650 ms server lifetime separate.
 
 [Peer exit and held fire](../game/verification/arda-worlds/exitclock/README.md) adds timing checks for the same Map retry binaries. Run `python -I -B game/qa/exitclock_check.py --port 5081` for both checks. [Compare all twelve exits](../game/verification/arda-worlds/exitclock/index.html). Record the peer action, network arrival and delivery to the client separately when investigating intermittent fire. Preserve the two-shot baseline and both input age guards.

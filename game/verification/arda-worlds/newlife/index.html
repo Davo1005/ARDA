@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDA · Ռաունդի սկիզբն ու վերադարձը խաղ</title>
+<style>
+:root{color-scheme:dark;--mint:#75ead4;--amber:#ffd07b;--muted:#a9c0c5;--line:#31454b}
+*{box-sizing:border-box}
+body{margin:0;color:#f0f5f6;background:#0d1619;font:16px/1.55 "Segoe UI",sans-serif}
+main{margin:auto;padding:24px 0 42px;width:min(1180px,92%)}
+header,footer,nav,.pair,.buttons{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,nav,footer{justify-content:space-between}
+header{padding-bottom:16px;border-bottom:1px solid var(--line)}
+header,footer,figcaption{color:var(--muted);font-size:14px}
+header strong{color:var(--mint);font:900 italic 26px Arial;letter-spacing:3px}
+h1{margin:24px 0 6px;font-size:clamp(23px,4vw,35px);line-height:1.22}
+p{margin:0;color:var(--muted);max-width:81ch}
+nav{margin:20px 0 12px}
+button{border:1px solid #456169;color:inherit;background:transparent;padding:10px 13px;border-radius:6px;font:inherit;font-size:14px;cursor:pointer;min-height:44px}
+button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#0d1619;font-weight:600}
+button:hover{border-color:var(--mint)}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+a{color:var(--mint);text-underline-offset:4px}
+article{border-radius:10px;background:#17262a;padding:20px;margin:16px 0}
+
+
+
+article{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+#badge{font:600 20px/1.35 'Segoe UI',sans-serif;color:var(--mint)}
+#mode{display:grid;grid-template-columns:repeat(3,1fr)}
+@media(max-width:745px){#mode{grid-template-columns:1fr 1fr}}
+
+#explain{flex:2 1 410px;color:#e7f2f2}
+#mode{margin-top:14px}
+.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+figure{margin:0}
+img{width:100%;height:clamp(160px,20vw,296px);background:#090f10;object-fit:contain;display:block;border-radius:6px}
+figcaption{padding:8px 0}
+figcaption b{color:var(--mint);padding-right:6px}
+footer{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+@media(max-width:745px){
+ .pair{grid-template-columns:1fr}img{height:auto;max-height:380px}
+ article{padding:14px;gap:12px}
+ button{padding:9px;font-size:13px}
+ .buttons{gap:6px}
+ nav{align-items:flex-start;gap:12px}
+}
+</style>
+<main>
+<header><strong>ARDA</strong><span>22.12.2026 &nbsp; / &nbsp; fefb406afd9c</span></header>
+<h1>Երբ խաղացողը վերադառնում է խաղ</h1>
+<p>Փորձեցինք՝ ինչ է լինում, երբ խաղացողը պարտվելուց հետո կամ հաջորդ ռաունդի սկզբին դեռ սեղմած է պահում կրակի կամ շարժման կոճակը։ Ընտրիր թիմն ու փորձը, որ տեսնես երեք պահերը։</p>
+<nav aria-label="Թիմի ընտրություն">
+ <div id="team" class="buttons" role="group" aria-label="Թիմ">
+  <button data-key="cyan">Երկնագույն</button><button data-key="amber">Սաթագույն</button>
+ </div>
+ <strong>Depot · Casual</strong>
+</nav>
+<div id="mode" class="buttons" role="group" aria-label="Փորձ">
+ <button data-key="scope">Վերադարձ · AWP</button><button data-key="keyboard-27">AWP · ստեղնաշար</button><button data-key="touch-27">AWP · հպում</button>
+ <button data-key="fire">Վերադարձ · M4A4</button><button data-key="keyboard-19">M4A4 · ստեղնաշար</button><button data-key="touch-19">M4A4 · հպում</button>
+</div>
+<section aria-live="polite" aria-atomic="true">
+ <article><strong id="badge"></strong><p id="explain"></p></article>
+ <div class="pair">
+  <figure><a><img alt=""></a><figcaption><b>01</b><span></span></figcaption></figure>
+  <figure><a><img alt=""></a><figcaption><b>02</b><span></span></figcaption></figure>
+  <figure><a><img alt=""></a><figcaption><b>03</b><span></span></figcaption></figure>
+ </div>
+</section>
+<footer><span>Երկու խաղացող · 12 փորձ · 36 կադր</span><a href="README.md">Ստուգումների տվյալներ</a><a href="../gapreset/index.html">Կապի ուշացում</a></footer>
+</main>
+<script id="samples" type="application/json">[{"team":"cyan","mode":"scope","ammo":[[4,10],[12,24],[5,10]],"paths":["scope/cyan-0-scoped.webp","scope/cyan-0-respawn.webp","scope/cyan-0-fresh.webp"]},{"team":"amber","mode":"scope","ammo":[[4,10],[12,24],[5,10]],"paths":["scope/amber-160-scoped.webp","scope/amber-160-respawn.webp","scope/amber-160-fresh.webp"]},{"team":"cyan","mode":"fire","ammo":[[11,24],[12,24],[11,24]],"paths":["fire/cyan-before.webp","fire/cyan-after.webp","fire/cyan-fresh.webp"]},{"team":"amber","mode":"fire","ammo":[[11,24],[12,24],[11,24]],"paths":["fire/amber-before.webp","fire/amber-after.webp","fire/amber-fresh.webp"]},{"team":"amber","mode":"keyboard-27","ammo":[[4,10],[12,24],[11,24]],"paths":["round/amber-keyboard-27-before.webp","round/amber-keyboard-27-after.webp","round/amber-keyboard-27-fresh.webp"]},{"team":"amber","mode":"touch-19","ammo":[[9,24],[12,24],[11,24]],"paths":["round/amber-touch-19-before.webp","round/amber-touch-19-after.webp","round/amber-touch-19-fresh.webp"]},{"team":"amber","mode":"touch-27","ammo":[[4,10],[12,24],[11,24]],"paths":["round/amber-touch-27-before.webp","round/amber-touch-27-after.webp","round/amber-touch-27-fresh.webp"]},{"team":"amber","mode":"keyboard-19","ammo":[[9,24],[12,24],[11,24]],"paths":["round/amber-keyboard-19-before.webp","round/amber-keyboard-19-after.webp","round/amber-keyboard-19-fresh.webp"]},{"team":"cyan","mode":"keyboard-27","ammo":[[4,10],[12,24],[11,24]],"paths":["round/cyan-keyboard-27-before.webp","round/cyan-keyboard-27-after.webp","round/cyan-keyboard-27-fresh.webp"]},{"team":"cyan","mode":"touch-19","ammo":[[9,24],[12,24],[11,24]],"paths":["round/cyan-touch-19-before.webp","round/cyan-touch-19-after.webp","round/cyan-touch-19-fresh.webp"]},{"team":"cyan","mode":"touch-27","ammo":[[4,10],[12,24],[11,24]],"paths":["round/cyan-touch-27-before.webp","round/cyan-touch-27-after.webp","round/cyan-touch-27-fresh.webp"]},{"team":"cyan","mode":"keyboard-19","ammo":[[9,24],[12,24],[11,24]],"paths":["round/cyan-keyboard-19-before.webp","round/cyan-keyboard-19-after.webp","round/cyan-keyboard-19-fresh.webp"]}]</script>
+<script>
+const get=id=>document.getElementById(id);
+const rows=JSON.parse(get('samples').textContent);
+const choice={team:'cyan',mode:'scope'};
+function update(){
+ const {team,mode}=choice;
+ const row=rows.find(r=>r.team===team&&r.mode===mode);
+ for(const id of Object.keys(choice)){
+   for(const b of get(id).children)b.setAttribute('aria-pressed',b.dataset.key===choice[id]);
+ }
+ document.documentElement.style.setProperty('--mint',team==='cyan'?'#75ead4':'#ffd07b');
+ const round=mode.includes('-'), scoped=mode==='scope'||mode.endsWith('27');
+ get('badge').textContent=round?'Նոր ռաունդ':'Վերադարձ մեկնակետ';
+ const controls=mode.startsWith('touch')?'Մատները մնացին էկրանին։':'Shift, D ու Space ստեղները մնացին սեղմած։';
+ const stopped=scoped?'3× նշանառությունն անջատվեց։':'Ավտոմատ կրակը դադարեց։';
+ get('explain').textContent=round?
+   controls+' '+stopped+' Խաղացողը մնաց իր մեկնակետում։ Նոր սեղմումից հետո երկու խաղացողներն էլ գրանցեցին M4A4-ի մեկ կրակոց։':
+   scoped?'Խաղացողը սեղմած պահեց մկնիկի աջ կոճակն ու Space ստեղնը։ Վերադառնալիս նա ստացավ M4A4։ Նորից ընտրեց AWP-ն ու նշան բռնեց։ Վերջին կադրից հետո մեկ կրակոց արեց։':
+   'Խաղացողը պահեց A ու Space ստեղները։ Վերադառնալուց հետո նա տեղից չշարժվեց և չկրակեց։ Միայն նոր կրակոցի հետհարվածը նրան 17,5 սմ հետ տարավ։';
+ const captions=[scoped?'AWP · 3×':'M4A4 · կրակ','M4A4 · մեկնակետ',mode==='scope'?'AWP · նորից 3×':'M4A4 · նոր կրակոց'];
+ document.querySelectorAll('figure').forEach((figure,i)=>{
+   const img=figure.querySelector('img');
+   img.alt=captions[i]+' · '+row.ammo[i].join(' / ');
+   img.src=figure.querySelector('a').href=row.paths[i];
+   figure.querySelector('span').textContent=img.alt;
+ });
+}
+for(const id of Object.keys(choice)){
+ for(const b of get(id).children)b.onclick=()=>{choice[id]=b.dataset.key;update()};
+}
+update();
+</script>
+</html>
