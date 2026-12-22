@@ -2907,11 +2907,14 @@ manual.addEventListener("close",()=>{
   }
   manualOpener=null;
 });
-// Losing the tab moves focus to Resume while Fire can still be held.
-// A repeated Space or Enter must not activate the newly focused button.
-element("resume").addEventListener("keydown",event=>{
+// Tab switches and connection changes move focus while Fire can still be held.
+// Require a new press to resume, join, return or cancel a return.
+function ignoreHeldActivation(event) {
   if(event.repeat && (event.key===" " || event.key==="Enter"))event.preventDefault();
-});
+}
+for(const button of [element("resume"),element("join"),returnButton,cancelReturn]){
+  button.addEventListener("keydown",ignoreHeldActivation);
+}
 element("resume").addEventListener("click",resumeControls);
 window.addEventListener("blur",()=>{
   replayKeysDown.clear();
