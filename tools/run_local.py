@@ -66,6 +66,28 @@ def prepare_preview(name, entry, integrated, directory):
     return directory / PROJECT
 
 
+def local_environment(data, isolated):
+    if isolated:
+        # A hosting shell can redirect Ranked and Moderation independently of
+        # ECONOMY_DB_PATH. Keep the OS profile for data protection and SDK caches,
+        # but leave owner, hosting, mail and build overrides out of the test game.
+        keep = {
+            "SystemRoot", "WINDIR", "SystemDrive", "ComSpec", "PATH", "PATHEXT",
+            "ProgramFiles", "ProgramFiles(x86)", "ProgramW6432", "USERPROFILE",
+            "APPDATA", "LOCALAPPDATA", "HOME", "XDG_DATA_HOME", "XDG_CONFIG_HOME",
+            "XDG_CACHE_HOME", "TEMP", "TMP", "TMPDIR", "LANG", "LC_ALL", "TZ",
+            "LD_LIBRARY_PATH", "DOTNET_ROOT", "DOTNET_ROOT_X64", "DOTNET_ROOT_ARM64",
+            "DOTNET_CLI_HOME", "NUGET_PACKAGES", "DOTNET_NOLOGO", "DOTNET_CLI_UI_LANGUAGE",
+            "DOTNET_CLI_TELEMETRY_OPTOUT", "DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE",
+        }
+        environment = {key: os.environ[key] for key in keep if key in os.environ}
+    else:
+        environment = os.environ.copy()
+    environment.update(Identity__Mail__Mode="Loopback", ECONOMY_DB_PATH=str(data/"economy.sqlite3"),
+                       SOCIAL_DB_PATH=str(data/"social.json"))
+    return environment
+
+
 def configure_sqlite(environment, directory):
     if sys.platform == "win32":
         return
@@ -96,7 +118,7 @@ def main():
     mode.add_argument("--city-draft", choices=sorted(entries), help="Preview one saved house in a temporary game copy.")
     mode.add_argument("--check-drafts", action="store_true", help="Check saved files against the release and exit.")
     parser.add_argument("--port", type=int, default=5080)
-    parser.add_argument("--data-dir", type=Path, help="Use a separate directory for this copy's local accounts.")
+    parser.add_argument("--data-dir", type=Path, help="Isolate local game stores and ignore hosting settings for this run.")
     args = parser.parse_args()
     if args.check_drafts:
         count = sum(len(list(draft_files(name, entry, integrated[entry["city"]]))) for name, entry in entries.items())
@@ -109,9 +131,7 @@ def main():
     default_data = Path(os.environ.get("LOCALAPPDATA") or os.environ.get("XDG_DATA_HOME") or Path.home()/".local/share")
     data = (args.data_dir or default_data/"ARDA"/"local-game").expanduser().resolve()
     data.mkdir(parents=True, exist_ok=True)
-    environment = os.environ.copy()
-    environment.update(Identity__Mail__Mode="Loopback", ECONOMY_DB_PATH=str(data/"economy.sqlite3"),
-                       SOCIAL_DB_PATH=str(data/"social.json"))
+    environment = local_environment(data, isolated=args.data_dir is not None)
     with tempfile.TemporaryDirectory(prefix="arda-game-") as scratch:
         directory = Path(scratch)
         configure_sqlite(environment, directory)

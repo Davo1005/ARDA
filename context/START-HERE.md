@@ -2,7 +2,19 @@
 
 ## Սկսել ուրիշ համակարգչում
 
-Տեղադրիր Git, .NET 10 **SDK** և Python 3.10 կամ ավելի նոր տարբերակ։ Windows-ում բացիր PowerShell-ը այն պանակում, որտեղ ուզում ես պահել նախագիծը։ Առաջին անգամ գործարկիր հետևյալ հրամանները։
+Տեղադրիր Git, .NET 10 **SDK** և Python 3.10 կամ ավելի նոր տարբերակ։ Windows-ում բացիր PowerShell-ը այն պանակում, որտեղ ուզում ես պահել նախագիծը։ Խաղը փորձելու համար նախ ներբեռնիր խաղի ֆայլերը, գներն ու պահպանված տները։ Նախորդ ստուգումների նկարները կարող ես ներբեռնել հետո։
+
+```powershell
+git clone --filter=blob:none --sparse --branch main --single-branch https://github.com/Davo1005/ARDA.git
+Set-Location ARDA
+git sparse-checkout set tools context finance game/work/full-game/PrismYard.Server
+python tools/run_local.py --check-drafts
+python tools/run_local.py --port 5081
+```
+
+Բացիր [խաղը](http://127.0.0.1:5081/)։ Եթե հետո պետք լինեն նաև թիմի ֆայլերը, առաջադրանքներն ու ստուգումները, նույն պանակում գործարկիր `git sparse-checkout disable`։ Դա կներբեռնի նաև նկարների մեծ արխիվը։ Երկրորդ պատճեն պետք չէ։
+
+Ամբողջ նախագիծը միանգամից ստանալու համար նոր պանակում գործարկիր հետևյալ հրամանները։
 
 ```powershell
 git clone --branch main https://github.com/Davo1005/ARDA.git
