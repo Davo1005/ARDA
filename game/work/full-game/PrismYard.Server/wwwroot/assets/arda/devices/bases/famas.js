@@ -3,10 +3,12 @@ import { exterior, grip, shape } from "./exterior.js";
 import { aperture, bevel, hood, mark, pin, sleeve, steel, stroke, top, heel } from "./service-detail.js";
 
 const art=exterior("famas",{
-  ...steel, skinPanel:"#45484e", skinTrim:"#595e64", skinFront:"#272a30",
-  polymer:"#393c43", graphite:"#171a1e", alloy:"#585d64", lip:"#747a81",
-  cast:"#474e55", nickel:"#b4b7b8", metal:"#464d57", inset:"#272a30", brushed:"#848993",
-  polymerShade:"#191a1f", polymerHighlight:"#555962", reddot:"#bd5e3f"
+  ...steel, skinPanel:"#595b5c", skinTrim:"#606365", skinFront:"#24272b",
+  polymer:"#46484c", graphite:"#202327", alloy:"#696c6d", lip:"#858785",
+  cast:"#585e61", nickel:"#c2c5bf", metal:"#535b63", inset:"#34383d", brushed:"#939896",
+  polymerShade:"#21252b", polymerHighlight:"#62666a", reddot:"#db6237",
+  parkerized:"#63696e", flute:"#3e4448", heelShade:"#303439", charcoal:"#1a1d22",
+  warmSteel:"#928d83", phosphate:"#71777d"
 });
 
 // A square heel, a recessed upper lip and the short bullpup magazine.
@@ -18,8 +20,8 @@ bevel(art,[[-34,-1.7,9.52,2.82,.73],[-32.17,-1.58,10.09,3.11,.84],
 bevel(art,[[-35.27,-1.48,9.43,2.84,.84],[-34.71,-2.08,9.91,3.27,.91],
   [-33.44,-1.91,10.12,3.3,.85]],"rubber","graphite");
 for (let i=0;i<6;i++) stroke(art,3.32,"metal",.14,[[-34.6,-.88+i*1.7],[-33.7,-.71+i*1.7]]);
-bevel(art,[[-32.61,8.95,9.89,3.02,.39],[-31.52,8.72,11.69,3.31,.81],
-  [-20.91,8.76,11.69,3.33,.73],[-18.42,9.06,10.6,3.15,.54]],"graphite","inset");
+bevel(art,[[-32.25,9.32,10.18,3.13,.3],[-31.18,9.29,11.79,3.48,.68],
+  [-21.33,9.26,11.79,3.49,.7],[-18.48,9.33,10.23,3.26,.29]],"heelShade","inset");
 stroke(art,3.36,"seam",.34,[[-31.54,8.89],[-20.6,8.99],[-17,8.7]]);
 stroke(art,3.37,"lip",.12,[[-31.09,10.66],[-21.16,10.66]]);
 mark(art,3.34,"inset",[[-31.78,6.79],[-25.77,6.77],[-24.27,5.15],[-30.88,4.94]]);
@@ -27,15 +29,31 @@ stroke(art,3.35,"seam",.31,[[-26.2,1.44],[-25.48,6.85],[-25.6,8.65]]);
 for (const [z,y,r] of [[-30.54,3.21,.63],[-23.81,4.81,.49],[-11.38,3.76,.46],
   [-5.43,5.3,.68],[-1.53,6,.32],[11.15,5.91,.48],[23.64,6.46,.41]]) pin(art,3.41,z,y,r);
 
-shape(art,[[-19.21,2.71],[-11.15,2.72],[-10.93,-10.2],[-11.56,-10.68],
-  [-18.96,-10.68]],4.71,"alloy","graphite");
-for (let i=0;i<4;i++) {
-  const z=-18.4+i*1.97;
-  mark(art,2.38,"graphite",[[z,1.82],[z+.95,1.82],[z+1.11,-9.43],[z+.14,-9.43]]);
-  stroke(art,2.4,"lip",.18,[[z+1.04,1.12],[z+1.22,-9.37]]);
+// The pressed ribs, folded lip and shoe travel as a single layer. Leave
+// the deep shadow at the mouth of the well on the fixed receiver.
+const magazineStart=art.mesh.faces.length;
+shape(art,[[-19.18,1.69],[-11.21,1.66],[-10.01,-10.08],[-10.34,-10.63],
+  [-17.86,-11.37]],4.62,"parkerized","flute");
+for(let i=0;i<4;i++){
+  const z=-18.57+i*1.85, end=-10.15+i*.18;
+  mark(art,2.34,"flute",[[z,.93],[z+.25,1.25],[z+.93,1.25],[z+1.19,.93],
+    [z+2.24,end+.27],[z+2,end],[z+1.37,end-.05],[z+1.12,end+.21]]);
+  stroke(art,2.36,"heelShade",.24,[[z+.09,.86],[z+1.19,end+.37]]);
+  stroke(art,2.37,"lip",.17,[[z+1.24,.93],[z+2.31,end+.21],[z+2.06,end-.09]]);
 }
-bevel(art,[[-19.13,-11.04,-10.04,2.6,.23],[-10.84,-11.04,-10.04,2.6,.23]],"inset","bevel");
-bevel(art,[[-20.21,1.06,3.18,3.08,.3],[-10.23,1.19,3.34,3.13,.36]],"polymer");
+for(const side of [-1,1]){
+  shape(art,[[-17.91,-10.33],[-10.06,-9.57],[-9.88,-10.42],[-17.97,-11.27]],
+    .32,"flute","lip",2.29*side);
+}
+shape(art,[[-18.09,-10.77],[-9.87,-9.96],[-9.74,-10.63],[-10,-10.93],
+  [-18.1,-11.78]],5.11,"heelShade","graphite");
+stroke(art,2.57,"phosphate",.18,[[-17.87,-10.95],[-10.07,-10.19]]);
+stroke(art,2.57,"warmSteel",.1,[[-13.47,-10.51],[-10.18,-10.19]]);
+for(const panel of art.mesh.faces.slice(magazineStart))panel.magazine=true;
+
+bevel(art,[[-20.28,.91,2.76,3.31,.33],[-10.26,1.04,2.88,3.41,.36]],"polymer");
+stroke(art,3.43,"graphite",.38,[[-20.12,1.51],[-10.47,1.62]]);
+stroke(art,3.45,"lip",.14,[[-20.19,1.81],[-10.32,1.92]]);
 shape(art,[[-10.91,1.87],[-9.11,1.94],[-8.86,.27],[-9.27,-.27],[-10.44,-.2]],3.21,"metal","seam");
 grip(art,[[-10.2,-4.08,2.61,2.01],[-9.48,-4.17,2.89,2.27,"graphite"],
   [-8.98,-4.17,2.82,2.26,"metal"],[-7.71,-4.04,2.52,2.26],
@@ -67,10 +85,11 @@ pin(art,3.81,-2.26,8.87,.77);
 stroke(art,3.72,"lip",.14,[[-1.01,9.16],[21.55,9.27]]);
 for (let i=0;i<7;i++) {
   const z=5.26+i*2.55, x=3.33-Math.max(0,i-3)*.059;
-  mark(art,x,"seam",[[z,6.01],[z+.52,7.62],[z+1.84,7.62],[z+1.46,6.01]]);
-  stroke(art,x+.02,"lip",.15,[[z,5.92],[z+1.47,5.92],[z+1.91,7.6]]);
-  shape(art,[[z,3.86],[z+.41,2.89],[z+1.36,2.96],[z+2,4.02],[z+1.61,4.77],
-    [z,4.77]],5.74,"polymer","graphite");
+  mark(art,x,"seam",[[z,6.01],[z+.53,7.35],[z+1.75,7.35],[z+1.46,6.01]]);
+  stroke(art,x+.02,"lip",.15,[[z,5.92],[z+1.47,5.92],[z+1.81,7.37]]);
+  shape(art,[[z-.33,4.18],[z+.1,3.74],[z+.27,3.25],[z+.6,3.04],
+    [z+1.33,3.06],[z+1.61,3.36],[z+1.77,3.88],[z+2.22,4.17],[z+2.22,4.84],
+    [z-.33,4.84]],6.09,"inset","graphite");
 }
 
 // High open carry arch. Twin raised rails run back to the rear sight.
@@ -106,7 +125,7 @@ heel(art,-35.31,-1.04,9,1.97);
 top(art,19.79,"recess",[[-13.05,-1.04],[19.97,-1.04],[19.97,1.04],[-13.05,1.04]]);
 for (const sign of [-1,1]) {
   top(art,19.81,"metal",[[-13.11,sign*1.02],[19.81,sign*1.02],[19.81,sign*.92],[-13.11,sign*.92]]);
-  top(art,11.73,"alloy",[[-31.1,sign*1.64],[-22.72,sign*1.64],[-22.72,sign*1.53],[-31.1,sign*1.53]]);
+  top(art,11.825,"alloy",[[-31.1,sign*1.64],[-22.72,sign*1.64],[-22.72,sign*1.53],[-31.1,sign*1.53]]);
 }
 for (const z of [-11.27,16.74]) {
   bevel(art,[[z,19.68,20.11,1.02,.13],[z+.8,19.68,20.11,1.02,.13]],"graphite");
@@ -147,7 +166,7 @@ for(const sign of [-1,1]){
     [18.1,sign*1.89],[-13.46,sign*1.81]]);
   top(art,10.633,"recess",[[-13.54,sign*1.5],[18.94,sign*1.62],
     [18.1,sign*.66],[-13.37,sign*.61]]);
-  top(art,11.755,"seam",[[-31.14,sign*2.15],[-21.17,sign*2.26],
+  top(art,11.841,"seam",[[-31.14,sign*2.15],[-21.17,sign*2.26],
     [-21.46,sign*1.78],[-31.32,sign*1.76]]);
 }
 // The narrow upper lip sweeps down at either end of the handle.
@@ -194,14 +213,14 @@ for(let i=0;i<6;i++){
 }
 pin(art,3.49,-18.14,7.78,.44);
 for(const z of [-26.24,-25.21,-24.18,-23.15,-22.12])
-  top(art,11.761,"inset",[[z,-1.4],[z+.59,-1.4],[z+.69,1.4],[z+.13,1.4]]);
+  top(art,11.849,"inset",[[z,-1.4],[z+.59,-1.4],[z+.69,1.4],[z+.13,1.4]]);
 stroke(art,.98,"lip",.13,[[.62,-8.85],[4.46,-7.49],[9.54,2.44]]);
 stroke(art,.86,"lip",.24,[[7.13,10.12],[6.01,13.53],[4.65,14.54]]);
 stroke(art,.86,"graphite",.41,[[5.8,10.26],[5.57,13.16]]);
 
 for(let i=0;i<5;i++){
   const z=-26.24+i*1.03;
-  top(art,11.777,"metal",[[z,-1.4],[z+.13,-1.4],[z+.26,1.4],[z+.13,1.4]]);
+  top(art,11.865,"metal",[[z,-1.4],[z+.13,-1.4],[z+.26,1.4],[z+.13,1.4]]);
 }
 stroke(art,2.27,"metal",.22,[[20.86,16.34],[21.92,11.91]]);
 stroke(art,2.28,"lip",.15,[[20.99,16.57],[22.09,12.16]]);
@@ -210,4 +229,50 @@ for(let i=0;i<5;i++){
   stroke(art,2.274,"alloy",.083,[[z,-7.88+i*.92],[z+.87,-7.71+i*.92]]);
 }
 
+// Light on the folded sight channel and satin edge of the arch.
+for(const side of [-1,1]){
+  top(art,20.211,"lip",[[-17.96,side*1.39],[20.19,side*1.39],
+    [20.53,side*1.29],[-18.11,side*1.29]]);
+  shape(art,[[-18.36,19.77],[-17.34,20.94],[-16.21,21.32],[-14.4,21.32],
+    [-13.57,20.46],[-11.45,19.79]],.39,"inset","lip",side*1.59);
+}
+stroke(art,2.37,"charcoal",.24,[[-13.68,18.37],[16.66,18.37],[19.44,18.06]]);
+stroke(art,2.38,"lip",.11,[[-13.66,18.19],[16.64,18.19]]);
+stroke(art,2.39,"brushed",.09,[[-12.53,16.66],[-6.56,16.66]]);
+for(const [z,y] of [[-19.11,15.1],[22.52,14.93]]){
+  stroke(art,2.34,"polymerShade",.46,[[z-.34,y-1.31],[z,y+1.19]]);
+  stroke(art,2.35,"lip",.12,[[z-.05,y-1.31],[z+.28,y+1.19]]);
+}
+// A stepped cheek rest, sling recess and broken-in seam on the stock.
+stroke(art,3.52,"graphite",.3,[[-31.91,9.61],[-21.17,9.61],[-19.04,9.77]]);
+stroke(art,3.55,"lip",.13,[[-31.17,11.04],[-22.17,11.04],[-20.07,10.32]]);
+stroke(art,3.57,"phosphate",.09,[[-31.47,9.88],[-23.2,9.88]]);
+mark(art,3.42,"charcoal",[[-31.59,6.49],[-31.11,6.96],[-27.75,6.94],
+  [-27.19,6.41],[-27.19,5.52],[-27.63,5.07],[-31.12,5.06],[-31.59,5.58]]);
+stroke(art,3.46,"warmSteel",.19,[[-31.5,5.55],[-31.1,5.03],[-27.61,5.03],[-27.2,5.52]]);
+stroke(art,3.51,"nickel",.11,[[-30.93,5.07],[-29.79,5.07]]);
+stroke(art,3.53,"lip",.24,[[-30.94,6.03],[-27.91,6.03]]);
+stroke(art,3.44,"polymerHighlight",.19,[[-32.32,-.55],[-24.61,1.37],[-20.19,2.42]]);
+stroke(art,3.46,"lip",.12,[[-32.21,-.48],[-27.35,.76]]);
+stroke(art,3.45,"polymerShade",.21,[[-32.78,2.36],[-32.71,8.71]]);
+stroke(art,3.46,"polymerHighlight",.12,[[-32.51,2.29],[-32.46,8.52]]);
+// Folded steel inside the port and a ribbed tab catch the key light.
+mark(art,3.47,"flute",[[-16.42,7.83],[-15.72,8.16],[-7.08,8.17],[-6.46,7.84],
+  [-6.49,6.84],[-15.78,6.84],[-16.42,7.16]]);
+stroke(art,3.5,"brushed",.16,[[-15.77,8.01],[-7.01,8.01]]);
+stroke(art,3.51,"charcoal",.24,[[-15.82,6.78],[-7.27,6.78]]);
+stroke(art,3.52,"nickel",.09,[[-15.42,7.97],[-12.72,7.97]]);
+for(let i=0;i<5;i++){
+  const z=-10.27+i*.57;
+  stroke(art,3.52,"charcoal",.26,[[z,7.03],[z+.23,7.91]]);
+  stroke(art,3.54,"phosphate",.13,[[z+.22,7.04],[z+.4,7.87]]);
+}
+for(let i=0;i<7;i++){
+  const z=5.26+i*2.55;
+  stroke(art,3.1,"polymerHighlight",.15,[[z+.19,3.53],[z+.55,3.21],[z+1.15,3.21]]);
+  stroke(art,3.75,"brushed",.105,[[z+.15,9.18],[z+.73,9.18]]);
+}
+for(const z of [31.77,32.9,34.03,35.16]){
+  sleeve(art,7.61,[[z,1.08],[z+.29,1.08]],"inset","lip",12);
+}
 export default art;

@@ -11,7 +11,7 @@ const scatter = {kick: 1, settle: 235, draw: 225, tilt: .16};
 const scoped = {kick: .84, settle: 240, draw: 240, tilt: .13};
 const handling = new Map([
   [18,sidearm], [19,rifle], [20,heavy], [21,scatter], [22,{...rifle, tilt:.205}], [23,heavy],
-  [24,compact], [25,tec9], [26,compact], [27,scoped], [28,compact], [29,rifle],
+  [24,compact], [25,tec9], [26,compact], [27,scoped], [28,compact], [29,{...rifle, tilt:.175}],
   [30,rifle], [31,sidearm], [32,compact], [33,rifle], [34,compact]
 ]);
 
@@ -38,6 +38,7 @@ const reloadPaths = new Map([
   [25,{gripX:-.058, gripY:-.043, travelX:-.178, travelY:.182, lift:.157}],
   [26,{gripX:.079, gripY:.146, travelX:-.132, travelY:.398}],
   [27,{gripX:.118, gripY:.169, travelX:-.15, travelY:.38}],
+  [29,{gripX:.345, gripY:.307, travelX:-.176, travelY:.197, lift:.182}],
   [30,{gripX:.104, gripY:.165, travelX:-.154, travelY:.417}],
   [33,{gripX:.105, gripY:.172, travelX:-.18, travelY:.43}]
 ]);

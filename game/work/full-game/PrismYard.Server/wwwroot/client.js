@@ -1841,7 +1841,7 @@ function send(packet) {
   // A ready shot can reach the server before its receipt reaches this screen.
   // Offer one explicit reload in socket order. Never predict the ammo count.
   if(packet.type==="pulse" && observed?.weaponReady && observed.longAmmo?.reserve>0 &&
-     observed.longAmmo.loaded===observed.longAmmo.capacity && !reloadButton.hidden){
+     observed.longAmmo.loaded===observed.longAmmo.capacity && !reloadButton.hidden && !reloadPendingUntil){
     openingShotUntil=performance.now()+pauseInputMs;
     reloadButton.setAttribute("aria-disabled","false");
   }
@@ -2433,6 +2433,7 @@ function applyState(state) {
   if(changed || respawned || previousPlayer?.activeSlot!==player.activeSlot ||
      previousPlayer?.equipSequence!==player.equipSequence){
     // Also catch authoritative weapon changes such as Gun Game progression.
+    reloadPendingUntil=0;
     forgetOpeningShot();
     weaponActions.cancelTouches();
     trigger.release();
@@ -3038,7 +3039,7 @@ reloadButton.className=element("use-device").className;
 reloadButton.setAttribute("aria-keyshortcuts","R");
 reloadButton.hidden=true;
 touchScope.after(reloadButton);
-let openingShotUntil=0;
+let openingShotUntil=0, reloadPendingUntil=0;
 function forgetOpeningShot(){
   if(!openingShotUntil)return;
   openingShotUntil=0;
@@ -3068,8 +3069,13 @@ function updateReloadControl(player,phase){
     reloadButton.setAttribute("aria-label",actionLabel+" · "+ammo.loaded+"/"+ammo.capacity+" loaded · "+ammo.reserve+" reserve · "+mode+accuracy);
   }
   const full=ammo.loaded>=ammo.capacity;
-  if(!full || ammo.reloading || performance.now()>=openingShotUntil)openingShotUntil=0;
-  const disabled=ammo.reloading || (full && !openingShotUntil) || ammo.reserve<=0;
+  const now=performance.now();
+  if(!full || ammo.reloading || now>=openingShotUntil)openingShotUntil=0;
+  // The shot-only snapshot can arrive between a reload request and its
+  // receipt. Wait for confirmation, but permit a retry on fresh state if
+  // the room never accepted the command.
+  if(ammo.reloading || now>=reloadPendingUntil)reloadPendingUntil=0;
+  const disabled=ammo.reloading || reloadPendingUntil>0 || (full && !openingShotUntil) || ammo.reserve<=0;
   if(disabled && reloadButton.getAttribute("aria-disabled")!=="true")weaponActions.cancelButton(reloadButton);
   reloadButton.setAttribute("aria-disabled",String(disabled));
 }
@@ -3082,8 +3088,11 @@ function reloadLongCell(){
   // A different finger or R may have used this reload first. Do not
   // let a pending release survive a complete magazine change.
   weaponActions.cancelButton(reloadButton);
-  forgetOpeningShot();
-  send({type:"reload"});
+  if(send({type:"reload"})){
+    openingShotUntil=0;
+    reloadPendingUntil=now+pauseInputMs;
+    reloadButton.setAttribute("aria-disabled","true");
+  }
 }
 function activateHudAction(action) {
   if(snapshot?.phase!=="playing" || manual.open || postRoundShop.open)return;

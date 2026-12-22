@@ -39,9 +39,9 @@ export function reloadImages(tool,{support,team,scale,slot}) {
     const faces=tool.mesh.faces.filter(f=>!!f.magazine===magazine);
     return {materials:tool.materials,mesh:{...tool.mesh,faces}};
   }
-  // The AUG magazine sits behind the firing hand, near the bottom-right
+  // A bullpup magazine sits behind the firing hand, near the bottom-right
   // of the projection. Keep the common origin and cover its whole silhouette.
-  const rear=slot===22;
+  const rear=slot===22 || slot===29;
   const magazineWidth=(rear ? .75 : .5)*scale;
   const magazineHeight=rear ? height-magazineTop*scale : .625*scale;
   return {
