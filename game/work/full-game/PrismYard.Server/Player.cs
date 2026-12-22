@@ -9,6 +9,7 @@ internal sealed class Player(string name, string team, string model = PlayerMode
     private double forward;
     private double strafe;
     private long? movementSampleMs;
+    private bool playerControlled;
     internal const int OutboxCapacity = 32;
     private PlayerOutbox messages = new(OutboxCapacity);
 
@@ -75,14 +76,15 @@ internal sealed class Player(string name, string team, string model = PlayerMode
     }
 
     public void SetInput(double newForward, double newStrafe, double yaw) =>
-        SetMovementInput(newForward, newStrafe, yaw, crouch: false, sprint: false);
+        SetMovementInput(newForward, newStrafe, yaw, crouch: false, sprint: false, seenTimeMs: null, fromPlayer: false);
 
     public void SetMovementInput(double newForward, double newStrafe, double yaw, bool crouch, bool sprint) =>
         SetMovementInput(newForward, newStrafe, yaw, crouch, sprint, null);
 
     internal void SetMovementInput(double newForward, double newStrafe, double yaw, bool crouch, bool sprint,
-        long? seenTimeMs)
+        long? seenTimeMs, bool fromPlayer = true)
     {
+        playerControlled = fromPlayer;
         movementSampleMs = seenTimeMs;
         Crouching = crouch;
         Sprinting = sprint && !crouch && (newForward != 0 || newStrafe != 0);
@@ -93,7 +95,7 @@ internal sealed class Player(string name, string team, string model = PlayerMode
 
     internal void ExpireMovement(long oldestSampleMs)
     {
-        if (movementSampleMs < oldestSampleMs) SetInput(0, 0, Yaw);
+        if (movementSampleMs < oldestSampleMs) SetMovementInput(0, 0, Yaw, crouch: false, sprint: false);
     }
 
     public void Move(double seconds, WorldDefinition world)
@@ -102,15 +104,12 @@ internal sealed class Player(string name, string team, string model = PlayerMode
         {
             throw new ArgumentOutOfRangeException(nameof(seconds), "Moving a player requires a nonnegative interval.");
         }
-        // Releasing sprint or crouching changes the target speed immediately.
-        // Residual velocity and even a slower crouched slide can still carry
-        // one axis past a corner before the other axis reaches its face.
+        // Keep player sweeps short during every stance and while braking.
+        // A single long axis sweep can miss a corner even at walking speed.
+        // Scripted bot routes use SetInput and keep their original timing.
         const double maxGroundStep = 1d / 60;
-        const double walkingLimit = MovementPhysics.WalkSpeed + 1e-8;
-        var (vx, vz) = movement.WalkVelocity;
-        var movingCrouched = Crouching && (forward != 0 || strafe != 0 || vx != 0 || vz != 0);
-        var splitGroundStep = world.Blocks.Count > 0 &&
-            (Sprinting || movingCrouched || vx * vx + vz * vz > walkingLimit * walkingLimit);
+        var moving = forward != 0 || strafe != 0 || movement.WalkVelocity != (0d, 0d);
+        var splitGroundStep = playerControlled && moving && world.Blocks.Count > 0;
         IsMoving = false;
         do
         {
