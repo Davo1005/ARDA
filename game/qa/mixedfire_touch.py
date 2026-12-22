@@ -339,7 +339,7 @@ def verify(data, folder):
     assert not re.search(r'https?://|wss?://|@|profileId|password|returnProof|resumeProof|cookie|token|MF-[0-9a-f]{8}',
                          json.dumps(data), re.I)
     # Pin each tested build as one unit. Reject mixing archives, manifests
-    # or server binaries between the baseline and the dry-fire fix.
+    # or server binaries across releases.
     packages = {
         'ffaa6249d13665f2de6cb28a7a40541199222574': (
             '632fc4df6f03bc902c47ab08688fb99fcca6f427972b5d8e7756b40e117847ef',
@@ -350,6 +350,11 @@ def verify(data, folder):
             '7c7eb99b81a4f8a823d1f1f07d964796c9204d7edd8f57832b9acdfae31d72f6',
             '6a4e15d301bbf685938c5f7607b6dc679afd535a290392acebd108e754d5eb0f',
             '155d43bfdf1c05250ed258be6368b7497d34d8f07196d342b329db57403f6c68',
+        ),
+        'a52b0945287a5b5097368ffa0b180135204a23a9': (
+            '8355f5b0704631f08688913fe6dff1c1a683ce4fc3cc1c34046d7be8ca6042f0',
+            '96c1a979822375f86fea27d14c06ffcf797c9d210076c9c4d9bbba4be3b4114d',
+            '69efc14eab7d39c0889dda16b33e9c788ecb94358a0acdf082cfb13493c294d7',
         ),
     }
     assert data['commit'] in packages

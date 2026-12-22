@@ -23,6 +23,9 @@ def reviewed_lobby(source_digest):
     lobby = json.loads(PRIOR.read_bytes())['lobbySha256']
     if source_digest == '10247fd1ca1c0bdc635616568e3638dcb13f2c89212b4cfbc94fb80ac340fe8a':
         lobby = 'd83d2f840a076942fcc5ec444b9b40c9a3a55a36d86663dfd4c559f393870ea4'
+    # Marchline adds only a passive knife label between the scope and beacon.
+    elif source_digest == '32df9c3178e7f924bdb9847450f5426f2b9335315b7dabaad2e475814d95fe79':
+        lobby = 'ad56ec0cfc9c4c3d8f106f4ea6184882691a977c263fcfba6bc981d1a9718495'
     return lobby
 
 

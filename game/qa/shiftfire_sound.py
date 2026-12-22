@@ -76,7 +76,9 @@ def trial(game, away, peer):
     game.wait('received.length===2')
     report=game.read('deliver()')
     game.wait(f'rival.pulseSequence==={n+2}')
-    peer.wait('mine.weaponReady')
+    # The observer can receive shot two before the shooter's own page.
+    # Only use a ready flag from the acknowledged second shot.
+    peer.wait(f'mine.pulseSequence==={n+2}&&mine.weaponReady')
     fire()
     game.wait(f'rival.pulseSequence==={n+3}')
     sleep(.15)
