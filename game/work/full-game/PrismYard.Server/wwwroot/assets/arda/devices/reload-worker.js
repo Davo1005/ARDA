@@ -22,6 +22,9 @@ async function reloadModel({slot,skinId}) {
     case 27:
       if (skinId==="awp") return (await import("./bases/awp.js")).default;
       return (await import("./finishes/awp/index.js")).getAwpFinish(skinId);
+    case 28:
+      if (skinId==="mp7") return (await import("./bases/mp7.js")).default;
+      return (await import("./finishes/mp7/index.js")).getMP7Finish(skinId);
     case 29:
       if (skinId==="famas") return (await import("./bases/famas.js")).default;
       return (await import("./finishes/famas/index.js")).getFAMASFinish(skinId);
