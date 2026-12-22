@@ -44,9 +44,12 @@ export function reloadImages(tool,{support,team,scale,slot}) {
   const rear=slot===22 || slot===29;
   const magazineWidth=(rear ? .75 : .5)*scale;
   const magazineHeight=rear ? height-magazineTop*scale : .625*scale;
+  // The upright MP7 grip puts the thumb beyond the usual long-gun crop
+  // while the hand moves toward the base of the grip.
+  const supportWidth=slot===28 ? .9375 : palmWidth;
   return {
     receiver:render([split(false),gloveRig(support,team,"right")]),
     magazine:camera.render([split(true)],.375*scale,magazineTop*scale,magazineWidth,magazineHeight),
-    support:render([gloveRig(support,team,"left")],(palmWidth-left)*scale)
+    support:render([gloveRig(support,team,"left")],(supportWidth-left)*scale)
   };
 }
